@@ -4,6 +4,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import app from '../server.js';
+import worker from '../src/worker.js';
 import { SCENES, VIDEO_CUES } from '../src/data/scenes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -44,10 +45,22 @@ assert.ok(VIDEO_CUES.length >= 8, 'Expected at least 8 video chapter cues');
 assert.ok(SCENES[0].subtitle.includes('Ujjwal V.V.'), 'Presenter name missing');
 assert.ok(SCENES[0].subtitle.includes('26025'), 'Roll No missing');
 
+const MAX_CF_ASSET_BYTES = 25 * 1024 * 1024;
+
 for (const clip of ['sulfur_biochem_reel.mp4', 'sulfur_crystal_intro.mp4']) {
   const stat = fs.statSync(path.join(ROOT, 'public/media', clip));
   assert.ok(stat.size > 1_000_000, `Expected ${clip} to be > 1MB`);
+  assert.ok(stat.size < MAX_CF_ASSET_BYTES, `Expected ${clip} to be < 25 MiB for Cloudflare deployment`);
 }
+
+assert.ok(fs.existsSync(path.join(ROOT, 'wrangler.jsonc')), 'Expected wrangler.jsonc for Cloudflare Workers');
+const workerHealthRes = await worker.fetch(new Request('https://example.workers.dev/api/health'), {
+  ASSETS: { fetch: () => new Response('ok') },
+});
+assert.equal(workerHealthRes.status, 200);
+const workerHealthJson = await workerHealthRes.json();
+assert.equal(workerHealthJson.ok, true);
+assert.equal(workerHealthJson.rollNo, '26025');
 
 assert.ok(fs.existsSync(path.join(ROOT, 'dist/index.html')), 'Expected dist/index.html build output');
 
