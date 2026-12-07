@@ -36,7 +36,8 @@ export function Element16Scene({ beat, beats, onOpenVideo }) {
       </defs>
 
       <circle cx="300" cy="360" r="230" fill="url(#sAura1)" />
-      <g transform="translate(300, 355)" className="svg-pop">
+      <g transform="translate(300, 355)">
+        <g className="svg-pop">
         <g className="svg-gyro-a">
           <ellipse rx="204" ry="80" fill="none" stroke="rgba(3, 105, 161, 0.35)" strokeWidth="2.5" strokeDasharray="8 6" />
           <circle cx="204" cy="0" r="9" fill="url(#orbBlue1)" />
@@ -80,11 +81,12 @@ export function Element16Scene({ beat, beats, onOpenVideo }) {
         <text x="0" y="226" textAnchor="middle" fill="#78350f" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
           [Ne] 3s2 3p4  |  32.06 g/mol
         </text>
+        </g>
       </g>
 
       <polyline points="424,220 508,108 576,108" fill="none" stroke="#b45309" strokeWidth="2" strokeDasharray="5 4" />
       <circle cx="424" cy="220" r="5" fill="#b45309" />
-      <DiagramCallout x={578} y={36} w={806} h={168} accent="#b45309" stepLabel="01 / PROFILE" title={beats[0].title} body={beats[0].body} active={beat === 0} />
+      <DiagramCallout x={578} y={36} w={796} h={168} accent="#b45309" stepLabel="01 / PROFILE" title={beats[0].title} body={beats[0].body} active={beat === 0} />
 
       <g
         transform="translate(64, 34)"
@@ -128,7 +130,7 @@ export function Element16Scene({ beat, beats, onOpenVideo }) {
 
         <polyline points="756,314 804,314" fill="none" stroke="#047857" strokeWidth="2" strokeDasharray="5 4" />
         <circle cx="756" cy="314" r="5" fill="#047857" />
-        <DiagramCallout x={806} y={230} w={578} h={176} accent="#047857" stepLabel="02 / ABUNDANCE" title={beats[1].title} body={beats[1].body} active={beat === 1} />
+        <DiagramCallout x={806} y={230} w={568} h={176} accent="#047857" stepLabel="02 / ABUNDANCE" title={beats[1].title} body={beats[1].body} active={beat === 1} />
       </g>
 
       {/* Beat 2 */}
@@ -154,7 +156,7 @@ export function Element16Scene({ beat, beats, onOpenVideo }) {
 
         <polyline points="904,536 938,536" fill="none" stroke="#6d28d9" strokeWidth="2" strokeDasharray="5 4" />
         <circle cx="904" cy="536" r="5" fill="#6d28d9" />
-        <DiagramCallout x={940} y={448} w={444} h={196} accent="#6d28d9" stepLabel="03 / DOMAINS" title={beats[2].title} body={beats[2].body} active={beat === 2} />
+        <DiagramCallout x={940} y={448} w={434} h={196} accent="#6d28d9" stepLabel="03 / DOMAINS" title={beats[2].title} body={beats[2].body} active={beat === 2} />
       </g>
     </svg>
   );
@@ -213,7 +215,8 @@ export function OrganicSourcesScene({ beat, beats }) {
 
         <path d="M 308 272 L 382 272" stroke="#059669" strokeWidth="6" className="svg-flow" />
 
-        <g transform="translate(388, 152)" className="svg-float" filter="url(#drop2)">
+        <g transform="translate(388, 152)">
+          <g className="svg-float" filter="url(#drop2)">
           <rect width="246" height="240" rx="18" fill="#ffffff" stroke="#b45309" strokeWidth="3" />
           <circle cx="204" cy="44" r="24" fill="url(#amber2)" />
           <text x="204" y="50" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
@@ -231,9 +234,11 @@ export function OrganicSourcesScene({ beat, beats }) {
           <text x="24" y="198" fill="#64748b" fontSize="14" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             Reactive Sulfhydryl Donor
           </text>
+          </g>
         </g>
 
-        <g transform="translate(658, 152)" className="svg-float" filter="url(#drop2)">
+        <g transform="translate(658, 152)">
+          <g className="svg-float" filter="url(#drop2)">
           <rect width="260" height="240" rx="18" fill="#ffffff" stroke="#0369a1" strokeWidth="3" />
           <circle cx="216" cy="44" r="24" fill="url(#blue2)" />
           <text x="216" y="50" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
@@ -251,6 +256,7 @@ export function OrganicSourcesScene({ beat, beats }) {
           <text x="24" y="198" fill="#64748b" fontSize="14" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             Essential Sulfur Amino Acid
           </text>
+          </g>
         </g>
 
         <polyline points="510,396 510,456" fill="none" stroke="#b45309" strokeWidth="2.5" strokeDasharray="5 4" />
@@ -288,7 +294,7 @@ export function OrganicSourcesScene({ beat, beats }) {
 
         <polyline points="1220,384 1220,456" fill="none" stroke="#047857" strokeWidth="2.5" strokeDasharray="5 4" />
         <circle cx="1220" cy="384" r="5.5" fill="#047857" />
-        <DiagramCallout x={786} y={458} w={594} h={184} accent="#047857" stepLabel="02 / PORTAL FLOW" title={beats[1].title} body={beats[1].body} active={beat === 1} />
+        <DiagramCallout x={786} y={458} w={586} h={184} accent="#047857" stepLabel="02 / PORTAL FLOW" title={beats[1].title} body={beats[1].body} active={beat === 1} />
       </g>
     </svg>
   );
@@ -315,7 +321,8 @@ export function InorganicExclusionScene({ beat, beats }) {
           { label: 'K2SO4', sub: 'Potassium Sulfate (K+)', y: 274 },
           { label: 'MgSO4', sub: 'Magnesium Sulfate (Mg++)', y: 438 },
         ].map((salt) => (
-          <g key={salt.label} transform={`translate(96, ${salt.y})`} className={beat >= 1 ? 'svg-deflect' : ''} filter="url(#drop3ex)">
+          <g key={salt.label} transform={`translate(96, ${salt.y})`}>
+            <g className={beat >= 1 ? 'svg-deflect' : ''} filter="url(#drop3ex)">
             <rect width="340" height="132" rx="16" fill="#fff1f2" stroke="#be123c" strokeWidth="3" />
             <text x="170" y="54" textAnchor="middle" fill="#be123c" fontSize="30" fontWeight="800" fontFamily="Outfit, sans-serif">
               {salt.label}
@@ -326,6 +333,7 @@ export function InorganicExclusionScene({ beat, beats }) {
             <text x="170" y="114" textAnchor="middle" fill="#be123c" fontSize="12.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
               INORGANIC DIETARY SALT
             </text>
+            </g>
           </g>
         ))}
 
@@ -424,7 +432,7 @@ export function DisulfideInsulinScene({ beat, beats }) {
 
       <polyline points="846,164 892,126 926,126" fill="none" stroke="#b45309" strokeWidth="2.5" strokeDasharray="5 4" />
       <circle cx="846" cy="164" r="5.5" fill="#b45309" />
-      <DiagramCallout x={928} y={42} w={456} h={192} accent="#b45309" stepLabel="01 / MECHANISM" title={beats[0].title} body={beats[0].body} active={beat === 0} />
+      <DiagramCallout x={928} y={42} w={446} h={192} accent="#b45309" stepLabel="01 / MECHANISM" title={beats[0].title} body={beats[0].body} active={beat === 0} />
 
       {/* Beat 1: Covalent Bridges Snap + Huge Human Insulin Diagram + Callout 1 */}
       <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
@@ -450,8 +458,8 @@ export function DisulfideInsulinScene({ beat, beats }) {
             Intra-chain A6 - A11 (-S-S-)
           </text>
 
-          {/* A-Chain 21aa */}
-          <path d="M 100 124 L 610 124" stroke="url(#ribBlue4)" strokeWidth="18" strokeLinecap="round" />
+          {/* A-Chain 21aa (rendered as rect so objectBoundingBox gradient renders cleanly) */}
+          <rect x="100" y="115" width="510" height="18" rx="9" fill="url(#ribBlue4)" />
           <text x="355" y="158" textAnchor="middle" fill="#0369a1" fontSize="15.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             A-Chain (21 Amino Acids)
           </text>
@@ -470,7 +478,7 @@ export function DisulfideInsulinScene({ beat, beats }) {
           </text>
 
           {/* B-Chain 30aa */}
-          <path d="M 56 242 L 690 242" stroke="url(#ribTeal4)" strokeWidth="18" strokeLinecap="round" />
+          <rect x="56" y="233" width="634" height="18" rx="9" fill="url(#ribTeal4)" />
           <text x="373" y="278" textAnchor="middle" fill="#047857" fontSize="15.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             B-Chain (30 Amino Acids)
           </text>
@@ -478,7 +486,7 @@ export function DisulfideInsulinScene({ beat, beats }) {
 
         <polyline points="822,488 926,488" fill="none" stroke="#0369a1" strokeWidth="2.5" strokeDasharray="5 4" />
         <circle cx="822" cy="488" r="5.5" fill="#0369a1" />
-        <DiagramCallout x={928} y={388} w={456} h={210} accent="#0369a1" stepLabel="02 / INSULIN" title={beats[1].title} body={beats[1].body} active={beat === 1} />
+        <DiagramCallout x={928} y={388} w={446} h={210} accent="#0369a1" stepLabel="02 / INSULIN" title={beats[1].title} body={beats[1].body} active={beat === 1} />
       </g>
     </svg>
   );
@@ -506,7 +514,8 @@ export function ImmunoglobulinScene({ beat, beats }) {
           IMMUNOGLOBULIN G (IgG) ARCHITECTURE
         </text>
 
-        <g transform="translate(100, 96)" className="svg-float">
+        <g transform="translate(100, 108)">
+          <g className="svg-float">
           {/* Two Heavy Chains */}
           <path d="M 200 410 L 200 220 L 82 72 M 200 220 L 318 72" stroke="#6d28d9" strokeWidth="24" strokeLinecap="round" fill="none" />
           {/* Two Light Chains */}
@@ -536,6 +545,7 @@ export function ImmunoglobulinScene({ beat, beats }) {
             <text x="200" y="319" textAnchor="middle" fill="#92400e" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
               Hinge -S-S-
             </text>
+          </g>
           </g>
         </g>
       </g>

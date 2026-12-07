@@ -17,8 +17,8 @@ export function SamCycleScene({ beat, beats }) {
       </defs>
 
       {/* Left Zone: Oversized SAM Activation + Transmethylation Cascade */}
-      <g transform="translate(64, 46)" filter="url(#drop11)">
-        <rect width="676" height="598" rx="22" fill="#f8fafc" stroke="#b45309" strokeWidth="3" />
+      <g transform="translate(64, 46)">
+        <rect width="676" height="598" rx="22" fill="#f8fafc" stroke="#b45309" strokeWidth="3" filter="url(#drop11)" />
         <text x="338" y="46" textAnchor="middle" fill="#92400e" fontSize="22" fontWeight="800" fontFamily="Outfit, sans-serif">
           S-ADENOSYL METHIONINE (SAM) CYCLE
         </text>
@@ -52,35 +52,39 @@ export function SamCycleScene({ beat, beats }) {
             MAT
           </text>
 
-          <rect x="462" width="122" height="72" rx="14" fill="#d1fae5" stroke="#047857" strokeWidth="2.5" />
-          <text x="523" y="34" textAnchor="middle" fill="#065f46" fontSize="17" fontWeight="800" fontFamily="Outfit, sans-serif">
+          <rect x="456" width="136" height="72" rx="14" fill="#d1fae5" stroke="#047857" strokeWidth="2.5" />
+          <text x="524" y="34" textAnchor="middle" fill="#065f46" fontSize="17" fontWeight="800" fontFamily="Outfit, sans-serif">
             PPi + Pi
           </text>
-          <text x="523" y="56" textAnchor="middle" fill="#047857" fontSize="11.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-            High-Energy Cleave
+          <text x="524" y="56" textAnchor="middle" fill="#047857" fontSize="11" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            Energy Cleave
           </text>
         </g>
 
         {/* Central Energized SAM Sulfonium Hub */}
-        <g transform="translate(338, 286)" className="svg-float">
-          <circle r="92" fill="#fffbeb" stroke="#b45309" strokeWidth="3.5" strokeDasharray="8 5" />
-          <circle r="68" fill="url(#samCore11)" stroke="#78350f" strokeWidth="2.5" />
-          <text x="0" y="-10" textAnchor="middle" fill="#ffffff" fontSize="28" fontWeight="800" fontFamily="Outfit, sans-serif">
-            SAM
-          </text>
-          <text x="0" y="16" textAnchor="middle" fill="#fef3c7" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-            Ad - S+ - CH3
-          </text>
-          <text x="0" y="38" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-            Universal Donor
-          </text>
-
-          {/* Reactive -CH3 Methyl Spark Orb */}
-          <g transform="translate(96, -56)" className="svg-spark">
-            <circle r="28" fill="#d1fae5" stroke="#047857" strokeWidth="3" />
-            <text x="0" y="6" textAnchor="middle" fill="#065f46" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              -CH3
+        <g transform="translate(338, 286)">
+          <g className="svg-float">
+            <circle r="92" fill="#fffbeb" stroke="#b45309" strokeWidth="3.5" strokeDasharray="8 5" />
+            <circle r="68" fill="url(#samCore11)" stroke="#78350f" strokeWidth="2.5" />
+            <text x="0" y="-10" textAnchor="middle" fill="#ffffff" fontSize="28" fontWeight="800" fontFamily="Outfit, sans-serif">
+              SAM
             </text>
+            <text x="0" y="16" textAnchor="middle" fill="#fef3c7" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+              Ad - S+ - CH3
+            </text>
+            <text x="0" y="38" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+              Universal Donor
+            </text>
+
+            {/* Reactive -CH3 Methyl Spark Orb */}
+            <g transform="translate(96, -56)">
+              <g className="svg-spark">
+                <circle r="28" fill="#d1fae5" stroke="#047857" strokeWidth="3" />
+                <text x="0" y="6" textAnchor="middle" fill="#065f46" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                  -CH3
+                </text>
+              </g>
+            </g>
           </g>
         </g>
 
@@ -113,7 +117,7 @@ export function SamCycleScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={94}
-          w={560}
+          w={550}
           h={210}
           accent="#b45309"
           stepLabel="01 / ACTIVATION"
@@ -129,7 +133,7 @@ export function SamCycleScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={364}
-          w={560}
+          w={550}
           h={216}
           accent="#047857"
           stepLabel="02 / TARGETS"
@@ -153,10 +157,11 @@ export function PapsDetoxScene({ beat, beats }) {
       </defs>
 
       {/* Left Zone: Three Vertically Stacked Pathway Stages Matching the 3 Right Callouts */}
-      <g filter="url(#drop12)">
+      <g>
         {/* Stage 1 (Beat 0): Gut Phenols, Indoles & GAG Precursors */}
-        <g transform="translate(64, 52)" className="svg-pop">
-          <rect width="676" height="178" rx="20" fill="#fef2f2" stroke="#dc2626" strokeWidth="3" />
+        <g transform="translate(64, 52)">
+          <g className="svg-pop">
+          <rect width="676" height="178" rx="20" fill="#fef2f2" stroke="#dc2626" strokeWidth="3" filter="url(#drop12)" />
           <text x="338" y="38" textAnchor="middle" fill="#991b1b" fontSize="19" fontWeight="800" fontFamily="Outfit, sans-serif">
             STAGE 1: TOXIC XENOBIOTICS & MATRIX ACCEPTORS
           </text>
@@ -186,11 +191,13 @@ export function PapsDetoxScene({ beat, beats }) {
               Require Sulfated Esterification
             </text>
           </g>
+          </g>
         </g>
 
         {/* Stage 2 (Beat 1): PAPS Sole Sulfate Donor Engine */}
-        <g transform="translate(64, 248)" className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
-          <rect width="676" height="178" rx="20" fill="#fffbeb" stroke="#b45309" strokeWidth="3.5" />
+        <g transform="translate(64, 248)">
+          <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
+          <rect width="676" height="178" rx="20" fill="#fffbeb" stroke="#b45309" strokeWidth="3.5" filter="url(#drop12)" />
           <text x="338" y="38" textAnchor="middle" fill="#92400e" fontSize="19" fontWeight="800" fontFamily="Outfit, sans-serif">
             STAGE 2: HEPATIC PAPS — THE SOLE SULFATE DONOR
           </text>
@@ -232,11 +239,13 @@ export function PapsDetoxScene({ beat, beats }) {
               100% Exclusive Source
             </text>
           </g>
+          </g>
         </g>
 
         {/* Stage 3 (Beat 2): Indoxyl Sulfate & GAG Safe Renal Output */}
-        <g transform="translate(64, 446)" className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`}>
-          <rect width="676" height="178" rx="20" fill="#ecfdf5" stroke="#047857" strokeWidth="3" />
+        <g transform="translate(64, 446)">
+          <g className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`}>
+          <rect width="676" height="178" rx="20" fill="#ecfdf5" stroke="#047857" strokeWidth="3" filter="url(#drop12)" />
           <text x="338" y="38" textAnchor="middle" fill="#065f46" fontSize="19" fontWeight="800" fontFamily="Outfit, sans-serif">
             STAGE 3: WATER-SOLUBLE CONJUGATE CLEARANCE
           </text>
@@ -266,6 +275,7 @@ export function PapsDetoxScene({ beat, beats }) {
               Cartilage Matrix & Steroid Export
             </text>
           </g>
+          </g>
         </g>
       </g>
 
@@ -276,7 +286,7 @@ export function PapsDetoxScene({ beat, beats }) {
         <DiagramCallout
           x={820}
           y={52}
-          w={564}
+          w={552}
           h={178}
           accent="#dc2626"
           stepLabel="01 / ACCEPTORS"
@@ -292,7 +302,7 @@ export function PapsDetoxScene({ beat, beats }) {
         <DiagramCallout
           x={820}
           y={248}
-          w={564}
+          w={552}
           h={178}
           accent="#b45309"
           stepLabel="02 / PAPS MONOPOLY"
@@ -308,7 +318,7 @@ export function PapsDetoxScene({ beat, beats }) {
         <DiagramCallout
           x={820}
           y={446}
-          w={564}
+          w={552}
           h={178}
           accent="#047857"
           stepLabel="03 / CLEARANCE"
@@ -332,8 +342,9 @@ export function ExcretionFlowScene({ beat, beats }) {
       </defs>
 
       {/* Top Left Card (Beat 0): Liver Oxidation -> Renal Filtration Flow */}
-      <g transform="translate(64, 48)" className="svg-pop" filter="url(#drop13)">
-        <rect width="676" height="270" rx="22" fill="#f8fafc" stroke="#dc2626" strokeWidth="3" />
+      <g transform="translate(64, 48)">
+        <g className="svg-pop">
+        <rect width="676" height="270" rx="22" fill="#f8fafc" stroke="#dc2626" strokeWidth="3" filter="url(#drop13)" />
         <text x="338" y="42" textAnchor="middle" fill="#0f172a" fontSize="20" fontWeight="800" fontFamily="Outfit, sans-serif">
           HEPATIC OXIDATION -&gt; RENAL SULFATE FILTRATION
         </text>
@@ -381,11 +392,13 @@ export function ExcretionFlowScene({ beat, beats }) {
             ~1.0 g S / day
           </text>
         </g>
+        </g>
       </g>
 
       {/* Bottom Left Card (Beat 1): 80% / 10% / 10% Fractional Output Bar Chart */}
-      <g transform="translate(64, 344)" className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`} filter="url(#drop13)">
-        <rect width="676" height="296" rx="22" fill="#f8fafc" stroke="#0369a1" strokeWidth="3" />
+      <g transform="translate(64, 344)">
+        <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
+        <rect width="676" height="296" rx="22" fill="#f8fafc" stroke="#0369a1" strokeWidth="3" filter="url(#drop13)" />
         <text x="338" y="42" textAnchor="middle" fill="#0f172a" fontSize="20" fontWeight="800" fontFamily="Outfit, sans-serif">
           URINARY SULFUR DISTRIBUTION (~1.0 g/day TOTAL)
         </text>
@@ -427,6 +440,7 @@ export function ExcretionFlowScene({ beat, beats }) {
             </text>
           </g>
         ))}
+        </g>
       </g>
 
       {/* Right Zone: Spacious Callouts */}
@@ -436,7 +450,7 @@ export function ExcretionFlowScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={76}
-          w={560}
+          w={550}
           h={214}
           accent="#dc2626"
           stepLabel="01 / EXCRETION"
@@ -452,7 +466,7 @@ export function ExcretionFlowScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={380}
-          w={560}
+          w={550}
           h={216}
           accent="#0369a1"
           stepLabel="02 / FRACTIONS"
@@ -490,9 +504,9 @@ export function DiagnosticLabScene({ beat, beats }) {
         </filter>
       </defs>
 
-      {/* Top Left Zone (x: 62..776, y: 40..428): Clinical Bench & Three Interactive Test Tubes */}
-      <g transform="translate(62, 40)" filter="url(#drop14)">
-        <rect width="714" height="388" rx="22" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.5" />
+      {/* Top Left Zone (x: 66..776, y: 40..428): Clinical Bench & Three Interactive Test Tubes */}
+      <g transform="translate(66, 40)">
+        <rect width="710" height="388" rx="22" fill="#f8fafc" stroke="#0f172a" strokeWidth="2.5" filter="url(#drop14)" />
         <text x="360" y="36" textAnchor="middle" fill="#0f172a" fontSize="20" fontWeight="800" fontFamily="Outfit, sans-serif">
           CLINICAL BENCH: THREE URINARY FRACTIONS (CLICK TUBES TO TEST)
         </text>
@@ -578,14 +592,14 @@ export function DiagnosticLabScene({ beat, beats }) {
         </g>
       </g>
 
-      {/* Bottom Left Callout (x: 62..776, y: 454..640): Beat 0 Bench Overview */}
+      {/* Bottom Left Callout (x: 66..776, y: 454..640): Beat 0 Bench Overview */}
       <g className="svg-pop">
-        <polyline points="419,428 419,452" fill="none" stroke="#0f172a" strokeWidth="2.5" strokeDasharray="5 4" />
-        <circle cx="419" cy="428" r="5" fill="#0f172a" />
+        <polyline points="421,428 421,452" fill="none" stroke="#0f172a" strokeWidth="2.5" strokeDasharray="5 4" />
+        <circle cx="421" cy="428" r="5" fill="#0f172a" />
         <DiagramCallout
-          x={62}
+          x={66}
           y={454}
-          w={714}
+          w={710}
           h={186}
           accent="#0f172a"
           stepLabel="01 / ASSAY SETUP"
@@ -602,7 +616,7 @@ export function DiagnosticLabScene({ beat, beats }) {
         <DiagramCallout
           x={808}
           y={40}
-          w={570}
+          w={564}
           h={186}
           accent="#b45309"
           stepLabel="02 / INORGANIC"
@@ -618,7 +632,7 @@ export function DiagnosticLabScene({ beat, beats }) {
         <DiagramCallout
           x={808}
           y={246}
-          w={570}
+          w={564}
           h={192}
           accent="#0369a1"
           stepLabel="03 / ETHEREAL"
@@ -634,7 +648,7 @@ export function DiagnosticLabScene({ beat, beats }) {
         <DiagramCallout
           x={808}
           y={454}
-          w={570}
+          w={564}
           h={188}
           accent="#6d28d9"
           stepLabel="04 / NEUTRAL"
@@ -663,8 +677,8 @@ export function SynthesisTheaterScene({ beat, beats, onOpenVideo }) {
       </defs>
 
       {/* Left Zone: Full Integrated Sulfur Loop Diagram */}
-      <g transform="translate(64, 44)" filter="url(#drop15)">
-        <rect width="676" height="524" rx="22" fill="#f8fafc" stroke="#0369a1" strokeWidth="3" />
+      <g transform="translate(64, 44)">
+        <rect width="676" height="524" rx="22" fill="#f8fafc" stroke="#0369a1" strokeWidth="3" filter="url(#drop15)" />
         <text x="338" y="44" textAnchor="middle" fill="#0f172a" fontSize="22" fontWeight="800" fontFamily="Outfit, sans-serif">
           ELEMENT 16 BIOCHEMICAL HOMEOSTATIC CIRCUIT
         </text>
@@ -686,47 +700,55 @@ export function SynthesisTheaterScene({ beat, beats, onOpenVideo }) {
           </g>
 
           {/* Node Top (Beat 0): Dietary Organic Amino Acids */}
-          <g transform="translate(0, -190)" className="svg-pop">
-            <rect x="-126" y="-32" width="252" height="64" rx="14" fill="#ecfdf5" stroke="#047857" strokeWidth="2.5" />
-            <text x="0" y="-2" textAnchor="middle" fill="#065f46" fontSize="16" fontWeight="800" fontFamily="Outfit, sans-serif">
-              Cysteine & Methionine
-            </text>
-            <text x="0" y="20" textAnchor="middle" fill="#047857" fontSize="12" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              Exclusive Organic Intake
-            </text>
+          <g transform="translate(0, -190)">
+            <g className="svg-pop">
+              <rect x="-126" y="-32" width="252" height="64" rx="14" fill="#ecfdf5" stroke="#047857" strokeWidth="2.5" />
+              <text x="0" y="-2" textAnchor="middle" fill="#065f46" fontSize="16" fontWeight="800" fontFamily="Outfit, sans-serif">
+                Cysteine & Methionine
+              </text>
+              <text x="0" y="20" textAnchor="middle" fill="#047857" fontSize="12" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                Exclusive Organic Intake
+              </text>
+            </g>
           </g>
 
           {/* Node Right (Beat 0): Covalent Architecture */}
-          <g transform="translate(194, 0)" className="svg-pop">
-            <rect x="-106" y="-36" width="212" height="72" rx="14" fill="#fffbeb" stroke="#b45309" strokeWidth="2.5" />
-            <text x="0" y="-4" textAnchor="middle" fill="#92400e" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
-              Insulin, IgG & Keratin
-            </text>
-            <text x="0" y="18" textAnchor="middle" fill="#b45309" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              -S-S- & Chondroitin SO4
-            </text>
+          <g transform="translate(194, 0)">
+            <g className="svg-pop">
+              <rect x="-106" y="-36" width="212" height="72" rx="14" fill="#fffbeb" stroke="#b45309" strokeWidth="2.5" />
+              <text x="0" y="-4" textAnchor="middle" fill="#92400e" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
+                Insulin, IgG & Keratin
+              </text>
+              <text x="0" y="18" textAnchor="middle" fill="#b45309" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                -S-S- & Chondroitin SO4
+              </text>
+            </g>
           </g>
 
           {/* Node Bottom (Beat 1): Catalysis, Redox & Detox */}
-          <g transform="translate(0, 188)" className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
-            <rect x="-148" y="-34" width="296" height="68" rx="14" fill="#eff6ff" stroke="#0369a1" strokeWidth="2.5" />
-            <text x="0" y="-2" textAnchor="middle" fill="#0c4a6e" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
-              -SH Sites, GSH, B1/B7, SAM & PAPS
-            </text>
-            <text x="0" y="20" textAnchor="middle" fill="#0369a1" fontSize="12" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              Redox Shield & Hepatic Conjugation
-            </text>
+          <g transform="translate(0, 188)">
+            <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
+              <rect x="-148" y="-34" width="296" height="68" rx="14" fill="#eff6ff" stroke="#0369a1" strokeWidth="2.5" />
+              <text x="0" y="-2" textAnchor="middle" fill="#0c4a6e" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
+                -SH Sites, GSH, B1/B7, SAM & PAPS
+              </text>
+              <text x="0" y="20" textAnchor="middle" fill="#0369a1" fontSize="12" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                Redox Shield & Hepatic Conjugation
+              </text>
+            </g>
           </g>
 
           {/* Node Left (Beat 2): 1 g/day Renal Output */}
-          <g transform="translate(-194, 0)" className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`}>
-            <rect x="-106" y="-36" width="212" height="72" rx="14" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2.5" />
-            <text x="0" y="-4" textAnchor="middle" fill="#5b21b6" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
-              ~1.0 g/day Renal SO4
-            </text>
-            <text x="0" y="18" textAnchor="middle" fill="#6d28d9" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              80% / 10% / 10% Fractions
-            </text>
+          <g transform="translate(-194, 0)">
+            <g className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`}>
+              <rect x="-106" y="-36" width="212" height="72" rx="14" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2.5" />
+              <text x="0" y="-4" textAnchor="middle" fill="#5b21b6" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
+                ~1.0 g/day Renal SO4
+              </text>
+              <text x="0" y="18" textAnchor="middle" fill="#6d28d9" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                80% / 10% / 10% Fractions
+              </text>
+            </g>
           </g>
         </g>
       </g>
@@ -755,7 +777,7 @@ export function SynthesisTheaterScene({ beat, beats, onOpenVideo }) {
         <DiagramCallout
           x={808}
           y={44}
-          w={576}
+          w={564}
           h={184}
           accent="#047857"
           stepLabel="01 / INTAKE & STRUCTURE"
@@ -771,7 +793,7 @@ export function SynthesisTheaterScene({ beat, beats, onOpenVideo }) {
         <DiagramCallout
           x={808}
           y={248}
-          w={576}
+          w={564}
           h={184}
           accent="#0369a1"
           stepLabel="02 / METABOLISM & DETOX"
@@ -787,7 +809,7 @@ export function SynthesisTheaterScene({ beat, beats, onOpenVideo }) {
         <DiagramCallout
           x={808}
           y={452}
-          w={576}
+          w={564}
           h={188}
           accent="#6d28d9"
           stepLabel="03 / CLEARANCE & CONCLUSION"

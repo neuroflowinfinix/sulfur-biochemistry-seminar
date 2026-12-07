@@ -27,42 +27,45 @@ export function ChondroitinScene({ beat, beats }) {
       </defs>
 
       {/* Left Zone: Oversized Articular Joint & GAG Matrix Panel */}
-      <g transform="translate(64, 46)" filter="url(#drop6)">
-        <rect width="676" height="598" rx="22" fill="#f0f9ff" stroke="#0369a1" strokeWidth="3" />
+      <g transform="translate(64, 46)">
+        <rect width="676" height="598" rx="22" fill="#f0f9ff" stroke="#0369a1" strokeWidth="3" filter="url(#drop6)" />
         <text x="338" y="46" textAnchor="middle" fill="#0c4a6e" fontSize="22" fontWeight="800" fontFamily="Outfit, sans-serif">
           ARTICULAR CARTILAGE & CHONDROITIN-4/6-SULFATE
         </text>
 
         {/* Compressive Mechanical Load Arrow */}
-        <g transform="translate(338, 86)" className="svg-squish">
-          <rect x="-135" y="-22" width="270" height="30" rx="8" fill="#ffffff" stroke="#0369a1" strokeWidth="2" />
-          <text x="0" y="-2" textAnchor="middle" fill="#0369a1" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-            AXIAL JOINT COMPRESSION LOAD
-          </text>
-          <path d="M -54 14 L -54 34 L -66 34 L -50 50 L -34 34 L -46 34 L -46 14 Z" fill="#0284c7" />
-          <path d="M 46 14 L 46 34 L 34 34 L 50 50 L 66 34 L 54 34 L 54 14 Z" fill="#0284c7" />
+        <g transform="translate(338, 84)">
+          <g className="svg-squish">
+            <rect x="-135" y="-22" width="270" height="30" rx="8" fill="#ffffff" stroke="#0369a1" strokeWidth="2" />
+            <text x="0" y="-2" textAnchor="middle" fill="#0369a1" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+              AXIAL JOINT COMPRESSION LOAD
+            </text>
+            <path d="M -54 14 L -54 34 L -66 34 L -50 50 L -34 34 L -46 34 L -46 14 Z" fill="#0284c7" />
+            <path d="M 46 14 L 46 34 L 34 34 L 50 50 L 66 34 L 54 34 L 54 14 Z" fill="#0284c7" />
+          </g>
         </g>
 
         {/* Proximal Femoral Condyle + Articular Cartilage Cap */}
         <path
-          d="M 122 152 Q 338 142 554 152 L 542 204 Q 338 228 134 204 Z"
+          d="M 122 146 Q 338 136 554 146 L 542 194 Q 338 214 134 194 Z"
           fill="url(#bone6)"
           stroke="#b45309"
           strokeWidth="2.5"
         />
-        <text x="338" y="186" textAnchor="middle" fill="#78350f" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        <text x="338" y="178" textAnchor="middle" fill="#78350f" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
           SUBCHONDRAL BONE EPIPHYSIS
         </text>
         <path
-          d="M 134 204 Q 338 228 542 204 Q 546 244 522 252 Q 338 274 154 252 Q 130 244 134 204 Z"
+          d="M 134 194 Q 338 214 542 194 Q 546 232 522 240 Q 338 258 154 240 Q 130 232 134 194 Z"
           fill="url(#cartilage6)"
           stroke="#0369a1"
           strokeWidth="2.5"
         />
 
         {/* Hydrated Chondroitin Sulfate Cushion Layer (Central Synovial Shock Pad) */}
-        <g transform="translate(76, 260)" className="svg-cushion">
-          <rect width="524" height="186" rx="18" fill="#ffffff" stroke="#047857" strokeWidth="2.5" />
+        <g transform="translate(76, 260)">
+          <g className="svg-cushion">
+          <rect width="524" height="184" rx="18" fill="#ffffff" stroke="#047857" strokeWidth="2.5" />
           <text x="262" y="28" textAnchor="middle" fill="#047857" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             CHONDROITIN SULFATE GAG POLYMER CHAINS
           </text>
@@ -97,12 +100,13 @@ export function ChondroitinScene({ beat, beats }) {
 
           {beat >= 1 && (
             <g className="beat-stage visible">
-              <rect x="122" y="152" width="280" height="24" rx="6" fill="#fffbeb" stroke="#d97706" strokeWidth="1.5" />
-              <text x="262" y="168" textAnchor="middle" fill="#92400e" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+              <rect x="122" y="150" width="280" height="24" rx="6" fill="#fffbeb" stroke="#d97706" strokeWidth="1.5" />
+              <text x="262" y="166" textAnchor="middle" fill="#92400e" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
                 Sulfate donated exclusively by PAPS
               </text>
             </g>
           )}
+          </g>
         </g>
 
         {/* Distal Articular Cartilage + Tibial Bone Matrix */}
@@ -130,7 +134,7 @@ export function ChondroitinScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={104}
-          w={560}
+          w={550}
           h={212}
           accent="#0369a1"
           stepLabel="01 / MATRIX"
@@ -146,7 +150,7 @@ export function ChondroitinScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={364}
-          w={560}
+          w={550}
           h={216}
           accent="#b45309"
           stepLabel="02 / HYDRATION"
@@ -217,13 +221,14 @@ export function KeratinScene({ beat, beats }) {
       </g>
 
       {/* Bottom Left Card: Twin Alpha-Keratin Helices + Disulfide Cross-Links */}
-      <g transform="translate(64, 294)" filter="url(#drop7)">
-        <rect width="676" height="348" rx="22" fill="#f8fafc" stroke="#0369a1" strokeWidth="3" />
+      <g transform="translate(64, 294)">
+        <rect width="676" height="348" rx="22" fill="#f8fafc" stroke="#0369a1" strokeWidth="3" filter="url(#drop7)" />
         <text x="338" y="42" textAnchor="middle" fill="#0f172a" fontSize="20" fontWeight="800" fontFamily="Outfit, sans-serif">
           MOLECULAR FIBRIL: COVALENT -S-S- LADDER
         </text>
 
-        <g transform="translate(58, 66)" className="svg-stretch">
+        <g transform="translate(58, 70)">
+          <g className="svg-stretch">
           {/* Upper Alpha-Keratin Helix Ribbon */}
           <path
             d="M 10 56 Q 66 20, 122 56 T 234 56 T 346 56 T 458 56 T 560 56"
@@ -264,6 +269,7 @@ export function KeratinScene({ beat, beats }) {
               </g>
             ))}
           </g>
+          </g>
         </g>
 
         <rect x="138" y="302" width="400" height="30" rx="8" fill="#e0f2fe" stroke="#0369a1" strokeWidth="1.5" />
@@ -279,7 +285,7 @@ export function KeratinScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={58}
-          w={560}
+          w={550}
           h={204}
           accent="#b45309"
           stepLabel="01 / CYSTEINE"
@@ -295,7 +301,7 @@ export function KeratinScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={360}
-          w={560}
+          w={550}
           h={218}
           accent="#0369a1"
           stepLabel="02 / CROSS-LINKS"
@@ -314,9 +320,9 @@ export function ThiolActiveSiteScene({ beat, beats }) {
     <svg viewBox="0 0 1440 700" style={{ width: '100%', height: '100%' }}>
       <defs>
         <radialGradient id="enzBody8" cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stopColor="#e0f2fe" />
-          <stop offset="65%" stopColor="#0284c7" />
-          <stop offset="100%" stopColor="#0f172a" />
+          <stop offset="0%" stopColor="#38bdf8" />
+          <stop offset="65%" stopColor="#0369a1" />
+          <stop offset="100%" stopColor="#0c4a6e" />
         </radialGradient>
         <radialGradient id="heavy8" cx="30%" cy="28%" r="68%">
           <stop offset="0%" stopColor="#fecaca" />
@@ -329,8 +335,8 @@ export function ThiolActiveSiteScene({ beat, beats }) {
       </defs>
 
       {/* Left Zone: Interactive-Style Enzyme Pocket Diagram */}
-      <g transform="translate(64, 46)" filter="url(#drop8)">
-        <rect width="676" height="598" rx="22" fill="#f8fafc" stroke="#0369a1" strokeWidth="3" />
+      <g transform="translate(64, 46)">
+        <rect width="676" height="598" rx="22" fill="#f8fafc" stroke="#0369a1" strokeWidth="3" filter="url(#drop8)" />
         <text x="338" y="48" textAnchor="middle" fill="#0f172a" fontSize="22" fontWeight="800" fontFamily="Outfit, sans-serif">
           ENZYME CATALYTIC POCKET (-SH THIOL SITE)
         </text>
@@ -343,10 +349,10 @@ export function ThiolActiveSiteScene({ beat, beats }) {
             stroke="#0c4a6e"
             strokeWidth="3"
           />
-          <text x="122" y="150" textAnchor="middle" fill="#ffffff" fontSize="22" fontWeight="800" fontFamily="Outfit, sans-serif">
+          <text x="140" y="148" textAnchor="middle" fill="#ffffff" fontSize="21" fontWeight="800" fontFamily="Outfit, sans-serif">
             ENZYME
           </text>
-          <text x="122" y="176" textAnchor="middle" fill="#bae6fd" fontSize="13.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+          <text x="140" y="172" textAnchor="middle" fill="#fef08a" fontSize="11.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             Catalytic Fold
           </text>
 
@@ -382,19 +388,23 @@ export function ThiolActiveSiteScene({ beat, beats }) {
 
           {/* Heavy Metal Blocker Infiltrating (Beat 1) */}
           <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
-            <g transform="translate(332, 148)" className="svg-pop">
-              <circle cx="0" cy="0" r="38" fill="url(#heavy8)" stroke="#7f1d1d" strokeWidth="3" />
-              <text x="0" y="6" textAnchor="middle" fill="#ffffff" fontSize="19" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-                Hg++
-              </text>
-              <line x1="-60" y1="-34" x2="-30" y2="-16" stroke="#dc2626" strokeWidth="5" />
-              <line x1="-60" y1="34" x2="-30" y2="16" stroke="#dc2626" strokeWidth="5" />
+            <g transform="translate(332, 148)">
+              <g className="svg-pop">
+                <line x1="-42" y1="-26" x2="-22" y2="-13" stroke="#dc2626" strokeWidth="5.5" />
+                <line x1="-42" y1="26" x2="-22" y2="13" stroke="#dc2626" strokeWidth="5.5" />
+                <circle cx="0" cy="0" r="38" fill="url(#heavy8)" stroke="#7f1d1d" strokeWidth="3" />
+                <text x="0" y="6" textAnchor="middle" fill="#ffffff" fontSize="19" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                  Hg++
+                </text>
+              </g>
             </g>
-            <g transform="translate(422, 232)" className="svg-pop">
-              <circle cx="0" cy="0" r="30" fill="url(#heavy8)" stroke="#7f1d1d" strokeWidth="2.5" />
-              <text x="0" y="6" textAnchor="middle" fill="#ffffff" fontSize="16" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-                Pb++
-              </text>
+            <g transform="translate(422, 232)">
+              <g className="svg-pop">
+                <circle cx="0" cy="0" r="30" fill="url(#heavy8)" stroke="#7f1d1d" strokeWidth="2.5" />
+                <text x="0" y="6" textAnchor="middle" fill="#ffffff" fontSize="16" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                  Pb++
+                </text>
+              </g>
             </g>
           </g>
         </g>
@@ -425,7 +435,7 @@ export function ThiolActiveSiteScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={94}
-          w={560}
+          w={550}
           h={210}
           accent="#b45309"
           stepLabel="01 / CATALYSIS"
@@ -441,7 +451,7 @@ export function ThiolActiveSiteScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={360}
-          w={560}
+          w={550}
           h={214}
           accent="#dc2626"
           stepLabel="02 / INHIBITION"
@@ -465,8 +475,8 @@ export function GlutathioneRedoxScene({ beat, beats }) {
       </defs>
 
       {/* Top Wide Tripeptide + Peroxide Reaction Panel */}
-      <g transform="translate(64, 42)" filter="url(#drop9)">
-        <rect width="676" height="598" rx="22" fill="#ecfdf5" stroke="#047857" strokeWidth="3" />
+      <g transform="translate(64, 42)">
+        <rect width="676" height="598" rx="22" fill="#ecfdf5" stroke="#047857" strokeWidth="3" filter="url(#drop9)" />
         <text x="338" y="46" textAnchor="middle" fill="#065f46" fontSize="22" fontWeight="800" fontFamily="Outfit, sans-serif">
           GLUTATHIONE (GSH) THIOL-DISULFIDE CYCLE
         </text>
@@ -501,38 +511,40 @@ export function GlutathioneRedoxScene({ beat, beats }) {
           <rect width="584" height="344" rx="18" fill="#ffffff" stroke="#0369a1" strokeWidth="2.5" />
 
           {/* Left Node: Reduced 2 GSH */}
-          <g transform="translate(36, 98)" className="svg-pulse">
-            <rect width="170" height="136" rx="18" fill="#d1fae5" stroke="#047857" strokeWidth="3" />
-            <text x="85" y="48" textAnchor="middle" fill="#065f46" fontSize="26" fontWeight="800" fontFamily="Outfit, sans-serif">
-              2 GSH
-            </text>
-            <text x="85" y="76" textAnchor="middle" fill="#047857" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              Reduced Active Thiols
-            </text>
-            <rect x="35" y="92" width="100" height="28" rx="8" fill="#fef3c7" stroke="#b45309" strokeWidth="2" />
-            <text x="85" y="111" textAnchor="middle" fill="#92400e" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              2 x (-SH)
-            </text>
+          <g transform="translate(22, 98)">
+            <g className="svg-pulse">
+              <rect width="198" height="136" rx="18" fill="#d1fae5" stroke="#047857" strokeWidth="3" />
+              <text x="99" y="48" textAnchor="middle" fill="#065f46" fontSize="26" fontWeight="800" fontFamily="Outfit, sans-serif">
+                2 GSH
+              </text>
+              <text x="99" y="76" textAnchor="middle" fill="#047857" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                Reduced Active Thiols
+              </text>
+              <rect x="49" y="92" width="100" height="28" rx="8" fill="#fef3c7" stroke="#b45309" strokeWidth="2" />
+              <text x="99" y="111" textAnchor="middle" fill="#92400e" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                2 x (-SH)
+              </text>
+            </g>
           </g>
 
           {/* Right Node: Oxidized GSSG */}
-          <g transform="translate(378, 98)">
-            <rect width="170" height="136" rx="18" fill="#fef3c7" stroke="#b45309" strokeWidth="3" />
-            <text x="85" y="48" textAnchor="middle" fill="#92400e" fontSize="26" fontWeight="800" fontFamily="Outfit, sans-serif">
+          <g transform="translate(364, 98)">
+            <rect width="198" height="136" rx="18" fill="#fef3c7" stroke="#b45309" strokeWidth="3" />
+            <text x="99" y="48" textAnchor="middle" fill="#92400e" fontSize="26" fontWeight="800" fontFamily="Outfit, sans-serif">
               GSSG
             </text>
-            <text x="85" y="76" textAnchor="middle" fill="#b45309" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            <text x="99" y="76" textAnchor="middle" fill="#b45309" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
               Oxidized Disulfide Dimer
             </text>
-            <rect x="30" y="92" width="110" height="28" rx="8" fill="#fffbeb" stroke="#d97706" strokeWidth="2" />
-            <text x="85" y="111" textAnchor="middle" fill="#92400e" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            <rect x="44" y="92" width="110" height="28" rx="8" fill="#fffbeb" stroke="#d97706" strokeWidth="2" />
+            <text x="99" y="111" textAnchor="middle" fill="#92400e" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
               GS - S - SG
             </text>
           </g>
 
           {/* Upper Reaction Arc: H2O2 Neutralization (Beat 0) */}
-          <path d="M 140 94 Q 292 18 444 94" fill="none" stroke="#0369a1" strokeWidth="4" className="svg-flow" />
-          <polygon points="440,84 456,98 434,102" fill="#0369a1" />
+          <path d="M 121 94 Q 292 18 463 94" fill="none" stroke="#0369a1" strokeWidth="4" className="svg-flow" />
+          <polygon points="459,84 475,98 453,102" fill="#0369a1" />
           <rect x="194" y="22" width="196" height="44" rx="10" fill="#e0f2fe" stroke="#0369a1" strokeWidth="2" />
           <text x="292" y="41" textAnchor="middle" fill="#0c4a6e" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             H2O2 -&gt; 2 H2O
@@ -543,8 +555,8 @@ export function GlutathioneRedoxScene({ beat, beats }) {
 
           {/* Lower Regeneration Arc: NADPH + Glutathione Reductase (Beat 1) */}
           <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
-            <path d="M 444 238 Q 292 316 140 238" fill="none" stroke="#6d28d9" strokeWidth="4" className="svg-flow" />
-            <polygon points="144,248 128,234 150,230" fill="#6d28d9" />
+            <path d="M 463 238 Q 292 316 121 238" fill="none" stroke="#6d28d9" strokeWidth="4" className="svg-flow" />
+            <polygon points="125,248 109,234 131,230" fill="#6d28d9" />
             <rect x="174" y="274" width="236" height="48" rx="10" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2" />
             <text x="292" y="295" textAnchor="middle" fill="#5b21b6" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
               NADPH + H+ -&gt; NADP+
@@ -563,7 +575,7 @@ export function GlutathioneRedoxScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={94}
-          w={560}
+          w={550}
           h={210}
           accent="#047857"
           stepLabel="01 / PEROXIDE SHIELD"
@@ -579,7 +591,7 @@ export function GlutathioneRedoxScene({ beat, beats }) {
         <DiagramCallout
           x={822}
           y={360}
-          w={560}
+          w={550}
           h={214}
           accent="#6d28d9"
           stepLabel="02 / REGENERATION"
@@ -603,23 +615,25 @@ export function BCoenzymesScene({ beat, beats }) {
       </defs>
 
       {/* Top Row (Beat 0): Thiamine (B1) & Biotin (B7) */}
-      <g className="svg-pop" filter="url(#drop10)">
+      <g className="svg-pop">
         {/* Card 1: Thiamine (B1 / TPP) */}
         <g transform="translate(64, 48)">
-          <rect width="326" height="270" rx="20" fill="#eff6ff" stroke="#0369a1" strokeWidth="3" />
+          <rect width="326" height="270" rx="20" fill="#eff6ff" stroke="#0369a1" strokeWidth="3" filter="url(#drop10)" />
           <text x="163" y="40" textAnchor="middle" fill="#0369a1" fontSize="20" fontWeight="800" fontFamily="Outfit, sans-serif">
             THIAMINE (VITAMIN B1)
           </text>
           {/* Thiazole Pentagon S-Ring */}
-          <g transform="translate(163, 128)" className="svg-float">
-            <polygon points="0,-54 52,-18 32,44 -32,44 -52,-18" fill="#ffffff" stroke="#0369a1" strokeWidth="3.5" />
-            <circle cx="0" cy="-54" r="19" fill="#fef3c7" stroke="#b45309" strokeWidth="2.5" />
-            <text x="0" y="-48" textAnchor="middle" fill="#92400e" fontSize="17" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              S
-            </text>
-            <text x="0" y="10" textAnchor="middle" fill="#0c4a6e" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              Thiazole
-            </text>
+          <g transform="translate(163, 128)">
+            <g className="svg-float">
+              <polygon points="0,-54 52,-18 32,44 -32,44 -52,-18" fill="#ffffff" stroke="#0369a1" strokeWidth="3.5" />
+              <circle cx="0" cy="-54" r="19" fill="#fef3c7" stroke="#b45309" strokeWidth="2.5" />
+              <text x="0" y="-48" textAnchor="middle" fill="#92400e" fontSize="17" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                S
+              </text>
+              <text x="0" y="10" textAnchor="middle" fill="#0c4a6e" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                Thiazole
+              </text>
+            </g>
           </g>
           <text x="163" y="218" textAnchor="middle" fill="#0f172a" fontSize="14.5" fontWeight="800" fontFamily="Outfit, sans-serif">
             TPP Pyruvate Decarboxylase
@@ -631,21 +645,23 @@ export function BCoenzymesScene({ beat, beats }) {
 
         {/* Card 2: Biotin (B7) */}
         <g transform="translate(414, 48)">
-          <rect width="326" height="270" rx="20" fill="#ecfdf5" stroke="#047857" strokeWidth="3" />
+          <rect width="326" height="270" rx="20" fill="#ecfdf5" stroke="#047857" strokeWidth="3" filter="url(#drop10)" />
           <text x="163" y="40" textAnchor="middle" fill="#047857" fontSize="20" fontWeight="800" fontFamily="Outfit, sans-serif">
             BIOTIN (VITAMIN B7)
           </text>
           {/* Fused Ureido + Thiophene S-Ring */}
-          <g transform="translate(163, 122)" className="svg-float">
-            <polygon points="-50,-38 4,-38 18,8 -44,24" fill="#d1fae5" stroke="#047857" strokeWidth="3" />
-            <polygon points="4,-38 54,-10 42,40 -14,34 18,8" fill="#ffffff" stroke="#047857" strokeWidth="3.5" />
-            <circle cx="42" cy="40" r="19" fill="#fef3c7" stroke="#b45309" strokeWidth="2.5" />
-            <text x="42" y="46" textAnchor="middle" fill="#92400e" fontSize="17" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              S
-            </text>
-            <text x="-4" y="64" textAnchor="middle" fill="#065f46" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              Thiophene Ring
-            </text>
+          <g transform="translate(163, 120)">
+            <g className="svg-float">
+              <polygon points="-50,-38 4,-38 18,8 -44,24" fill="#d1fae5" stroke="#047857" strokeWidth="3" />
+              <polygon points="4,-38 54,-10 42,40 -14,34 18,8" fill="#ffffff" stroke="#047857" strokeWidth="3.5" />
+              <circle cx="42" cy="40" r="19" fill="#fef3c7" stroke="#b45309" strokeWidth="2.5" />
+              <text x="42" y="46" textAnchor="middle" fill="#92400e" fontSize="17" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                S
+              </text>
+              <text x="-4" y="76" textAnchor="middle" fill="#065f46" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                Thiophene Ring
+              </text>
+            </g>
           </g>
           <text x="163" y="218" textAnchor="middle" fill="#0f172a" fontSize="14.5" fontWeight="800" fontFamily="Outfit, sans-serif">
             CO2 Carboxylase Carrier
@@ -660,7 +676,7 @@ export function BCoenzymesScene({ beat, beats }) {
         <DiagramCallout
           x={820}
           y={74}
-          w={562}
+          w={552}
           h={216}
           accent="#0369a1"
           stepLabel="01 / RING VITAMINS"
@@ -671,25 +687,27 @@ export function BCoenzymesScene({ beat, beats }) {
       </g>
 
       {/* Bottom Row (Beat 1): Lipoic Acid & Pantothenic Acid -> CoA-SH */}
-      <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`} filter="url(#drop10)">
+      <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
         {/* Card 3: Lipoic Acid */}
         <g transform="translate(64, 356)">
-          <rect width="326" height="282" rx="20" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="3" />
+          <rect width="326" height="282" rx="20" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="3" filter="url(#drop10)" />
           <text x="163" y="40" textAnchor="middle" fill="#6d28d9" fontSize="20" fontWeight="800" fontFamily="Outfit, sans-serif">
             LIPOIC ACID (LIPOAMIDE)
           </text>
           {/* Swinging Dithiolane Arm */}
-          <g transform="translate(163, 102)" className="svg-pendulum">
-            <line x1="0" y1="-20" x2="0" y2="56" stroke="#6d28d9" strokeWidth="5" />
-            <polygon points="-26,56 26,56 18,96 -18,96" fill="#ffffff" stroke="#6d28d9" strokeWidth="3.5" />
-            <circle cx="-18" cy="96" r="15" fill="#fef3c7" stroke="#b45309" strokeWidth="2.5" />
-            <text x="-18" y="102" textAnchor="middle" fill="#92400e" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              S
-            </text>
-            <circle cx="18" cy="96" r="15" fill="#fef3c7" stroke="#b45309" strokeWidth="2.5" />
-            <text x="18" y="102" textAnchor="middle" fill="#92400e" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              S
-            </text>
+          <g transform="translate(163, 102)">
+            <g className="svg-pendulum">
+              <line x1="0" y1="-20" x2="0" y2="56" stroke="#6d28d9" strokeWidth="5" />
+              <polygon points="-26,56 26,56 18,96 -18,96" fill="#ffffff" stroke="#6d28d9" strokeWidth="3.5" />
+              <circle cx="-18" cy="96" r="15" fill="#fef3c7" stroke="#b45309" strokeWidth="2.5" />
+              <text x="-18" y="102" textAnchor="middle" fill="#92400e" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                S
+              </text>
+              <circle cx="18" cy="96" r="15" fill="#fef3c7" stroke="#b45309" strokeWidth="2.5" />
+              <text x="18" y="102" textAnchor="middle" fill="#92400e" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                S
+              </text>
+            </g>
           </g>
           <text x="163" y="236" textAnchor="middle" fill="#0f172a" fontSize="14.5" fontWeight="800" fontFamily="Outfit, sans-serif">
             Redox-Active Dithiolane Arm
@@ -701,7 +719,7 @@ export function BCoenzymesScene({ beat, beats }) {
 
         {/* Card 4: Pantothenic Acid -> Coenzyme A (CoA-SH) */}
         <g transform="translate(414, 356)">
-          <rect width="326" height="282" rx="20" fill="#fffbeb" stroke="#b45309" strokeWidth="3" />
+          <rect width="326" height="282" rx="20" fill="#fffbeb" stroke="#b45309" strokeWidth="3" filter="url(#drop10)" />
           <text x="163" y="40" textAnchor="middle" fill="#92400e" fontSize="20" fontWeight="800" fontFamily="Outfit, sans-serif">
             PANTOTHENIC ACID -&gt; CoA-SH
           </text>
@@ -738,7 +756,7 @@ export function BCoenzymesScene({ beat, beats }) {
         <DiagramCallout
           x={820}
           y={384}
-          w={562}
+          w={552}
           h={220}
           accent="#6d28d9"
           stepLabel="02 / THIOL COFACTORS"
