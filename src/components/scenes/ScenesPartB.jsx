@@ -1,349 +1,356 @@
 import React, { useState } from 'react';
 
-/** Act 6: Sulfur Co-Enzymes (Thiamine, Biotin, Lipoic Acid, CoA-SH) & SAM Methyl Donor */
+/** Act 6: Sulfur Co-Enzymes (Thiamine, Biotin, Lipoic Acid, CoA-SH) & SAM Methyl Cannon */
 export function CoenzymesSamScene({ beat }) {
-  const coenzymes = [
-    { name: 'Thiamine (B1)', role: 'Thiazole sulfur ring (TPP)', x: 84, y: 120, color: '#0284c7', bg: '#f0f9ff', minBeat: 0 },
-    { name: 'Biotin (B7)', role: 'Thiophene ring carboxylation', x: 760, y: 120, color: '#059669', bg: '#ecfdf5', minBeat: 0 },
-    { name: 'Lipoic Acid', role: 'Dithiolane -S-S- redox arm', x: 84, y: 268, color: '#7c3aed', bg: '#f5f3ff', minBeat: 1 },
-    { name: 'Pantothenic -> CoA-SH', role: 'Terminal -SH thioester energy', x: 760, y: 268, color: '#d97706', bg: '#fffbeb', minBeat: 1 },
-  ];
-
   return (
     <svg viewBox="0 0 1280 720" style={{ width: '100%', height: '100%' }}>
-      {/* Central Sulfur Co-Enzyme Core */}
-      <g transform="translate(640, 245)">
-        <circle r="92" fill="#fef3c7" stroke="#f59e0b" strokeWidth="3" strokeDasharray="10 6" className="svg-spin-slow" />
-        <circle r="66" fill="#ffffff" stroke="#0284c7" strokeWidth="3" />
-        <text x="0" y="-4" textAnchor="middle" fill="#b45309" fontSize="19" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-          S-COFACTOR
-        </text>
-        <text x="0" y="20" textAnchor="middle" fill="#0284c7" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          CATALYSIS
-        </text>
-      </g>
+      <defs>
+        <filter id="zackDrop6" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#0f172a" floodOpacity="0.13" />
+        </filter>
+      </defs>
 
-      {/* Animated Conduits */}
-      <line x1="550" y1="222" x2="520" y2="178" stroke="#0284c7" strokeWidth="4" className="svg-flow" />
-      <line x1="730" y1="222" x2="760" y2="178" stroke="#059669" strokeWidth="4" className="svg-flow" />
-      <line x1="550" y1="268" x2="520" y2="322" stroke="#7c3aed" strokeWidth="4" className="svg-flow" />
-      <line x1="730" y1="268" x2="760" y2="322" stroke="#d97706" strokeWidth="4" className="svg-flow" />
-
-      {coenzymes.map((item) => (
-        <g
-          key={item.name}
-          transform={`translate(${item.x}, ${item.y})`}
-          style={{ opacity: beat >= item.minBeat ? 1 : 0.3, transition: 'opacity 0.55s ease' }}
-        >
-          <rect width="436" height="114" rx="18" fill={item.bg} stroke={item.color} strokeWidth="2.4" />
-          <circle cx="34" cy="36" r="10" fill={item.color} />
-          <text x="56" y="43" fill="#0f172a" fontSize="21" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-            {item.name}
+      {/* Beat 0: Central S-Cofactor Turbine + Thiamine (B1) & Biotin (B7) Rings */}
+      <g className="svg-pop">
+        {/* Central Metabolic Hub */}
+        <g transform="translate(640, 250)" filter="url(#zackDrop6)">
+          <circle r="86" fill="#fef3c7" stroke="#f59e0b" strokeWidth="3.5" strokeDasharray="12 7" className="svg-spin-slow" />
+          <circle r="60" fill="#ffffff" stroke="#0284c7" strokeWidth="3" />
+          <text x="0" y="-4" textAnchor="middle" fill="#b45309" fontSize="18" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+            S-COFACTOR
           </text>
-          <text x="26" y="74" fill="#334155" fontSize="14.5" fontFamily="Inter, sans-serif">
-            {item.role}
-          </text>
-          <text x="26" y="98" fill={item.color} fontSize="11.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-            SULFUR-CONTAINING CO-ENZYME
+          <text x="0" y="20" textAnchor="middle" fill="#0284c7" fontSize="11.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            METABOLISM
           </text>
         </g>
-      ))}
 
-      {/* Bottom Stage: SAM Transmethylation Turbine */}
-      <g transform="translate(84, 412)" style={{ opacity: beat >= 2 ? 1 : 0.3, transition: 'opacity 0.55s ease' }}>
-        <rect width="1112" height="154" rx="22" fill="#ffffff" stroke="#0284c7" strokeWidth="2.4" />
-        <text x="32" y="34" fill="#0284c7" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          SAM (S-ADENOSYL METHIONINE) — UNIVERSAL METHYL (-CH3) DONOR
+        {/* Thiamine (B1) Thiazole Ring */}
+        <path d="M 556 226 L 465 182" stroke="#0284c7" strokeWidth="4.5" className="svg-flow" />
+        <g transform="translate(128, 124)" filter="url(#zackDrop6)">
+          <rect width="340" height="114" rx="57" fill="#f0f9ff" stroke="#0284c7" strokeWidth="2.8" />
+          <polygon points="58,24 88,40 76,74 40,74 28,40" fill="#bae6fd" stroke="#0369a1" strokeWidth="2.5" className="svg-spin-slow" />
+          <text x="58" y="56" textAnchor="middle" fill="#0369a1" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            S
+          </text>
+          <text x="112" y="48" fill="#0f172a" fontSize="20" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+            Thiamine (B1)
+          </text>
+          <text x="112" y="74" fill="#334155" fontSize="13.5" fontFamily="Inter, sans-serif">
+            Thiazole sulfur ring (TPP)
+          </text>
+        </g>
+
+        {/* Biotin (B7) Thiophene Ring */}
+        <path d="M 724 226 L 815 182" stroke="#059669" strokeWidth="4.5" className="svg-flow" />
+        <g transform="translate(812, 124)" filter="url(#zackDrop6)">
+          <rect width="340" height="114" rx="57" fill="#ecfdf5" stroke="#059669" strokeWidth="2.8" />
+          <polygon points="58,24 88,40 76,74 40,74 28,40" fill="#a7f3d0" stroke="#047857" strokeWidth="2.5" className="svg-spin-rev" />
+          <text x="58" y="56" textAnchor="middle" fill="#047857" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            S
+          </text>
+          <text x="112" y="48" fill="#0f172a" fontSize="20" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+            Biotin (B7)
+          </text>
+          <text x="112" y="74" fill="#334155" fontSize="13.5" fontFamily="Inter, sans-serif">
+            Thiophene carboxylation carrier
+          </text>
+        </g>
+      </g>
+
+      {/* Beat 1 (Appears ONLY on Click 1): Lipoic Acid Pendulum + Pantothenic Acid -> CoA-SH */}
+      <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
+        <path d="M 556 274 L 465 318" stroke="#7c3aed" strokeWidth="4.5" className="svg-flow" />
+        <g transform="translate(128, 268)" filter="url(#zackDrop6)">
+          <rect width="340" height="114" rx="57" fill="#f5f3ff" stroke="#7c3aed" strokeWidth="2.8" />
+          {/* Swinging Dithiolane Arm */}
+          <g transform="translate(58, 28)" className="svg-pendulum">
+            <line x1="0" y1="0" x2="0" y2="42" stroke="#7c3aed" strokeWidth="5" strokeLinecap="round" />
+            <circle cx="0" cy="48" r="14" fill="#facc15" stroke="#78350f" strokeWidth="2" />
+            <text x="0" y="52" textAnchor="middle" fill="#0f172a" fontSize="9.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+              S-S
+            </text>
+          </g>
+          <text x="112" y="48" fill="#0f172a" fontSize="20" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+            Lipoic Acid
+          </text>
+          <text x="112" y="74" fill="#334155" fontSize="13.5" fontFamily="Inter, sans-serif">
+            Swinging dithiolane -S-S- arm
+          </text>
+        </g>
+
+        <path d="M 724 274 L 815 318" stroke="#d97706" strokeWidth="4.5" className="svg-flow" />
+        <g transform="translate(812, 268)" filter="url(#zackDrop6)">
+          <rect width="340" height="114" rx="57" fill="#fffbeb" stroke="#d97706" strokeWidth="2.8" />
+          <circle cx="58" cy="57" r="28" fill="#facc15" stroke="#92400e" strokeWidth="2.5" className="svg-pulse" />
+          <text x="58" y="62" textAnchor="middle" fill="#0f172a" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            -SH
+          </text>
+          <text x="106" y="48" fill="#0f172a" fontSize="19" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+            Pantothenic -&gt; CoA
+          </text>
+          <text x="106" y="74" fill="#334155" fontSize="13.5" fontFamily="Inter, sans-serif">
+            High-energy acyl-thioester hook
+          </text>
+        </g>
+      </g>
+
+      {/* Beat 2 (Appears ONLY on Click 2): SAM (S-Adenosyl Methionine) Methyl Cannon */}
+      <g transform="translate(128, 422)" className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`} filter="url(#zackDrop6)">
+        <rect width="1024" height="138" rx="69" fill="#ffffff" stroke="#0284c7" strokeWidth="3" />
+        <text x="512" y="34" textAnchor="middle" fill="#0284c7" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          SAM (S-ADENOSYL METHIONINE) — TRANSMETHYLATION ENGINE
         </text>
 
-        <rect x="32" y="54" width="276" height="78" rx="14" fill="#fffbeb" stroke="#d97706" strokeWidth="2" />
-        <text x="170" y="88" textAnchor="middle" fill="#b45309" fontSize="18" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+        <rect x="42" y="48" width="236" height="68" rx="34" fill="#fef3c7" stroke="#d97706" strokeWidth="2.2" />
+        <text x="160" y="80" textAnchor="middle" fill="#92400e" fontSize="17" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
           Methionine + ATP
         </text>
-        <text x="170" y="112" textAnchor="middle" fill="#475569" fontSize="12.5" fontFamily="JetBrains Mono, monospace">
-          MAT Activation
+        <text x="160" y="100" textAnchor="middle" fill="#475569" fontSize="11.5" fontFamily="JetBrains Mono, monospace">
+          MAT SYNTHESIS
         </text>
 
-        <path d="M 314 93 L 402 93" stroke="#d97706" strokeWidth="5" className="svg-flow" />
+        <path d="M 284 82 L 364 82" stroke="#d97706" strokeWidth="5" className="svg-flow" />
 
-        <rect x="406" y="50" width="290" height="86" rx="16" fill="#e0f2fe" stroke="#0284c7" strokeWidth="2.4" />
-        <text x="551" y="86" textAnchor="middle" fill="#0f172a" fontSize="22" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+        <rect x="368" y="44" width="276" height="76" rx="38" fill="#e0f2fe" stroke="#0284c7" strokeWidth="2.8" />
+        <text x="506" y="80" textAnchor="middle" fill="#0f172a" fontSize="22" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
           SAM (-S+-CH3)
         </text>
-        <text x="551" y="114" textAnchor="middle" fill="#0369a1" fontSize="13" fontWeight="600" fontFamily="Inter, sans-serif">
-          High-energy sulfonium methyl group
+        <text x="506" y="102" textAnchor="middle" fill="#0369a1" fontSize="12" fontWeight="700" fontFamily="Inter, sans-serif">
+          Active Sulfonium Methyl Donor
         </text>
 
-        <path d="M 702 93 L 802 93" stroke="#059669" strokeWidth="5" className="svg-flow" />
-        <circle r="7" fill="#f59e0b">
-          <animateMotion dur="1.3s" repeatCount="indefinite" path="M 702 93 L 802 93" />
+        <path d="M 650 82 L 750 82" stroke="#059669" strokeWidth="5" className="svg-flow" />
+        <circle r="10" fill="#facc15" stroke="#92400e" strokeWidth="2">
+          <animateMotion dur="1.2s" repeatCount="indefinite" path="M 650 82 L 750 82" />
         </circle>
 
-        <rect x="806" y="54" width="274" height="78" rx="14" fill="#ecfdf5" stroke="#059669" strokeWidth="2" />
-        <text x="943" y="88" textAnchor="middle" fill="#047857" fontSize="18" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-          Transmethylation
+        <rect x="754" y="48" width="230" height="68" rx="34" fill="#ecfdf5" stroke="#059669" strokeWidth="2.2" />
+        <text x="869" y="80" textAnchor="middle" fill="#047857" fontSize="17" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          -CH3 Transferred
         </text>
-        <text x="943" y="112" textAnchor="middle" fill="#334155" fontSize="12.5" fontFamily="Inter, sans-serif">
-          Donates -CH3 to acceptor substrates
+        <text x="869" y="100" textAnchor="middle" fill="#334155" fontSize="11.5" fontFamily="Inter, sans-serif">
+          DNA, Neurotransmitters, Lipids
         </text>
       </g>
     </svg>
   );
 }
 
-/** Act 7: PAPS Hepatic Sulfoconjugation Pipeline */
+/** Act 7: Anatomical Liver Lobule & PAPS Sole Sulfate Shuttle Pipeline */
 export function PapsDetoxScene({ beat }) {
   return (
     <svg viewBox="0 0 1280 720" style={{ width: '100%', height: '100%' }}>
-      {/* Stylized Light Anatomical Liver Silhouette */}
+      <defs>
+        <linearGradient id="liverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fecdd3" />
+          <stop offset="100%" stopColor="#fda4af" />
+        </linearGradient>
+        <filter id="zackDrop7" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#0f172a" floodOpacity="0.14" />
+        </filter>
+      </defs>
+
+      {/* Anatomical Liver Silhouette Backdrop */}
       <path
-        d="M 160 220 C 160 110, 440 72, 760 100 C 1020 120, 1140 205, 1080 320 C 1020 420, 810 385, 660 430 C 480 488, 178 430, 160 220 Z"
-        fill="#ffe4e6"
-        fillOpacity="0.45"
-        stroke="#fb7185"
-        strokeWidth="2.5"
+        d="M 220 228 C 220 112, 480 86, 770 114 C 1020 136, 1110 218, 1054 334 C 998 438, 794 404, 654 446 C 480 502, 236 440, 220 228 Z"
+        fill="url(#liverGrad)"
+        fillOpacity="0.38"
+        stroke="#f43f5e"
+        strokeWidth="3"
       />
-      <text x="640" y="138" textAnchor="middle" fill="#be123c" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-        HEPATIC SULFOCONJUGATION PIPELINE (LIVER LOBULE)
+      <text x="640" y="136" textAnchor="middle" fill="#be123c" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        HEPATIC SULFOCONJUGATION PIPELINE
       </text>
 
-      {/* Main Fluid Conduit Across All 3 Stages */}
-      <path d="M 380 286 L 900 286" stroke="#bae6fd" strokeWidth="14" strokeLinecap="round" />
-      <path d="M 380 286 L 900 286" stroke="#d97706" strokeWidth="5" className="svg-flow" />
-
-      {/* Stage 1: Input Stage */}
-      <g transform="translate(84, 174)">
-        <rect width="318" height="232" rx="20" fill="#ffffff" stroke="#e11d48" strokeWidth="2.4" />
-        <rect width="318" height="44" rx="20" fill="#ffe4e6" />
-        <text x="159" y="28" textAnchor="middle" fill="#be123c" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          1. INPUT TO LIVER
+      {/* Beat 0: Gut Toxins (Phenols & Indoles) + GAG Precursors Entering Liver */}
+      <g transform="translate(88, 198)" className="svg-pop" filter="url(#zackDrop7)">
+        <circle cx="136" cy="108" r="102" fill="#fff1f2" stroke="#e11d48" strokeWidth="3.5" />
+        <text x="136" y="64" textAnchor="middle" fill="#be123c" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          1. PORTAL INPUT
         </text>
-        <text x="24" y="82" fill="#0f172a" fontSize="17" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-          Incoming Substrates:
+        <circle cx="96" cy="108" r="24" fill="#fda4af" stroke="#be123c" strokeWidth="2" />
+        <text x="96" y="113" textAnchor="middle" fill="#881337" fontSize="11.5" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          Phenol
         </text>
-        <text x="24" y="114" fill="#334155" fontSize="14" fontFamily="Inter, sans-serif">
-          - Toxic phenols &amp; indoles
+        <circle cx="176" cy="108" r="24" fill="#fda4af" stroke="#be123c" strokeWidth="2" />
+        <text x="176" y="113" textAnchor="middle" fill="#881337" fontSize="11.5" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          Indole
         </text>
-        <text x="36" y="136" fill="#64748b" fontSize="12.5" fontFamily="Inter, sans-serif">
-          (from gut bacterial action)
-        </text>
-        <text x="24" y="174" fill="#334155" fontSize="14" fontFamily="Inter, sans-serif">
-          - Glycosaminoglycan
-        </text>
-        <text x="36" y="196" fill="#334155" fontSize="14" fontFamily="Inter, sans-serif">
-          (GAG) matrix precursors
+        <rect x="64" y="148" width="144" height="32" rx="16" fill="#ffffff" stroke="#e11d48" strokeWidth="1.8" />
+        <text x="136" y="169" textAnchor="middle" fill="#0f172a" fontSize="12" fontWeight="700" fontFamily="Inter, sans-serif">
+          + GAG Precursors
         </text>
       </g>
 
-      {/* Stage 2: PAPS Monopoly Catalyst */}
-      <g transform="translate(468, 156)" style={{ opacity: beat >= 1 ? 1 : 0.35, transition: 'opacity 0.55s ease' }}>
-        <rect width="344" height="268" rx="24" fill="#fffbeb" stroke="#d97706" strokeWidth="3.2" />
-        <rect width="344" height="48" rx="24" fill="#fde68a" />
-        <text x="172" y="30" textAnchor="middle" fill="#92400e" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          2. SOLE CATALYST: PAPS
-        </text>
-        <circle cx="172" cy="118" r="42" fill="#facc15" stroke="#b45309" strokeWidth="2.5" className="svg-float" />
-        <text x="172" y="125" textAnchor="middle" fill="#0f172a" fontSize="19" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          SO4(2-)
-        </text>
-        <text x="172" y="186" textAnchor="middle" fill="#b45309" fontSize="17" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-          ONLY Active Sulfate Donor
-        </text>
-        <text x="172" y="214" textAnchor="middle" fill="#334155" fontSize="13.5" fontFamily="Inter, sans-serif">
-          Phosphoadenosine Phosphosulfate
-        </text>
-        <text x="172" y="238" textAnchor="middle" fill="#64748b" fontSize="12" fontFamily="JetBrains Mono, monospace">
-          MANDATORY FOR SULFATION
-        </text>
+      {/* Beat 1 (Appears ONLY on Click 1): PAPS Monopoly Sulfate Donor */}
+      <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
+        <path d="M 332 306 L 474 306" stroke="#e11d48" strokeWidth="7" className="svg-flow" />
+
+        <g transform="translate(640, 306)" filter="url(#zackDrop7)">
+          <circle r="124" fill="#fffbeb" stroke="#d97706" strokeWidth="4" />
+          <circle r="102" fill="none" stroke="#f59e0b" strokeWidth="4" strokeDasharray="16 8" className="svg-spin-slow" />
+          <text x="0" y="-56" textAnchor="middle" fill="#92400e" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            SOLE DONOR
+          </text>
+          <text x="0" y="-12" textAnchor="middle" fill="#b45309" fontSize="36" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+            PAPS
+          </text>
+          <circle cx="0" cy="40" r="32" fill="#facc15" stroke="#92400e" strokeWidth="2.5" className="svg-float" />
+          <text x="0" y="46" textAnchor="middle" fill="#0f172a" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            SO4(2-)
+          </text>
+        </g>
+
+        <g transform="translate(270, 480)" filter="url(#zackDrop7)">
+          <rect width="740" height="62" rx="31" fill="#ffffff" stroke="#d97706" strokeWidth="2.5" />
+          <text x="370" y="37" textAnchor="middle" fill="#92400e" fontSize="15.5" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+            Sulfate for GAGs or Phenol Detoxification can ONLY come from PAPS
+          </text>
+        </g>
       </g>
 
-      {/* Stage 3: Output Stage */}
-      <g transform="translate(878, 174)" style={{ opacity: beat >= 2 ? 1 : 0.35, transition: 'opacity 0.55s ease' }}>
-        <rect width="318" height="232" rx="20" fill="#ffffff" stroke="#059669" strokeWidth="2.4" />
-        <rect width="318" height="44" rx="20" fill="#d1fae5" />
-        <text x="159" y="28" textAnchor="middle" fill="#047857" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          3. DETOXIFIED OUTPUT
-        </text>
-        <text x="24" y="82" fill="#047857" fontSize="17" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-          Water-Soluble Conjugates:
-        </text>
-        <text x="24" y="116" fill="#0f172a" fontSize="16" fontWeight="700" fontFamily="Inter, sans-serif">
-          Indoxyl Sulfate
-        </text>
-        <text x="24" y="142" fill="#475569" fontSize="13.5" fontFamily="Inter, sans-serif">
-          Safely cleared in urine via
-        </text>
-        <text x="24" y="162" fill="#475569" fontSize="13.5" fontFamily="Inter, sans-serif">
-          renal glomerular filtration.
-        </text>
-        <text x="24" y="202" fill="#0284c7" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          + SULFATED GAGs
-        </text>
-      </g>
-
-      {beat >= 1 && (
-        <circle r="8" fill="#d97706">
-          <animateMotion dur="1.8s" repeatCount="indefinite" path="M 400 286 L 880 286" />
+      {/* Beat 2 (Appears ONLY on Click 2): Detoxified Indoxyl Sulfate + Renal Clearance */}
+      <g className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`}>
+        <path d="M 768 306 L 948 306" stroke="#059669" strokeWidth="7" className="svg-flow" />
+        <circle r="10" fill="#facc15" stroke="#92400e" strokeWidth="2">
+          <animateMotion dur="1.5s" repeatCount="indefinite" path="M 332 306 L 948 306" />
         </circle>
-      )}
 
-      {/* Key Biochemical Rule Banner */}
-      <g transform="translate(140, 456)">
-        <rect width="1000" height="106" rx="18" fill="#ffffff" stroke="#f59e0b" strokeWidth="2.2" />
-        <text x="500" y="38" textAnchor="middle" fill="#b45309" fontSize="17" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-          KEY BIOCHEMICAL RULE: PAPS MONOPOLY
-        </text>
-        <text x="500" y="66" textAnchor="middle" fill="#334155" fontSize="14.5" fontFamily="Inter, sans-serif">
-          If sulfate is to be introduced into glycosaminoglycans or phenols for detoxification,
-        </text>
-        <text x="500" y="88" textAnchor="middle" fill="#0284c7" fontSize="14.5" fontWeight="700" fontFamily="Inter, sans-serif">
-          it can ONLY be donated by Phosphoadenosine Phosphosulfate (PAPS).
-        </text>
+        <g transform="translate(952, 198)" filter="url(#zackDrop7)">
+          <circle cx="120" cy="108" r="102" fill="#ecfdf5" stroke="#059669" strokeWidth="3.5" className="svg-pulse" />
+          <text x="120" y="64" textAnchor="middle" fill="#047857" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            3. SAFE EXCRETION
+          </text>
+          <text x="120" y="102" textAnchor="middle" fill="#0f172a" fontSize="20" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+            Indoxyl Sulfate
+          </text>
+          <text x="120" y="128" textAnchor="middle" fill="#059669" fontSize="13" fontWeight="700" fontFamily="Inter, sans-serif">
+            Water-Soluble Urine Output
+          </text>
+          <rect x="44" y="148" width="152" height="32" rx="16" fill="#ffffff" stroke="#0284c7" strokeWidth="1.8" />
+          <text x="120" y="169" textAnchor="middle" fill="#0369a1" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            + SULFATED GAGs
+          </text>
+        </g>
       </g>
     </svg>
   );
 }
 
-/** Act 8: Hepatic Oxidation -> Renal Clearance -> ~1.0 g/day Urinary Breakdown (80/10/10) */
+/** Act 8: Liver Oxidation -> Kidney Drip -> ~1 g/day Beaker -> Live 80 / 10 / 10 Columns */
 export function ExcretionFlowScene({ beat }) {
   return (
     <svg viewBox="0 0 1280 720" style={{ width: '100%', height: '100%' }}>
-      {/* Top 3 Physiological Stations */}
-      <g transform="translate(84, 118)">
-        <rect width="320" height="122" rx="18" fill="#fff1f2" stroke="#e11d48" strokeWidth="2.2" />
-        <text x="160" y="38" textAnchor="middle" fill="#be123c" fontSize="15.5" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-          1. HEPATIC OXIDATION
+      <defs>
+        <filter id="zackDrop8" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#0f172a" floodOpacity="0.14" />
+        </filter>
+      </defs>
+
+      {/* Beat 0: Liver Oxidation into Sulfate (SO4) */}
+      <g transform="translate(110, 126)" className="svg-pop" filter="url(#zackDrop8)">
+        <path
+          d="M 20 84 C 20 26, 140 10, 260 28 C 340 42, 360 94, 310 132 C 254 170, 160 156, 108 168 C 46 184, 20 144, 20 84 Z"
+          fill="#ffe4e6"
+          stroke="#e11d48"
+          strokeWidth="3.5"
+        />
+        <text x="180" y="76" textAnchor="middle" fill="#be123c" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          1. LIVER OXIDATION
         </text>
-        <text x="160" y="68" textAnchor="middle" fill="#334155" fontSize="14" fontFamily="Inter, sans-serif">
-          All sulfur groups oxidized in liver
-        </text>
-        <text x="160" y="98" textAnchor="middle" fill="#b45309" fontSize="16" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          -&gt; Sulfate (SO4)
+        <text x="180" y="106" textAnchor="middle" fill="#0f172a" fontSize="18" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          All S -&gt; Sulfate (SO4)
         </text>
       </g>
 
-      <path d="M 408 179 L 478 179" stroke="#d97706" strokeWidth="5" className="svg-flow" />
+      {/* Beat 1 (Appears ONLY on Click 1): Kidney Filtration Dripping into 1.0 g/day Flask */}
+      <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
+        <path d="M 434 210 L 548 210" stroke="#d97706" strokeWidth="6" className="svg-flow" />
+        <circle r="8" fill="#facc15" stroke="#92400e" strokeWidth="2">
+          <animateMotion dur="1.2s" repeatCount="indefinite" path="M 434 210 L 548 210" />
+        </circle>
 
-      <g transform="translate(480, 118)" style={{ opacity: beat >= 1 ? 1 : 0.35, transition: 'opacity 0.5s ease' }}>
-        <rect width="320" height="122" rx="18" fill="#f0f9ff" stroke="#0284c7" strokeWidth="2.2" />
-        <text x="160" y="38" textAnchor="middle" fill="#0369a1" fontSize="15.5" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-          2. RENAL FILTRATION
-        </text>
-        <text x="160" y="68" textAnchor="middle" fill="#334155" fontSize="14" fontFamily="Inter, sans-serif">
-          Cleared via kidneys into urine
-        </text>
-        <text x="160" y="98" textAnchor="middle" fill="#0284c7" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          Urinary Excretion
-        </text>
+        {/* Stylized Bean-Shaped Kidney */}
+        <g transform="translate(556, 132)" filter="url(#zackDrop8)">
+          <path
+            d="M 88 12 C 154 12, 186 58, 174 114 C 164 164, 118 186, 76 168 C 46 154, 46 124, 62 104 C 72 90, 72 78, 60 66 C 44 48, 52 12, 88 12 Z"
+            fill="#e0f2fe"
+            stroke="#0284c7"
+            strokeWidth="3.5"
+          />
+          <text x="112" y="88" textAnchor="middle" fill="#0369a1" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            2. KIDNEY
+          </text>
+          <text x="112" y="110" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+            Filtration
+          </text>
+        </g>
+
+        <path d="M 736 210 L 856 210" stroke="#0284c7" strokeWidth="6" className="svg-flow" />
+
+        {/* 3D Graduated Daily Output Flask */}
+        <g transform="translate(866, 118)" filter="url(#zackDrop8)">
+          <path d="M 74 12 L 134 12 L 142 64 L 188 158 C 194 174, 184 188, 166 188 L 42 188 C 24 188, 14 174, 20 158 L 66 64 Z" fill="#ffffff" stroke="#64748b" strokeWidth="3.5" />
+          <path d="M 46 116 L 162 116 L 182 158 C 186 170, 178 182, 164 182 L 44 182 C 30 182, 22 170, 26 158 Z" fill="#fde047" />
+          <text x="104" y="156" textAnchor="middle" fill="#78350f" fontSize="24" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+            ~1.0 g/day
+          </text>
+          <text x="104" y="210" textAnchor="middle" fill="#92400e" fontSize="12.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            TOTAL URINARY SULFUR
+          </text>
+        </g>
       </g>
 
-      <path d="M 804 179 L 874 179" stroke="#0284c7" strokeWidth="5" className="svg-flow" />
+      {/* Beat 2 (Appears ONLY on Click 2): Animated 80% / 10% / 10% Liquid Breakdown */}
+      <g transform="translate(110, 358)" className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`} filter="url(#zackDrop8)">
+        <rect width="1060" height="206" rx="26" fill="#ffffff" stroke="#cbd5e1" strokeWidth="2.4" />
 
-      <g transform="translate(876, 118)" style={{ opacity: beat >= 1 ? 1 : 0.35, transition: 'opacity 0.5s ease' }}>
-        <rect width="320" height="122" rx="18" fill="#fffbeb" stroke="#d97706" strokeWidth="2.6" />
-        <text x="160" y="38" textAnchor="middle" fill="#92400e" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          3. CALIBRATED DAILY OUTPUT
-        </text>
-        <text x="160" y="92" textAnchor="middle" fill="#d97706" fontSize="38" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-          ~1.0 g / day
-        </text>
-      </g>
-
-      {/* Animated 80 / 10 / 10 Partition Panel */}
-      <g transform="translate(84, 266)" style={{ opacity: beat >= 2 ? 1 : 0.32, transition: 'opacity 0.55s ease' }}>
-        <rect width="1112" height="304" rx="24" fill="#ffffff" stroke="#cbd5e1" strokeWidth="2" />
-        <text x="36" y="42" fill="#0f172a" fontSize="19" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-          Three Categories of Urinary Sulfur (Total ~1 g/day = 100%)
-        </text>
-
-        {/* Animated Stacked Meter */}
-        <rect x="36" y="62" width="1040" height="44" rx="12" fill="#f1f5f9" stroke="#cbd5e1" />
-        <rect
-          x="40"
-          y="66"
-          width={beat >= 2 ? 824 : 80}
-          height="36"
-          rx="9"
-          fill="#facc15"
-          style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }}
-        />
-        <rect
-          x="868"
-          y="66"
-          width={beat >= 2 ? 102 : 0}
-          height="36"
-          rx="6"
-          fill="#06b6d4"
-          style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }}
-        />
-        <rect
-          x="974"
-          y="66"
-          width={beat >= 2 ? 98 : 0}
-          height="36"
-          rx="8"
-          fill="#8b5cf6"
-          style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }}
-        />
-        <text x="452" y="90" textAnchor="middle" fill="#0f172a" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        {/* Horizontal Animated Ratio Bar */}
+        <rect x="34" y="26" width="992" height="44" rx="14" fill="#f1f5f9" stroke="#cbd5e1" />
+        <rect x="38" y="30" width={beat >= 2 ? 786 : 60} height="36" rx="10" fill="#facc15" style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }} />
+        <rect x="828" y="30" width={beat >= 2 ? 98 : 0} height="36" rx="6" fill="#06b6d4" style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }} />
+        <rect x="930" y="30" width={beat >= 2 ? 94 : 0} height="36" rx="8" fill="#8b5cf6" style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }} />
+        <text x="430" y="53" textAnchor="middle" fill="#0f172a" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
           80% INORGANIC SULFATES
         </text>
 
-        {/* Category Cards */}
-        <g transform="translate(36, 128)">
-          <rect width="330" height="152" rx="16" fill="#fffbeb" stroke="#d97706" strokeWidth="2" />
-          <text x="22" y="38" fill="#d97706" fontSize="28" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+        {/* Three Fraction Pill Gauges */}
+        <g transform="translate(34, 88)">
+          <rect width="318" height="96" rx="18" fill="#fffbeb" stroke="#d97706" strokeWidth="2.2" />
+          <text x="24" y="42" fill="#d97706" fontSize="30" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
             80%
           </text>
-          <text x="96" y="36" fill="#0f172a" fontSize="17" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          <text x="104" y="38" fill="#0f172a" fontSize="16.5" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
             Inorganic Sulfates
           </text>
-          <text x="22" y="72" fill="#334155" fontSize="13.5" fontFamily="Inter, sans-serif">
-            Proportional to dietary protein intake.
-          </text>
-          <text x="22" y="94" fill="#334155" fontSize="13.5" fontFamily="Inter, sans-serif">
-            Isolated directly with BaCl2 reagent.
-          </text>
-          <text x="22" y="130" fill="#92400e" fontSize="12.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-            DIRECT WHITE BaSO4 PRECIPITATE
+          <text x="24" y="72" fill="#475569" fontSize="13" fontFamily="Inter, sans-serif">
+            Proportional to dietary protein intake
           </text>
         </g>
 
-        <g transform="translate(391, 128)">
-          <rect width="330" height="152" rx="16" fill="#f0f9ff" stroke="#0284c7" strokeWidth="2" />
-          <text x="22" y="38" fill="#0284c7" fontSize="28" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+        <g transform="translate(371, 88)">
+          <rect width="318" height="96" rx="18" fill="#f0f9ff" stroke="#0284c7" strokeWidth="2.2" />
+          <text x="24" y="42" fill="#0284c7" fontSize="30" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
             10%
           </text>
-          <text x="96" y="36" fill="#0f172a" fontSize="17" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          <text x="104" y="38" fill="#0f172a" fontSize="16.5" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
             Ethereal / Organic
           </text>
-          <text x="22" y="72" fill="#334155" fontSize="13.5" fontFamily="Inter, sans-serif">
-            Conjugated phenol &amp; indoxyl sulfates.
-          </text>
-          <text x="22" y="94" fill="#334155" fontSize="13.5" fontFamily="Inter, sans-serif">
-            Marks intestinal putrefaction &amp; stasis.
-          </text>
-          <text x="22" y="130" fill="#0369a1" fontSize="12.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-            BOIL WITH HCl + ADD BaCl2
+          <text x="24" y="72" fill="#475569" fontSize="13" fontFamily="Inter, sans-serif">
+            Conjugated phenol &amp; indoxyl sulfates
           </text>
         </g>
 
-        <g transform="translate(746, 128)">
-          <rect width="330" height="152" rx="16" fill="#f5f3ff" stroke="#7c3aed" strokeWidth="2" />
-          <text x="22" y="38" fill="#7c3aed" fontSize="28" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+        <g transform="translate(708, 88)">
+          <rect width="318" height="96" rx="18" fill="#f5f3ff" stroke="#7c3aed" strokeWidth="2.2" />
+          <text x="24" y="42" fill="#7c3aed" fontSize="30" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
             10%
           </text>
-          <text x="96" y="36" fill="#0f172a" fontSize="17" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          <text x="104" y="38" fill="#0f172a" fontSize="16.5" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
             Neutral Sulfur
           </text>
-          <text x="22" y="72" fill="#334155" fontSize="13.5" fontFamily="Inter, sans-serif">
-            Unoxidized (amino acids, thiocyanates).
-          </text>
-          <text x="22" y="94" fill="#334155" fontSize="13.5" fontFamily="Inter, sans-serif">
-            Diet-independent; elevated in jaundice.
-          </text>
-          <text x="22" y="130" fill="#6d28d9" fontSize="12.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-            TAUROCHOLIC ACID / AMINO ACIDURIA
+          <text x="24" y="72" fill="#475569" fontSize="13" fontFamily="Inter, sans-serif">
+            Unoxidized; does NOT vary with diet
           </text>
         </g>
       </g>
@@ -351,207 +358,242 @@ export function ExcretionFlowScene({ beat }) {
   );
 }
 
-/** Act 9: Interactive Wet-Lab Diagnostics — 3 Animated Test Tubes with Live Reagent Triggers */
+/** Act 9: Wet-Lab Diagnostic Bench — Tubes React Sequentially on Click (Beats 0 -> 1 -> 2 -> 3) */
 export function DiagnosticLabScene({ beat }) {
-  const [tube1Tested, setTube1Tested] = useState(false);
-  const [tube2Boiled, setTube2Boiled] = useState(false);
-  const [tube3Jaundice, setTube3Jaundice] = useState(false);
+  const [tube1Manual, setTube1Manual] = useState(null);
+  const [tube2Manual, setTube2Manual] = useState(null);
+  const [tube3Manual, setTube3Manual] = useState(null);
 
-  const showTube1Ppt = tube1Tested || beat >= 0;
-  const showTube2Ppt = tube2Boiled || beat >= 1;
-  const showTube3Marker = tube3Jaundice || beat >= 2;
+  const showTube1Ppt = tube1Manual !== null ? tube1Manual : beat >= 1;
+  const showTube2Ppt = tube2Manual !== null ? tube2Manual : beat >= 2;
+  const showTube3Spike = tube3Manual !== null ? tube3Manual : beat >= 3;
 
   return (
-    <div style={{ width: '100%', height: '100%', position: 'relative' }}>
-      <svg viewBox="0 0 1280 720" style={{ width: '100%', height: '100%' }}>
-        {/* Lab Bench Surface */}
-        <rect x="64" y="114" width="1152" height="412" rx="26" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
+    <svg viewBox="0 0 1280 720" style={{ width: '100%', height: '100%' }}>
+      <defs>
+        <filter id="zackDrop9" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#0f172a" floodOpacity="0.14" />
+        </filter>
+      </defs>
 
-        {/* Tube 1: Inorganic Sulfates (80%) */}
-        <g transform="translate(104, 134)">
-          <rect width="332" height="368" rx="20" fill="#ffffff" stroke="#d97706" strokeWidth="2.4" />
-          <text x="166" y="34" textAnchor="middle" fill="#b45309" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-            INORGANIC SULFATES (80%)
-          </text>
-          <path d="M 134 62 L 134 226 A 32 32 0 0 0 198 226 L 198 62" fill="#f1f5f9" stroke="#64748b" strokeWidth="3" />
-          <path d="M 137 126 L 137 226 A 29 29 0 0 0 195 226 L 195 126 Z" fill="#fef08a" />
-          {showTube1Ppt && (
-            <g>
-              <path d="M 137 206 L 137 226 A 29 29 0 0 0 195 226 L 195 206 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
-              {[148, 160, 174, 154, 184].map((cx, idx) => (
-                <circle
-                  key={idx}
-                  cx={cx}
-                  cy={132}
-                  r="4"
-                  fill="#ffffff"
-                  stroke="#94a3b8"
-                  strokeWidth="0.8"
-                  style={{ animation: `snowFall ${1.4 + idx * 0.22}s linear infinite` }}
-                />
-              ))}
-            </g>
-          )}
-          <text x="166" y="290" textAnchor="middle" fill="#0f172a" fontSize="16" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-            Direct BaCl2 Reagent
-          </text>
-          <text x="166" y="314" textAnchor="middle" fill="#b45309" fontSize="13.5" fontWeight="600" fontFamily="Inter, sans-serif">
-            Immediate white BaSO4 precipitate
-          </text>
-          <text x="166" y="336" textAnchor="middle" fill="#475569" fontSize="12.5" fontFamily="Inter, sans-serif">
-            Proportional to protein intake
-          </text>
-        </g>
+      {/* Bright Lab Bench Surface */}
+      <rect x="86" y="486" width="1108" height="26" rx="13" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
 
-        {/* Tube 2: Ethereal / Conjugated Sulfates (10%) */}
-        <g transform="translate(474, 134)">
-          <rect width="332" height="368" rx="20" fill="#ffffff" stroke="#0284c7" strokeWidth="2.4" />
-          <text x="166" y="34" textAnchor="middle" fill="#0369a1" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-            ETHEREAL SULFATES (10%)
-          </text>
-          <path d="M 134 62 L 134 212 A 32 32 0 0 0 198 212 L 198 62" fill="#f1f5f9" stroke="#64748b" strokeWidth="3" />
-          <path d="M 137 126 L 137 212 A 29 29 0 0 0 195 212 L 195 126 Z" fill="#bae6fd" />
-          {showTube2Ppt && (
-            <g>
-              <path d="M 154 264 Q 166 236, 178 264 Q 166 274, 154 264 Z" fill="#f97316" />
-              <path d="M 160 264 Q 166 246, 172 264 Z" fill="#0284c7" />
-              {[150, 166, 182].map((cx, idx) => (
-                <circle
-                  key={idx}
-                  cx={cx}
-                  cy={204}
-                  r="3.5"
-                  fill="#0284c7"
-                  style={{ animation: `bubbleRise ${1.1 + idx * 0.2}s ease-in infinite` }}
-                />
-              ))}
-              <path d="M 137 196 L 137 212 A 29 29 0 0 0 195 212 L 195 196 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
-            </g>
-          )}
-          <text x="166" y="294" textAnchor="middle" fill="#0f172a" fontSize="16" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-            Boil with HCl + BaCl2
-          </text>
-          <text x="166" y="318" textAnchor="middle" fill="#0369a1" fontSize="13.5" fontWeight="600" fontFamily="Inter, sans-serif">
-            Gut bacterial putrefaction / stasis
-          </text>
-          <text x="166" y="340" textAnchor="middle" fill="#475569" fontSize="12.5" fontFamily="Inter, sans-serif">
-            No direct ppt; requires acid boiling
-          </text>
-        </g>
-
-        {/* Tube 3: Neutral / Unoxidized Sulfur (10%) */}
-        <g transform="translate(844, 134)">
-          <rect width="332" height="368" rx="20" fill="#ffffff" stroke="#7c3aed" strokeWidth="2.4" />
-          <text x="166" y="34" textAnchor="middle" fill="#6d28d9" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-            NEUTRAL SULFUR (10%)
-          </text>
-          <path d="M 134 62 L 134 226 A 32 32 0 0 0 198 226 L 198 62" fill="#f1f5f9" stroke="#64748b" strokeWidth="3" />
-          <path
-            d="M 137 126 L 137 226 A 29 29 0 0 0 195 226 L 195 126 Z"
-            fill={showTube3Marker ? '#fbbf24' : '#ddd6fe'}
-          />
-          {showTube3Marker && (
-            <text x="166" y="182" textAnchor="middle" fill="#78350f" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              ELEVATED
-            </text>
-          )}
-          <text x="166" y="290" textAnchor="middle" fill="#0f172a" fontSize="16" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-            Diet-Independent Fraction
-          </text>
-          <text x="166" y="314" textAnchor="middle" fill="#6d28d9" fontSize="13.5" fontWeight="600" fontFamily="Inter, sans-serif">
-            Obstructive jaundice (taurocholic acid)
-          </text>
-          <text x="166" y="336" textAnchor="middle" fill="#475569" fontSize="12.5" fontFamily="Inter, sans-serif">
-            &amp; amino acidurias (urochrome, SCN-)
-          </text>
-        </g>
-      </svg>
-
-      {/* Interactive Lab Triggers positioned cleanly above the Explainer Caption */}
-      <div
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          position: 'absolute',
-          left: '8%',
-          right: '8%',
-          bottom: '134px',
-          display: 'flex',
-          justifyContent: 'space-around',
-          gap: '16px',
-          zIndex: 20,
+      {/* TUBE 1: INORGANIC (80%) — Appears Beat 0, Precipitates on Beat 1 */}
+      <g
+        transform="translate(154, 134)"
+        style={{ cursor: 'pointer' }}
+        onClick={(e) => {
+          e.stopPropagation();
+          setTube1Manual((prev) => (prev === null ? !showTube1Ppt : !prev));
         }}
       >
-        <button type="button" className="hud-btn accent" onClick={() => setTube1Tested((v) => !v)}>
-          {tube1Tested ? 'Reset Tube 1' : 'Run Direct BaCl2'}
-        </button>
-        <button type="button" className="hud-btn accent" onClick={() => setTube2Boiled((v) => !v)}>
-          {tube2Boiled ? 'Reset Tube 2' : 'Boil HCl + BaCl2'}
-        </button>
-        <button type="button" className="hud-btn accent" onClick={() => setTube3Jaundice((v) => !v)}>
-          {tube3Jaundice ? 'Reset Marker' : 'Simulate Jaundice Spike'}
-        </button>
-      </div>
-    </div>
+        <text x="120" y="24" textAnchor="middle" fill="#b45309" fontSize="15.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          1. INORGANIC (80%)
+        </text>
+        {/* Dropper Squeezing BaCl2 on Beat 1 */}
+        {showTube1Ppt && (
+          <g className="svg-pop">
+            <rect x="110" y="34" width="20" height="32" rx="8" fill="#0284c7" />
+            <polygon points="114,66 126,66 120,84" fill="#bae6fd" stroke="#0284c7" strokeWidth="1.5" />
+            <circle cx="120" cy="88" r="5" fill="#0284c7" className="svg-drip" />
+          </g>
+        )}
+        {/* 3D Glass Tube */}
+        <path d="M 84 96 L 84 294 A 36 36 0 0 0 156 294 L 156 96" fill="#ffffff" stroke="#64748b" strokeWidth="4" filter="url(#zackDrop9)" />
+        <path d="M 88 168 L 88 294 A 32 32 0 0 0 152 294 L 152 168 Z" fill="#fef08a" />
+        {/* White BaSO4 Precipitate */}
+        {showTube1Ppt && (
+          <g>
+            <path d="M 88 268 L 88 294 A 32 32 0 0 0 152 294 L 152 268 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+            {[98, 110, 122, 134, 144].map((cx, idx) => (
+              <circle
+                key={cx}
+                cx={cx}
+                cy={176}
+                r="4.5"
+                fill="#ffffff"
+                stroke="#94a3b8"
+                strokeWidth="0.9"
+                style={{ animation: `snowFall ${1.3 + idx * 0.2}s linear infinite` }}
+              />
+            ))}
+          </g>
+        )}
+        <rect x="20" y="380" width="200" height="44" rx="22" fill={showTube1Ppt ? '#fef3c7' : '#f1f5f9'} stroke="#d97706" strokeWidth="2" />
+        <text x="120" y="407" textAnchor="middle" fill="#92400e" fontSize="13" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          {showTube1Ppt ? 'BaCl2 -> White BaSO4' : 'Click: Add BaCl2'}
+        </text>
+      </g>
+
+      {/* TUBE 2: ETHEREAL (10%) — Appears Beat 0, Boils with HCl + Precipitates on Beat 2 */}
+      <g
+        transform="translate(520, 134)"
+        style={{ cursor: 'pointer' }}
+        onClick={(e) => {
+          e.stopPropagation();
+          setTube2Manual((prev) => (prev === null ? !showTube2Ppt : !prev));
+        }}
+      >
+        <text x="120" y="24" textAnchor="middle" fill="#0369a1" fontSize="15.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          2. ETHEREAL (10%)
+        </text>
+        <path d="M 84 96 L 84 268 A 36 36 0 0 0 156 268 L 156 96" fill="#ffffff" stroke="#64748b" strokeWidth="4" filter="url(#zackDrop9)" />
+        <path d="M 88 168 L 88 268 A 32 32 0 0 0 152 268 L 152 168 Z" fill="#bae6fd" />
+        {showTube2Ppt && (
+          <g className="svg-pop">
+            {/* Bunsen Burner Nozzle & Flickering Flame */}
+            <rect x="110" y="342" width="20" height="24" rx="4" fill="#475569" />
+            <g transform="translate(120, 342)" className="svg-flame">
+              <path d="M -16 0 Q 0 -46, 16 0 Q 0 10, -16 0 Z" fill="#f97316" />
+              <path d="M -8 0 Q 0 -26, 8 0 Z" fill="#0284c7" />
+            </g>
+            {[102, 120, 138].map((cx, idx) => (
+              <circle
+                key={cx}
+                cx={cx}
+                cy={256}
+                r="4"
+                fill="#0284c7"
+                style={{ animation: `bubbleRise ${1.0 + idx * 0.22}s ease-in infinite` }}
+              />
+            ))}
+            <path d="M 88 250 L 88 268 A 32 32 0 0 0 152 268 L 152 250 Z" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+          </g>
+        )}
+        <rect x="16" y="380" width="208" height="44" rx="22" fill={showTube2Ppt ? '#e0f2fe' : '#f1f5f9'} stroke="#0284c7" strokeWidth="2" />
+        <text x="120" y="407" textAnchor="middle" fill="#0369a1" fontSize="13" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          {showTube2Ppt ? 'Boil HCl + BaCl2 -> ppt' : 'Click: Boil HCl + BaCl2'}
+        </text>
+      </g>
+
+      {/* TUBE 3: NEUTRAL (10%) — Appears Beat 0, Jaundice Spike on Beat 3 */}
+      <g
+        transform="translate(886, 134)"
+        style={{ cursor: 'pointer' }}
+        onClick={(e) => {
+          e.stopPropagation();
+          setTube3Manual((prev) => (prev === null ? !showTube3Spike : !prev));
+        }}
+      >
+        <text x="120" y="24" textAnchor="middle" fill="#6d28d9" fontSize="15.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          3. NEUTRAL (10%)
+        </text>
+        <path d="M 84 96 L 84 294 A 36 36 0 0 0 156 294 L 156 96" fill="#ffffff" stroke="#64748b" strokeWidth="4" filter="url(#zackDrop9)" />
+        <path
+          d={
+            showTube3Spike
+              ? 'M 88 122 L 88 294 A 32 32 0 0 0 152 294 L 152 122 Z'
+              : 'M 88 188 L 88 294 A 32 32 0 0 0 152 294 L 152 188 Z'
+          }
+          fill={showTube3Spike ? '#f59e0b' : '#ddd6fe'}
+          style={{ transition: 'all 0.65s ease' }}
+        />
+        {showTube3Spike && (
+          <g className="svg-pop">
+            <rect x="64" y="190" width="112" height="32" rx="16" fill="#ffffff" stroke="#b45309" strokeWidth="2" />
+            <text x="120" y="211" textAnchor="middle" fill="#92400e" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+              JAUNDICE SPIKE
+            </text>
+          </g>
+        )}
+        <rect x="12" y="380" width="216" height="44" rx="22" fill={showTube3Spike ? '#f5f3ff' : '#f1f5f9'} stroke="#7c3aed" strokeWidth="2" />
+        <text x="120" y="407" textAnchor="middle" fill="#6d28d9" fontSize="12.5" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          {showTube3Spike ? 'Taurocholic Acid Elevated' : 'Click: Jaundice Marker'}
+        </text>
+      </g>
+    </svg>
   );
 }
 
-/** Act 10: Complete Sulfur Homeostatic Loop + Biochemical MP4 Reel Trigger */
+/** Act 10: Complete Sulfur Homeostatic Circuit — Sequential Beat Reveal + MP4 Video Reel */
 export function SynthesisTheaterScene({ beat, onOpenVideo }) {
   return (
     <svg viewBox="0 0 1280 720" style={{ width: '100%', height: '100%' }}>
-      {/* Central Circular Homeostatic Orbit */}
-      <g transform="translate(640, 326)">
-        <circle r="196" fill="none" stroke="rgba(217, 119, 6, 0.22)" strokeWidth="4" />
-        <circle r="196" fill="none" stroke="#0284c7" strokeWidth="5" className="svg-flow-slow" />
-        <circle r="92" fill="#fffbeb" stroke="#d97706" strokeWidth="4" className="svg-pulse" />
+      <defs>
+        <filter id="zackDrop10" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#0f172a" floodOpacity="0.14" />
+        </filter>
+      </defs>
+
+      {/* Orbit Ring */}
+      <g transform="translate(640, 324)">
+        <circle r="198" fill="none" stroke="rgba(217, 119, 6, 0.22)" strokeWidth="5" />
+        <circle r="198" fill="none" stroke="#0284c7" strokeWidth="5.5" className="svg-flow-slow" />
+
+        {/* Central Element 16 Anchor */}
+        <circle r="92" fill="#fffbeb" stroke="#d97706" strokeWidth="4" className="svg-pulse" filter="url(#zackDrop10)" />
         <text x="0" y="-8" textAnchor="middle" fill="#b45309" fontSize="34" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
           SULFUR
         </text>
-        <text x="0" y="20" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        <text x="0" y="18" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
           UJJWAL V.V. | 26025
         </text>
-        <text x="0" y="40" textAnchor="middle" fill="#0284c7" fontSize="12" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+        <text x="0" y="38" textAnchor="middle" fill="#0284c7" fontSize="12" fontWeight="700" fontFamily="JetBrains Mono, monospace">
           FIRST YEAR MBBS
         </text>
       </g>
 
-      {/* 4 Orbital Stations */}
-      {[
-        { title: '1. ORGANIC INTAKE', sub: 'Cysteine & Methionine (~1% protein wt)', x: 465, y: 98, color: '#059669', bg: '#ecfdf5', minBeat: 0 },
-        { title: '2. STRUCTURAL LOCKS', sub: '-S-S- (Insulin, IgG), Keratin, Chondroitin', x: 846, y: 274, color: '#d97706', bg: '#fffbeb', minBeat: 0 },
-        { title: '3. CATALYSIS & PAPS', sub: '-SH (GSH), Co-enzymes, SAM, Hepatic Detox', x: 465, y: 462, color: '#0284c7', bg: '#f0f9ff', minBeat: 1 },
-        { title: '4. RENAL OUTPUT', sub: '~1 g/day SO4 (80% / 10% / 10% Diagnostics)', x: 84, y: 274, color: '#7c3aed', bg: '#f5f3ff', minBeat: 2 },
-      ].map((node) => (
-        <g
-          key={node.title}
-          transform={`translate(${node.x}, ${node.y})`}
-          style={{ opacity: beat >= node.minBeat ? 1 : 0.34, transition: 'opacity 0.55s ease' }}
-        >
-          <rect width="350" height="92" rx="18" fill={node.bg} stroke={node.color} strokeWidth="2.4" />
-          <text x="175" y="38" textAnchor="middle" fill={node.color} fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-            {node.title}
+      {/* Beat 0: Stations 1 & 2 */}
+      <g transform="translate(465, 98)" className="svg-pop" filter="url(#zackDrop10)">
+        <rect width="350" height="86" rx="43" fill="#ecfdf5" stroke="#059669" strokeWidth="2.8" />
+        <text x="175" y="36" textAnchor="middle" fill="#047857" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          1. ORGANIC INTAKE
+        </text>
+        <text x="175" y="60" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Inter, sans-serif">
+          Cysteine &amp; Methionine (~1% wt)
+        </text>
+      </g>
+
+      <g transform="translate(846, 280)" className="svg-pop" filter="url(#zackDrop10)">
+        <rect width="350" height="86" rx="43" fill="#fffbeb" stroke="#d97706" strokeWidth="2.8" />
+        <text x="175" y="36" textAnchor="middle" fill="#b45309" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          2. STRUCTURAL LOCKS
+        </text>
+        <text x="175" y="60" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Inter, sans-serif">
+          -S-S- (Insulin, IgG), Keratin, GAGs
+        </text>
+      </g>
+
+      {/* Beat 1 (Appears ONLY on Click 1): Station 3 Catalysis & PAPS */}
+      <g transform="translate(465, 468)" className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`} filter="url(#zackDrop10)">
+        <rect width="350" height="86" rx="43" fill="#f0f9ff" stroke="#0284c7" strokeWidth="2.8" />
+        <text x="175" y="36" textAnchor="middle" fill="#0369a1" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          3. CATALYSIS &amp; PAPS
+        </text>
+        <text x="175" y="60" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Inter, sans-serif">
+          -SH, GSH, Co-enzymes, SAM, Detox
+        </text>
+      </g>
+
+      {/* Beat 2 (Appears ONLY on Click 2): Station 4 Renal Output + Video Reel Pill */}
+      <g className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`}>
+        <g transform="translate(84, 280)" filter="url(#zackDrop10)">
+          <rect width="350" height="86" rx="43" fill="#f5f3ff" stroke="#7c3aed" strokeWidth="2.8" />
+          <text x="175" y="36" textAnchor="middle" fill="#6d28d9" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            4. RENAL OUTPUT
           </text>
-          <text x="175" y="64" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="600" fontFamily="Inter, sans-serif">
-            {node.sub}
+          <text x="175" y="60" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Inter, sans-serif">
+            ~1 g/day SO4 (80% / 10% / 10%)
           </text>
         </g>
-      ))}
 
-      {/* Integrated Launch MP4 Reel Pill */}
-      <g
-        transform="translate(918, 502)"
-        style={{ cursor: 'pointer' }}
-        onClick={(e) => {
-          e.stopPropagation();
-          onOpenVideo('bio-overview');
-        }}
-      >
-        <rect width="278" height="46" rx="23" fill="#fef3c7" stroke="#d97706" strokeWidth="2" />
-        <circle cx="24" cy="23" r="14" fill="#d97706" />
-        <polygon points="20,16 31,23 20,30" fill="#ffffff" />
-        <text x="48" y="28" fill="#92400e" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          WATCH BIOCHEM VIDEO REEL
-        </text>
+        <g
+          transform="translate(918, 498)"
+          style={{ cursor: 'pointer' }}
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpenVideo('bio-overview');
+          }}
+          filter="url(#zackDrop10)"
+        >
+          <rect width="278" height="48" rx="24" fill="#fef3c7" stroke="#d97706" strokeWidth="2.2" />
+          <circle cx="25" cy="24" r="14" fill="#d97706" />
+          <polygon points="21,17 32,24 21,31" fill="#ffffff" />
+          <text x="50" y="29" fill="#92400e" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            WATCH BIOCHEM VIDEO REEL
+          </text>
+        </g>
       </g>
     </svg>
   );
