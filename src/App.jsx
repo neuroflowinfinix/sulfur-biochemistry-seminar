@@ -121,32 +121,32 @@ export default function App() {
       <div className="ambient-grid" />
 
       <div className="stage-frame">
-        {/* Full-Bleed Animated Custom-SVG Explainer Slide */}
+        {/* 3-Zone Non-Overlapping Animated Custom-SVG Explainer Stage */}
         <main key={transitionKey} className="stage-camera scene-enter">
-          <div className="explainer-canvas">
-            {/* Editorial Slide Header Stamp */}
-            <div className="slide-header-stamp">
-              <div className="slide-title-block">
-                <div className="scene-kicker">
-                  {currentScene.actLabel} | {currentScene.kicker}
-                </div>
-                <h1 className="scene-title">{currentScene.title}</h1>
+          {/* ZONE 1: Dedicated Top Slide Title & Presenter Stamp */}
+          <header className="slide-header-stamp">
+            <div className="slide-title-block">
+              <div className="scene-kicker">
+                {currentScene.actLabel} | {currentScene.kicker}
               </div>
-
-              <div className="presenter-stamp">
-                <span>
-                  Presenter: <strong>Ujjwal V.V.</strong>
-                </span>
-                <span className="presenter-divider" />
-                <span>
-                  Roll No: <strong>26025</strong>
-                </span>
-                <span className="presenter-divider" />
-                <span>First Year MBBS</span>
-              </div>
+              <h1 className="scene-title">{currentScene.title}</h1>
             </div>
 
-            {/* Dynamic 3D Camera Pan & Zoom Rig over 1280x720 Animated SVG */}
+            <div className="presenter-stamp">
+              <span>
+                Presenter: <strong>Ujjwal V.V.</strong>
+              </span>
+              <span className="presenter-divider" />
+              <span>
+                Roll No: <strong>26025</strong>
+              </span>
+              <span className="presenter-divider" />
+              <span>First Year MBBS</span>
+            </div>
+          </header>
+
+          {/* ZONE 2: Dedicated Clipped SVG Camera Stage (1280x560) */}
+          <section className="explainer-canvas">
             <div
               className="visual-camera-rig"
               style={{
@@ -158,21 +158,24 @@ export default function App() {
                 onOpenVideo={(cueId) => setVideoCueModal(cueId || currentScene.videoCueId)}
               />
             </div>
+          </section>
 
-            {/* Kinetic Lower-Third Explainer Narration Ribbon */}
+          {/* ZONE 3: Dedicated Bottom Kinetic Explainer Caption & Subtle Controls */}
+          <footer className="explainer-footer" onClick={(e) => e.stopPropagation()}>
+            <div className="slide-counter-pill">
+              SLIDE {actIndex + 1}/{SCENES.length}
+            </div>
+
             <div
               key={`${actIndex}-${beatIndex}`}
               className="explainer-caption"
-              onClick={(e) => {
-                e.stopPropagation();
-                stepForward();
-              }}
+              onClick={stepForward}
             >
               <div className="caption-accent" />
               <div className="caption-copy">
                 <div className="caption-meta">
                   <span className="beat-badge">
-                    BEAT {beatIndex + 1}/{currentScene.beats.length}
+                    STEP {beatIndex + 1}/{currentScene.beats.length}
                   </span>
                   <span className="caption-title">{currentBeat.title}</span>
                 </div>
@@ -197,42 +200,32 @@ export default function App() {
                 ))}
               </div>
             </div>
-          </div>
+
+            <nav className="corner-dock" aria-label="Presentation Controls">
+              <button type="button" className="dock-btn" onClick={stepBackward} aria-label="Previous Beat">
+                <SvgChevronLeft />
+              </button>
+              <button type="button" className="dock-btn" onClick={stepForward} aria-label="Next Beat">
+                <SvgChevronRight />
+              </button>
+              <button
+                type="button"
+                className="dock-btn accent"
+                onClick={() => setVideoCueModal(currentScene.videoCueId)}
+              >
+                <SvgFilmReel />
+                <span>Reel</span>
+              </button>
+              <button type="button" className="dock-btn" onClick={() => setShowChapters(true)}>
+                <SvgLayers />
+                <span>Slides</span>
+              </button>
+              <button type="button" className="dock-btn" onClick={toggleFullscreen} aria-label="Fullscreen">
+                <SvgFullscreen />
+              </button>
+            </nav>
+          </footer>
         </main>
-
-        {/* Quiet Corner Slide Counter */}
-        <div className="slide-counter-pill">
-          SLIDE {actIndex + 1}/{SCENES.length}
-        </div>
-
-        {/* Discreet Hover-Reveal Presenter Dock */}
-        <nav
-          className="corner-dock"
-          aria-label="Presentation Controls"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <button type="button" className="dock-btn" onClick={stepBackward} aria-label="Previous Beat">
-            <SvgChevronLeft />
-          </button>
-          <button type="button" className="dock-btn" onClick={stepForward} aria-label="Next Beat">
-            <SvgChevronRight />
-          </button>
-          <button
-            type="button"
-            className="dock-btn accent"
-            onClick={() => setVideoCueModal(currentScene.videoCueId)}
-          >
-            <SvgFilmReel />
-            <span>Reel</span>
-          </button>
-          <button type="button" className="dock-btn" onClick={() => setShowChapters(true)}>
-            <SvgLayers />
-            <span>Slides</span>
-          </button>
-          <button type="button" className="dock-btn" onClick={toggleFullscreen} aria-label="Fullscreen">
-            <SvgFullscreen />
-          </button>
-        </nav>
 
         {/* Whisper-thin Progress Rail */}
         <div className="slide-progress-rail">
