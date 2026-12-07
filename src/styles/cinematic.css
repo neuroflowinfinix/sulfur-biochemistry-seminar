@@ -21,6 +21,8 @@
   margin: 0;
   padding: 0;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -43,6 +45,14 @@ body,
   justify-content: center;
   overflow: hidden;
   cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus:not(:focus-visible),
+[role='button']:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .ambient-grid {
@@ -100,13 +110,11 @@ body,
 @keyframes cameraWhipIn {
   0% {
     opacity: 0;
-    transform: perspective(1600px) translate3d(52px, 10px, -90px) rotateY(-4deg) scale(0.96);
-    filter: blur(3px);
+    transform: perspective(1600px) translate3d(44px, 8px, -70px) rotateY(-3deg) scale(0.97);
   }
   100% {
     opacity: 1;
     transform: perspective(1600px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
-    filter: blur(0);
   }
 }
 
@@ -533,23 +541,20 @@ body,
 .beat-stage {
   transition:
     opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.45s ease;
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   transform-box: fill-box;
   transform-origin: center;
 }
 
 .beat-stage.hidden {
   opacity: 0;
-  transform: scale(0.84) translateY(14px);
-  filter: blur(3px);
+  transform: scale(0.86) translateY(14px);
   pointer-events: none;
 }
 
 .beat-stage.visible {
   opacity: 1;
   transform: scale(1) translateY(0);
-  filter: blur(0);
 }
 
 .svg-pop {
