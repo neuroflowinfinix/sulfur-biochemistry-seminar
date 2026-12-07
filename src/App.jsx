@@ -49,6 +49,11 @@ export default function App() {
   const currentBeat = currentScene.beats[beatIndex];
   const ActiveVisual = SCENE_COMPONENTS[actIndex];
 
+  const totalBeats = SCENES.reduce((acc, s) => acc + s.beats.length, 0);
+  const completedBeats =
+    SCENES.slice(0, actIndex).reduce((acc, s) => acc + s.beats.length, 0) + beatIndex + 1;
+  const progressPercent = (completedBeats / totalBeats) * 100;
+
   const goToAct = useCallback((nextAct, nextBeat = 0) => {
     const bounded = Math.max(0, Math.min(SCENES.length - 1, nextAct));
     setActIndex(bounded);
@@ -116,130 +121,125 @@ export default function App() {
       <div className="ambient-grid" />
 
       <div className="stage-frame">
-        {/* Top HUD */}
-        <header className="hud-top" onClick={(e) => e.stopPropagation()}>
-          <div className="hud-brand">
-            <span className="element-badge">16 | S | SULFUR BIOCHEMISTRY</span>
-            <span className="act-pill">{currentScene.actLabel}</span>
-          </div>
-
-          <div className="presenter-chip">
-            <span>
-              Presenter: <strong>Ujjwal V.V.</strong>
-            </span>
-            <span className="presenter-divider" />
-            <span>
-              Roll No: <strong>26025</strong>
-            </span>
-            <span className="presenter-divider" />
-            <span>First Year MBBS</span>
-          </div>
-        </header>
-
-        {/* Main 3D Camera Stage */}
+        {/* Full-Bleed Animated Custom-SVG Explainer Slide */}
         <main key={transitionKey} className="stage-camera scene-enter">
-          <div className="scene-grid">
-            {/* Narrative & Sequential Beats */}
-            <section className="narrative-col">
-              <div className="scene-kicker">{currentScene.kicker}</div>
-              <h1 className="scene-title">{currentScene.title}</h1>
-              <p className="scene-subtitle">{currentScene.subtitle}</p>
-
-              <div className="beat-stack">
-                {currentScene.beats.map((b, idx) => {
-                  const status =
-                    idx === beatIndex ? 'active' : idx < beatIndex ? 'revealed' : 'locked';
-                  return (
-                    <div
-                      key={b.title}
-                      className={`beat-card ${status}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setBeatIndex(idx);
-                      }}
-                    >
-                      <div className="beat-header">
-                        <span className="beat-index">{idx + 1}</span>
-                        <span className="beat-title">{b.title}</span>
-                      </div>
-                      <div className="beat-body">{b.body}</div>
-                    </div>
-                  );
-                })}
+          <div className="explainer-canvas">
+            {/* Editorial Slide Header Stamp */}
+            <div className="slide-header-stamp">
+              <div className="slide-title-block">
+                <div className="scene-kicker">
+                  {currentScene.actLabel} | {currentScene.kicker}
+                </div>
+                <h1 className="scene-title">{currentScene.title}</h1>
               </div>
-            </section>
 
-            {/* Animated SVG & Camera Perspective Stage */}
-            <section className="visual-col">
+              <div className="presenter-stamp">
+                <span>
+                  Presenter: <strong>Ujjwal V.V.</strong>
+                </span>
+                <span className="presenter-divider" />
+                <span>
+                  Roll No: <strong>26025</strong>
+                </span>
+                <span className="presenter-divider" />
+                <span>First Year MBBS</span>
+              </div>
+            </div>
+
+            {/* Dynamic 3D Camera Pan & Zoom Rig over 1280x720 Animated SVG */}
+            <div
+              className="visual-camera-rig"
+              style={{
+                transform: currentBeat?.camera || 'scale(1)',
+              }}
+            >
+              <ActiveVisual
+                beat={beatIndex}
+                onOpenVideo={(cueId) => setVideoCueModal(cueId || currentScene.videoCueId)}
+              />
+            </div>
+
+            {/* Kinetic Lower-Third Explainer Narration Ribbon */}
+            <div
+              key={`${actIndex}-${beatIndex}`}
+              className="explainer-caption"
+              onClick={(e) => {
+                e.stopPropagation();
+                stepForward();
+              }}
+            >
+              <div className="caption-accent" />
+              <div className="caption-copy">
+                <div className="caption-meta">
+                  <span className="beat-badge">
+                    BEAT {beatIndex + 1}/{currentScene.beats.length}
+                  </span>
+                  <span className="caption-title">{currentBeat.title}</span>
+                </div>
+                <p className="caption-body">{currentBeat.body}</p>
+              </div>
               <div
-                className="visual-camera-rig"
-                style={{
-                  transform: currentBeat?.camera || 'scale(1)',
-                }}
+                className="caption-beats"
+                onClick={(e) => e.stopPropagation()}
+                aria-label="Scene Beats"
               >
-                <ActiveVisual
-                  beat={beatIndex}
-                  onOpenVideo={(cueId) => setVideoCueModal(cueId || currentScene.videoCueId)}
-                />
+                {currentScene.beats.map((b, idx) => (
+                  <button
+                    key={b.title}
+                    type="button"
+                    title={b.title}
+                    aria-label={`Beat ${idx + 1}: ${b.title}`}
+                    className={`beat-pill-btn ${
+                      idx === beatIndex ? 'active' : idx < beatIndex ? 'done' : ''
+                    }`}
+                    onClick={() => setBeatIndex(idx)}
+                  />
+                ))}
               </div>
-            </section>
+            </div>
           </div>
         </main>
 
-        {/* Bottom Presentation Controls */}
-        <footer className="hud-bottom" onClick={(e) => e.stopPropagation()}>
-          <div className="progress-dots" aria-label="Slide Progress">
-            {SCENES.map((scene, idx) => (
-              <button
-                key={scene.id}
-                type="button"
-                title={scene.title}
-                aria-label={`Jump to ${scene.title}`}
-                className={`slide-dot ${idx === actIndex ? 'current' : idx < actIndex ? 'visited' : ''}`}
-                onClick={() => goToAct(idx, 0)}
-              />
-            ))}
-          </div>
+        {/* Quiet Corner Slide Counter */}
+        <div className="slide-counter-pill">
+          SLIDE {actIndex + 1}/{SCENES.length}
+        </div>
 
-          <div className="click-cue">
-            <span className="pulse-dot" />
-            <span>
-              Click screen to advance ({actIndex + 1}/{SCENES.length} | Beat {beatIndex + 1}/{currentScene.beats.length})
-            </span>
-          </div>
+        {/* Discreet Hover-Reveal Presenter Dock */}
+        <nav
+          className="corner-dock"
+          aria-label="Presentation Controls"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button type="button" className="dock-btn" onClick={stepBackward} aria-label="Previous Beat">
+            <SvgChevronLeft />
+          </button>
+          <button type="button" className="dock-btn" onClick={stepForward} aria-label="Next Beat">
+            <SvgChevronRight />
+          </button>
+          <button
+            type="button"
+            className="dock-btn accent"
+            onClick={() => setVideoCueModal(currentScene.videoCueId)}
+          >
+            <SvgFilmReel />
+            <span>Reel</span>
+          </button>
+          <button type="button" className="dock-btn" onClick={() => setShowChapters(true)}>
+            <SvgLayers />
+            <span>Slides</span>
+          </button>
+          <button type="button" className="dock-btn" onClick={toggleFullscreen} aria-label="Fullscreen">
+            <SvgFullscreen />
+          </button>
+        </nav>
 
-          <div className="hud-actions">
-            <button type="button" className="hud-btn" onClick={stepBackward} aria-label="Previous Beat">
-              <SvgChevronLeft />
-              <span>Prev</span>
-            </button>
-            <button type="button" className="hud-btn" onClick={stepForward} aria-label="Next Beat">
-              <span>Next</span>
-              <SvgChevronRight />
-            </button>
-            <button
-              type="button"
-              className="hud-btn accent"
-              onClick={() => setVideoCueModal(currentScene.videoCueId)}
-            >
-              <SvgFilmReel />
-              <span>Video Cutaway</span>
-            </button>
-            <button
-              type="button"
-              className="hud-btn"
-              onClick={() => setShowChapters(true)}
-            >
-              <SvgLayers />
-              <span>Slides</span>
-            </button>
-            <button type="button" className="hud-btn" onClick={toggleFullscreen} aria-label="Toggle Fullscreen">
-              <SvgFullscreen />
-            </button>
-          </div>
-        </footer>
+        {/* Whisper-thin Progress Rail */}
+        <div className="slide-progress-rail">
+          <div className="slide-progress-fill" style={{ width: `${progressPercent}%` }} />
+        </div>
 
-        {/* Chapter Overview Overlay */}
+        {/* Slide Map Overlay */}
         {showChapters && (
           <div
             className="overlay-backdrop"
@@ -272,10 +272,10 @@ export default function App() {
                       setShowChapters(false);
                     }}
                   >
-                    <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: '#22d3ee' }}>
+                    <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: '#0284c7', fontWeight: 700 }}>
                       {scene.actLabel}
                     </div>
-                    <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '15px', fontWeight: 700, marginTop: '3px' }}>
+                    <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '15px', fontWeight: 700, marginTop: '3px', color: '#0f172a' }}>
                       {scene.title}
                     </div>
                   </button>

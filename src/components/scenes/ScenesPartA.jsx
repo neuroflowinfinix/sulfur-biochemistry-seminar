@@ -1,227 +1,322 @@
 import React from 'react';
 
-/** Act 1: Rotating Bohr Atom + Rhombic Crystal + 1% Mass Counter */
+/** Act 1: Element 16 Title + Rotating 2-8-6 Bohr Atom + Rhombic Crystal + 1% Protein Mass Meter */
 export function Element16Scene({ beat, onOpenVideo }) {
   return (
-    <svg viewBox="0 0 640 460" className="w-full h-full" style={{ width: '100%', height: '100%' }}>
+    <svg viewBox="0 0 1280 720" style={{ width: '100%', height: '100%' }}>
       <defs>
-        <radialGradient id="sulfurGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#fde047" stopOpacity="0.85" />
-          <stop offset="55%" stopColor="#eab308" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#0b1224" stopOpacity="0" />
+        <radialGradient id="lightSulfurAura" cx="50%" cy="48%" r="48%">
+          <stop offset="0%" stopColor="#fde047" stopOpacity="0.55" />
+          <stop offset="52%" stopColor="#fef08a" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#fffef9" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="crystalFace1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="lightCrystalA" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#fef08a" />
           <stop offset="50%" stopColor="#facc15" />
-          <stop offset="100%" stopColor="#ca8a04" />
+          <stop offset="100%" stopColor="#d97706" />
         </linearGradient>
-        <linearGradient id="crystalFace2" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#a16207" />
+        <linearGradient id="lightCrystalB" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#b45309" />
           <stop offset="100%" stopColor="#fde047" />
         </linearGradient>
-        <filter id="neonBlur">
-          <feGaussianBlur stdDeviation="4" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
+        <linearGradient id="goldFillGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stopColor="#d97706" />
+          <stop offset="100%" stopColor="#facc15" />
+        </linearGradient>
       </defs>
 
-      {/* Ambient radial energy */}
-      <circle cx="320" cy="220" r="190" fill="url(#sulfurGlow)" />
+      {/* Sunlit Studio Backdrop Accent */}
+      <circle cx="640" cy="345" r="290" fill="url(#lightSulfurAura)" />
 
-      {/* Outer Bohr Electron Shells */}
-      <g transform="translate(320, 215)">
-        <circle r="158" fill="none" stroke="rgba(56, 189, 248, 0.25)" strokeWidth="1.5" strokeDasharray="6 6" className="svg-spin-slow" />
-        <circle r="118" fill="none" stroke="rgba(250, 204, 21, 0.35)" strokeWidth="1.6" className="svg-spin-rev" />
-        <circle r="78" fill="none" stroke="rgba(56, 189, 248, 0.45)" strokeWidth="1.4" />
+      {/* Left Column: 1% Body Protein Weight Liquid Column */}
+      <g
+        transform="translate(76, 175)"
+        style={{
+          opacity: beat >= 1 ? 1 : 0.32,
+          transform: `translate(76px, ${beat >= 1 ? 175 : 190}px)`,
+          transition: 'all 0.65s cubic-bezier(0.22,1,0.36,1)',
+        }}
+      >
+        <rect width="268" height="330" rx="22" fill="#ffffff" stroke="#f59e0b" strokeWidth="2.5" />
+        <rect x="0" y="0" width="268" height="48" rx="22" fill="#fef3c7" />
+        <text x="134" y="30" textAnchor="middle" fill="#92400e" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          PROTEIN MASS BENCHMARK
+        </text>
 
-        {/* Rotating Valence Electrons (6 valence on outer shell) */}
+        {/* Animated Liquid Cylinder */}
+        <rect x="44" y="76" width="66" height="214" rx="14" fill="#f1f5f9" stroke="#cbd5e1" strokeWidth="2" />
+        <rect
+          x="48"
+          y={beat >= 1 ? 218 : 264}
+          width="58"
+          height={beat >= 1 ? 68 : 22}
+          rx="10"
+          fill="url(#goldFillGrad)"
+          style={{ transition: 'all 0.85s cubic-bezier(0.22,1,0.36,1)' }}
+        />
+        <text x="132" y="132" fill="#d97706" fontSize="42" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          ~1%
+        </text>
+        <text x="132" y="160" fill="#0f172a" fontSize="15" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+          By Weight
+        </text>
+        <text x="132" y="186" fill="#475569" fontSize="13" fontFamily="Inter, sans-serif">
+          Anchored inside
+        </text>
+        <text x="132" y="205" fill="#475569" fontSize="13" fontFamily="Inter, sans-serif">
+          body proteins as
+        </text>
+        <text x="132" y="224" fill="#0284c7" fontSize="13" fontWeight="700" fontFamily="Inter, sans-serif">
+          Cysteine &amp; Methionine
+        </text>
+        <text x="132" y="260" fill="#64748b" fontSize="11.5" fontFamily="JetBrains Mono, monospace">
+          2-8-6 VALENCE
+        </text>
+      </g>
+
+      {/* Center: Giant 3D Bohr Atom + Rhombic Sulfur Crystal */}
+      <g transform="translate(640, 340)">
+        <circle r="218" fill="none" stroke="rgba(2, 132, 199, 0.28)" strokeWidth="2" strokeDasharray="10 8" className="svg-spin-slow" />
+        <circle r="164" fill="none" stroke="rgba(217, 119, 6, 0.35)" strokeWidth="2.2" className="svg-spin-rev" />
+        <circle r="110" fill="none" stroke="rgba(5, 150, 105, 0.35)" strokeWidth="1.8" />
+
+        {/* 6 Outer Valence Electrons */}
         <g className="svg-spin-slow">
           {[0, 60, 120, 180, 240, 300].map((deg) => (
             <g key={deg} transform={`rotate(${deg})`}>
-              <circle cx="158" cy="0" r="6" fill="#22d3ee" filter="url(#neonBlur)" />
-              <circle cx="158" cy="0" r="2.5" fill="#ffffff" />
+              <circle cx="218" cy="0" r="9" fill="#0284c7" />
+              <circle cx="218" cy="0" r="3.5" fill="#ffffff" />
             </g>
           ))}
         </g>
 
-        {/* Inner 8 electrons */}
+        {/* 8 Middle Shell Electrons */}
         <g className="svg-spin-rev">
           {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
             <g key={deg} transform={`rotate(${deg})`}>
-              <circle cx="118" cy="0" r="4.5" fill="#fde047" />
+              <circle cx="164" cy="0" r="6.5" fill="#f59e0b" stroke="#ffffff" strokeWidth="1.5" />
             </g>
           ))}
         </g>
 
-        {/* Rhombic Sulfur Crystal Core */}
+        {/* 2 Inner Shell Electrons */}
+        <g className="svg-spin-med">
+          {[0, 180].map((deg) => (
+            <g key={deg} transform={`rotate(${deg})`}>
+              <circle cx="110" cy="0" r="5" fill="#059669" />
+            </g>
+          ))}
+        </g>
+
+        {/* Faceted Rhombic Sulfur Crystal */}
         <g className="svg-float">
-          <polygon points="0,-62 42,-16 28,54 -28,54 -42,-16" fill="url(#crystalFace1)" stroke="#fef9c3" strokeWidth="1.8" />
-          <polygon points="0,-62 42,-16 0,8 -42,-16" fill="rgba(255,255,255,0.28)" />
-          <polygon points="0,8 42,-16 28,54 0,54" fill="url(#crystalFace2)" opacity="0.72" />
-          <text x="0" y="10" textAnchor="middle" fill="#050814" fontSize="34" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          <polygon points="0,-86 60,-22 40,76 -40,76 -60,-22" fill="url(#lightCrystalA)" stroke="#92400e" strokeWidth="2.5" />
+          <polygon points="0,-86 60,-22 0,12 -60,-22" fill="rgba(255,255,255,0.48)" />
+          <polygon points="0,12 60,-22 40,76 0,76" fill="url(#lightCrystalB)" opacity="0.65" />
+          <text x="0" y="18" textAnchor="middle" fill="#0f172a" fontSize="48" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
             S
           </text>
-          <text x="0" y="-26" textAnchor="middle" fill="#050814" fontSize="13" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+          <text x="0" y="-36" textAnchor="middle" fill="#78350f" fontSize="16" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             16
           </text>
         </g>
       </g>
 
-      {/* Beat 1 Callout: 1% Body Protein Weight */}
-      <g
-        transform="translate(30, 345)"
-        style={{ opacity: beat >= 1 ? 1 : 0.25, transition: 'opacity 0.5s ease' }}
-      >
-        <rect width="195" height="82" rx="12" fill="rgba(15, 23, 42, 0.9)" stroke="#facc15" strokeWidth={beat === 1 ? '2' : '1'} />
-        <text x="16" y="30" fill="#facc15" fontSize="24" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
-          ~1% Mass
-        </text>
-        <text x="16" y="52" fill="#cbd5e1" fontSize="12" fontFamily="Inter, sans-serif">
-          Sulfur by weight in
-        </text>
-        <text x="16" y="68" fill="#cbd5e1" fontSize="12" fontFamily="Inter, sans-serif">
-          human body proteins
-        </text>
+      {/* Connector conduits to 4 Core Biochemical Domains */}
+      <g style={{ opacity: beat >= 2 ? 1 : 0.25, transition: 'opacity 0.55s ease' }}>
+        <path d="M 858 340 L 936 225" stroke="#0284c7" strokeWidth="3" fill="none" className="svg-flow" />
+        <path d="M 858 340 L 936 305" stroke="#d97706" strokeWidth="3" fill="none" className="svg-flow" />
+        <path d="M 858 340 L 936 385" stroke="#7c3aed" strokeWidth="3" fill="none" className="svg-flow" />
+        <path d="M 858 340 L 936 465" stroke="#059669" strokeWidth="3" fill="none" className="svg-flow" />
       </g>
 
-      {/* Beat 2 Callout: Four Metabolic Domains */}
+      {/* Right Column: 4 Core Biochemical Domains */}
       <g
-        transform="translate(410, 345)"
-        style={{ opacity: beat >= 2 ? 1 : 0.25, transition: 'opacity 0.5s ease' }}
+        transform="translate(936, 175)"
+        style={{
+          opacity: beat >= 2 ? 1 : 0.35,
+          transition: 'opacity 0.6s ease',
+        }}
       >
-        <rect width="205" height="82" rx="12" fill="rgba(15, 23, 42, 0.9)" stroke="#22d3ee" strokeWidth={beat === 2 ? '2' : '1'} />
-        <text x="16" y="28" fill="#22d3ee" fontSize="13" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-          ACTIVE ARCHITECTURE
-        </text>
-        <text x="16" y="49" fill="#f8fafc" fontSize="12.5" fontFamily="Inter, sans-serif">
-          -S-S- Bridges | -SH Thiols
-        </text>
-        <text x="16" y="67" fill="#cbd5e1" fontSize="12.5" fontFamily="Inter, sans-serif">
-          PAPS Detox | 1g/day SO4
-        </text>
+        {[
+          { label: '1. -S-S- Disulfide Bridges', sub: 'Insulin & IgG structural locks', color: '#0284c7', bg: '#e0f2fe', y: 0 },
+          { label: '2. Keratin & Chondroitin', sub: 'Hair, nails, cartilage & bone', color: '#d97706', bg: '#fef3c7', y: 84 },
+          { label: '3. -SH Enzymes & PAPS', sub: 'Glutathione, Co-enzymes, Detox', color: '#7c3aed', bg: '#f3e8ff', y: 168 },
+          { label: '4. 1 g/day Urinary SO4', sub: '80% Inorganic / 10% Ethereal / 10% Neutral', color: '#059669', bg: '#d1fae5', y: 252 },
+        ].map((item) => (
+          <g key={item.label} transform={`translate(0, ${item.y})`}>
+            <rect width="278" height="72" rx="14" fill="#ffffff" stroke={item.color} strokeWidth="2" />
+            <rect x="10" y="14" width="10" height="44" rx="5" fill={item.color} />
+            <text x="32" y="34" fill="#0f172a" fontSize="14.5" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+              {item.label}
+            </text>
+            <text x="32" y="54" fill="#475569" fontSize="12" fontFamily="Inter, sans-serif">
+              {item.sub}
+            </text>
+          </g>
+        ))}
       </g>
 
-      {/* Presenter & Reel Pill on canvas */}
+      {/* Clickable Crystal MP4 Trigger Pill */}
       <g
-        transform="translate(24, 22)"
+        transform="translate(76, 114)"
         style={{ cursor: 'pointer' }}
         onClick={(e) => {
           e.stopPropagation();
           onOpenVideo('crystal-intro');
         }}
       >
-        <rect width="218" height="36" rx="18" fill="rgba(15,23,42,0.88)" stroke="rgba(250,204,21,0.55)" />
-        <polygon points="18,11 30,18 18,25" fill="#facc15" />
-        <text x="40" y="22" fill="#fef08a" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-          PLAY CRYSTAL MP4 CLIP
+        <rect width="256" height="40" rx="20" fill="#fef3c7" stroke="#d97706" strokeWidth="1.8" />
+        <circle cx="22" cy="20" r="12" fill="#d97706" />
+        <polygon points="19,14 28,20 19,26" fill="#ffffff" />
+        <text x="44" y="25" fill="#92400e" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          PLAY CRYSTAL INTRO MP4
         </text>
       </g>
     </svg>
   );
 }
 
-/** Act 2: Dietary Sources (Cysteine & Methionine Accepted vs Inorganic Na+/K+/Mg++ Blocked) */
+/** Act 2: Dietary Sources — Cysteine & Methionine Absorbed vs Inorganic Sulfates Deflected */
 export function DietarySourcesScene({ beat }) {
   return (
-    <svg viewBox="0 0 640 460" style={{ width: '100%', height: '100%' }}>
+    <svg viewBox="0 0 1280 720" style={{ width: '100%', height: '100%' }}>
       <defs>
-        <linearGradient id="portalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#10b981" stopOpacity="0.15" />
-          <stop offset="50%" stopColor="#22d3ee" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#facc15" stopOpacity="0.25" />
+        <linearGradient id="portalStreamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#10b981" stopOpacity="0.2" />
+          <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.3" />
+          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.28" />
         </linearGradient>
       </defs>
 
-      {/* Top Channel: Organic Amino Acids ACCEPTED */}
-      <rect x="28" y="34" width="584" height="178" rx="18" fill="rgba(16, 185, 129, 0.08)" stroke="rgba(16, 185, 129, 0.45)" strokeWidth="1.6" />
-      <text x="48" y="62" fill="#34d399" fontSize="13" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-        UTILIZED PATHWAY: ORGANIC SULFUR AMINO ACIDS
+      {/* Top Highway: Organic Sulfur Amino Acids UTILIZED */}
+      <rect x="64" y="116" width="1152" height="222" rx="26" fill="#ecfdf5" stroke="#10b981" strokeWidth="2.4" />
+      <text x="94" y="152" fill="#047857" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        BIOAVAILABLE PATHWAY: ORGANIC SULFUR AMINO ACIDS ONLY
       </text>
 
-      {/* Cysteine & Methionine Hex Modules */}
-      <g transform="translate(52, 82)">
-        <rect width="150" height="106" rx="12" fill="rgba(15, 23, 42, 0.92)" stroke="#facc15" strokeWidth="2" />
-        <text x="75" y="32" textAnchor="middle" fill="#facc15" fontSize="18" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+      {/* Dietary Protein Input Ribbon */}
+      <g transform="translate(94, 178)">
+        <rect width="208" height="132" rx="18" fill="#ffffff" stroke="#059669" strokeWidth="2" />
+        <path d="M 24 44 Q 64 20, 104 44 T 184 44" fill="none" stroke="#10b981" strokeWidth="6" strokeLinecap="round" />
+        <path d="M 24 64 Q 64 88, 104 64 T 184 64" fill="none" stroke="#0284c7" strokeWidth="5" strokeLinecap="round" />
+        <text x="104" y="98" textAnchor="middle" fill="#0f172a" fontSize="15.5" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+          Dietary Proteins
+        </text>
+        <text x="104" y="118" textAnchor="middle" fill="#475569" fontSize="12" fontFamily="Inter, sans-serif">
+          ~1% sulfur content
+        </text>
+      </g>
+
+      <path d="M 304 244 L 352 244" stroke="#059669" strokeWidth="5" className="svg-flow" />
+
+      {/* Cysteine Card */}
+      <g transform="translate(354, 178)">
+        <rect width="236" height="132" rx="18" fill="#ffffff" stroke="#d97706" strokeWidth="2.4" />
+        <circle cx="44" cy="46" r="22" fill="#fef3c7" stroke="#d97706" strokeWidth="2" />
+        <text x="44" y="52" textAnchor="middle" fill="#92400e" fontSize="16" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          SH
+        </text>
+        <text x="80" y="44" fill="#b45309" fontSize="22" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
           Cysteine
         </text>
-        <text x="75" y="56" textAnchor="middle" fill="#e2e8f0" fontSize="13" fontFamily="JetBrains Mono, monospace">
+        <text x="80" y="66" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
           -CH2-SH
         </text>
-        <text x="75" y="82" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="Inter, sans-serif">
-          Reactive Thiol Donor
+        <text x="24" y="106" fill="#475569" fontSize="13" fontFamily="Inter, sans-serif">
+          Reactive thiol &amp; disulfide builder
         </text>
       </g>
 
-      <g transform="translate(220, 82)">
-        <rect width="155" height="106" rx="12" fill="rgba(15, 23, 42, 0.92)" stroke="#22d3ee" strokeWidth="2" />
-        <text x="77" y="32" textAnchor="middle" fill="#22d3ee" fontSize="18" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+      {/* Methionine Card */}
+      <g transform="translate(614, 178)">
+        <rect width="256" height="132" rx="18" fill="#ffffff" stroke="#0284c7" strokeWidth="2.4" />
+        <circle cx="44" cy="46" r="22" fill="#e0f2fe" stroke="#0284c7" strokeWidth="2" />
+        <text x="44" y="52" textAnchor="middle" fill="#0369a1" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          S-Me
+        </text>
+        <text x="78" y="44" fill="#0369a1" fontSize="22" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
           Methionine
         </text>
-        <text x="77" y="56" textAnchor="middle" fill="#e2e8f0" fontSize="13" fontFamily="JetBrains Mono, monospace">
+        <text x="78" y="66" fill="#0f172a" fontSize="13" fontWeight="700" fontFamily="JetBrains Mono, monospace">
           -CH2-CH2-S-CH3
         </text>
-        <text x="77" y="82" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="Inter, sans-serif">
-          Essential Amino Acid
+        <text x="24" y="106" fill="#475569" fontSize="13" fontFamily="Inter, sans-serif">
+          Essential sulfur amino acid &amp; SAM source
         </text>
       </g>
 
-      {/* Animated Fluid Stream into Systemic Pool */}
-      <path d="M 382 135 C 425 135, 435 135, 470 135" stroke="#10b981" strokeWidth="5" fill="none" className="svg-flow" />
-      <circle r="6" fill="#facc15">
-        <animateMotion dur="1.6s" repeatCount="indefinite" path="M 382 135 L 470 135" />
+      {/* Fluid Stream into Systemic Pool */}
+      <path d="M 874 244 L 970 244" stroke="#10b981" strokeWidth="8" strokeLinecap="round" opacity="0.25" />
+      <path d="M 874 244 L 970 244" stroke="#059669" strokeWidth="4" className="svg-flow" />
+      <circle r="7" fill="#f59e0b">
+        <animateMotion dur="1.5s" repeatCount="indefinite" path="M 874 244 L 970 244" />
       </circle>
-      <circle r="4.5" fill="#22d3ee">
-        <animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M 382 135 L 470 135" />
+      <circle r="6" fill="#0284c7">
+        <animateMotion dur="1.5s" begin="0.75s" repeatCount="indefinite" path="M 874 244 L 970 244" />
       </circle>
 
-      <g transform="translate(474, 82)" style={{ opacity: beat >= 2 ? 1 : 0.55, transition: 'opacity 0.5s ease' }}>
-        <rect width="118" height="106" rx="14" fill="url(#portalGrad)" stroke="#34d399" strokeWidth="2" />
-        <text x="59" y="42" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+      {/* Systemic Sulfur Pool */}
+      <g
+        transform="translate(972, 168)"
+        style={{
+          opacity: beat >= 2 ? 1 : 0.45,
+          transition: 'opacity 0.55s ease',
+        }}
+      >
+        <rect width="214" height="152" rx="20" fill="url(#portalStreamGrad)" stroke="#059669" strokeWidth="2.6" />
+        <text x="107" y="54" textAnchor="middle" fill="#0f172a" fontSize="18" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
           SYSTEMIC
         </text>
-        <text x="59" y="62" textAnchor="middle" fill="#fef08a" fontSize="14" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+        <text x="107" y="78" textAnchor="middle" fill="#047857" fontSize="18" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
           SULFUR POOL
         </text>
-        <text x="59" y="86" textAnchor="middle" fill="#a7f3d0" fontSize="11" fontFamily="JetBrains Mono, monospace">
-          BIOAVAILABLE
+        <rect x="34" y="98" width="146" height="32" rx="16" fill="#ffffff" stroke="#10b981" />
+        <text x="107" y="119" textAnchor="middle" fill="#047857" fontSize="12.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          UTILIZED IN TISSUES
         </text>
       </g>
 
-      {/* Bottom Channel: Inorganic Sulfates REJECTED */}
-      <g style={{ opacity: beat >= 1 ? 1 : 0.28, transition: 'opacity 0.5s ease' }}>
-        <rect x="28" y="244" width="584" height="182" rx="18" fill="rgba(244, 63, 94, 0.08)" stroke="rgba(251, 113, 133, 0.5)" strokeWidth="1.6" />
-        <text x="48" y="274" fill="#fb7185" fontSize="13" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-          NON-UTILIZED PATHWAY: DIETARY INORGANIC SULFATES
+      {/* Bottom Highway: Inorganic Sulfates BLOCKED */}
+      <g style={{ opacity: beat >= 1 ? 1 : 0.3, transition: 'opacity 0.55s ease' }}>
+        <rect x="64" y="366" width="1152" height="202" rx="26" fill="#fff1f2" stroke="#f43f5e" strokeWidth="2.4" />
+        <text x="94" y="402" fill="#be123c" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          NON-UTILIZED PATHWAY: DIETARY INORGANIC SULFATES REJECTED
         </text>
 
-        {['Na+ Sulfate', 'K+ Sulfate', 'Mg++ Sulfate'].map((label, idx) => (
-          <g key={label} transform={`translate(${52 + idx * 124}, 296)`}>
-            <rect width="110" height="92" rx="12" fill="rgba(15, 23, 42, 0.9)" stroke="#fb7185" strokeWidth="1.5" />
-            <text x="55" y="42" textAnchor="middle" fill="#fda4af" fontSize="15" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
-              {label.split(' ')[0]}
+        {[
+          { ion: 'Na+', sub: 'Sodium Sulfate', x: 94 },
+          { ion: 'K+', sub: 'Potassium Sulfate', x: 326 },
+          { ion: 'Mg++', sub: 'Magnesium Sulfate', x: 558 },
+        ].map((salt) => (
+          <g key={salt.ion} transform={`translate(${salt.x}, 424)`} className={beat >= 1 ? 'svg-deflect' : ''}>
+            <rect width="206" height="118" rx="16" fill="#ffffff" stroke="#fb7185" strokeWidth="2" />
+            <text x="103" y="46" textAnchor="middle" fill="#e11d48" fontSize="26" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+              {salt.ion} SO4(2-)
             </text>
-            <text x="55" y="62" textAnchor="middle" fill="#cbd5e1" fontSize="12" fontFamily="Inter, sans-serif">
-              SO4(2-)
+            <text x="103" y="74" textAnchor="middle" fill="#475569" fontSize="13" fontFamily="Inter, sans-serif">
+              {salt.sub}
+            </text>
+            <text x="103" y="98" textAnchor="middle" fill="#94a3b8" fontSize="11.5" fontFamily="JetBrains Mono, monospace">
+              AVAILABLE IN FOOD
             </text>
           </g>
         ))}
 
-        {/* Animated Deflection Barrier */}
-        <line x1="436" y1="292" x2="436" y2="402" stroke="#f43f5e" strokeWidth="5" strokeLinecap="round" />
-        <path d="M 412 325 L 434 345 L 412 365" stroke="#fb7185" strokeWidth="3" fill="none" />
-        <g transform="translate(460, 296)">
-          <rect width="132" height="92" rx="12" fill="rgba(244, 63, 94, 0.16)" stroke="#f43f5e" strokeWidth="1.8" />
-          <text x="66" y="40" textAnchor="middle" fill="#fda4af" fontSize="14" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+        {/* Cellular Deflection Wall */}
+        <rect x="836" y="416" width="14" height="134" rx="7" fill="#e11d48" />
+        <path d="M 800 456 L 830 483 L 800 510" fill="none" stroke="#e11d48" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+
+        <g transform="translate(882, 424)">
+          <rect width="304" height="118" rx="18" fill="#ffe4e6" stroke="#e11d48" strokeWidth="2.4" />
+          <text x="152" y="48" textAnchor="middle" fill="#be123c" fontSize="22" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
             NOT UTILIZED
           </text>
-          <text x="66" y="60" textAnchor="middle" fill="#fecdd3" fontSize="11" fontFamily="Inter, sans-serif">
-            Cannot enter
+          <text x="152" y="76" textAnchor="middle" fill="#881337" fontSize="13.5" fontWeight="600" fontFamily="Inter, sans-serif">
+            Inorganic Na+, K+, Mg++ sulfates
           </text>
-          <text x="66" y="76" textAnchor="middle" fill="#fecdd3" fontSize="11" fontFamily="Inter, sans-serif">
-            protein synthesis
+          <text x="152" y="96" textAnchor="middle" fill="#881337" fontSize="13.5" fontWeight="600" fontFamily="Inter, sans-serif">
+            cannot synthesize human proteins.
           </text>
         </g>
       </g>
@@ -229,122 +324,137 @@ export function DietarySourcesScene({ beat }) {
   );
 }
 
-/** Act 3: Disulfide Bridges (-S-S-) Locking Polypeptides (Insulin & Immunoglobulins) */
+/** Act 3: Covalent Disulfide Bridges (-S-S-) Locking Polypeptides — Insulin & Immunoglobulins */
 export function DisulfideScene({ beat }) {
   const locked = beat >= 1;
   return (
-    <svg viewBox="0 0 640 460" style={{ width: '100%', height: '100%' }}>
+    <svg viewBox="0 0 1280 720" style={{ width: '100%', height: '100%' }}>
       <defs>
-        <linearGradient id="chainA" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#38bdf8" />
-          <stop offset="100%" stopColor="#818cf8" />
+        <linearGradient id="lightChainA" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#0284c7" />
+          <stop offset="100%" stopColor="#6366f1" />
         </linearGradient>
-        <linearGradient id="chainB" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#34d399" />
-          <stop offset="100%" stopColor="#22d3ee" />
+        <linearGradient id="lightChainB" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#059669" />
+          <stop offset="100%" stopColor="#06b6d4" />
         </linearGradient>
       </defs>
 
-      <text x="320" y="38" textAnchor="middle" fill="#fef08a" fontSize="14" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-        {locked ? 'OXIDIZED COVALENT LOCK: -S-S- DISULFIDE BRIDGE' : 'REDUCED POLYPEPTIDE CHAINS: APPROACHING -SH THIOLS'}
+      {/* Main Molecular Folding Theater */}
+      <rect x="64" y="114" width="1152" height="270" rx="26" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2" />
+      <text x="640" y="148" textAnchor="middle" fill={locked ? '#b45309' : '#0284c7'} fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        {locked
+          ? 'OXIDIZED COVALENT LOCK: -S-S- DISULFIDE BRIDGES SNAP POLYPEPTIDES TOGETHER'
+          : 'REDUCED POLYPEPTIDE CHAINS: ADJACENT CYSTEINE -SH GROUPS APPROACHING'}
       </text>
 
       {/* Polypeptide Strand A */}
-      <g transform={`translate(0, ${locked ? 0 : -14})`} style={{ transition: 'transform 0.75s cubic-bezier(0.22,1,0.36,1)' }}>
+      <g transform={`translate(0, ${locked ? 0 : -18})`} style={{ transition: 'transform 0.75s cubic-bezier(0.22,1,0.36,1)' }}>
         <path
-          d="M 65 126 Q 150 86, 235 126 T 405 126 T 575 126"
+          d="M 140 214 Q 290 162, 440 214 T 740 214 T 1140 214"
           fill="none"
-          stroke="url(#chainA)"
-          strokeWidth="12"
+          stroke="url(#lightChainA)"
+          strokeWidth="16"
           strokeLinecap="round"
         />
-        <text x="72" y="92" fill="#7dd3fc" fontSize="13" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+        <text x="150" y="176" fill="#0369a1" fontSize="15" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
           Polypeptide Chain A (e.g. Insulin A-Chain)
         </text>
-        {/* Cysteine S nodes on Chain A */}
-        <circle cx="215" cy="126" r="17" fill="#facc15" stroke="#fef9c3" strokeWidth="2.5" />
-        <text x="215" y="131" textAnchor="middle" fill="#050814" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          S
-        </text>
-        <circle cx="425" cy="126" r="17" fill="#facc15" stroke="#fef9c3" strokeWidth="2.5" />
-        <text x="425" y="131" textAnchor="middle" fill="#050814" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          S
-        </text>
+        {[400, 740, 960].map((cx) => (
+          <g key={cx}>
+            <circle cx={cx} cy="214" r="22" fill="#facc15" stroke="#92400e" strokeWidth="3" />
+            <text x={cx} y="221" textAnchor="middle" fill="#0f172a" fontSize="17" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+              S
+            </text>
+          </g>
+        ))}
       </g>
 
-      {/* Animated Disulfide Cross-Links */}
-      <g style={{ opacity: locked ? 1 : 0.18, transition: 'opacity 0.6s ease' }}>
-        <line x1="215" y1="143" x2="215" y2="233" stroke="#facc15" strokeWidth="6" className={locked ? 'svg-flow' : ''} />
-        <line x1="425" y1="143" x2="425" y2="233" stroke="#facc15" strokeWidth="6" className={locked ? 'svg-flow' : ''} />
-        <rect x="174" y="172" width="82" height="30" rx="8" fill="#050814" stroke="#facc15" strokeWidth="1.8" />
-        <text x="215" y="192" textAnchor="middle" fill="#fde047" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          -S-S-
-        </text>
-        <rect x="384" y="172" width="82" height="30" rx="8" fill="#050814" stroke="#facc15" strokeWidth="1.8" />
-        <text x="425" y="192" textAnchor="middle" fill="#fde047" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          -S-S-
-        </text>
+      {/* Disulfide Cross-Links */}
+      <g style={{ opacity: locked ? 1 : 0.16, transition: 'opacity 0.6s ease' }}>
+        {[400, 740, 960].map((cx) => (
+          <g key={cx}>
+            <line x1={cx} y1="236" x2={cx} y2="306" stroke="#d97706" strokeWidth="7" className={locked ? 'svg-flow' : ''} />
+            <rect x={cx - 46} y="256" width="92" height="32" rx="10" fill="#fef3c7" stroke="#d97706" strokeWidth="2.2" />
+            <text x={cx} y="277" textAnchor="middle" fill="#92400e" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+              -S-S-
+            </text>
+          </g>
+        ))}
       </g>
 
       {/* Polypeptide Strand B */}
-      <g transform={`translate(0, ${locked ? 0 : 14})`} style={{ transition: 'transform 0.75s cubic-bezier(0.22,1,0.36,1)' }}>
+      <g transform={`translate(0, ${locked ? 0 : 18})`} style={{ transition: 'transform 0.75s cubic-bezier(0.22,1,0.36,1)' }}>
         <path
-          d="M 65 250 Q 150 290, 235 250 T 405 250 T 575 250"
+          d="M 140 328 Q 290 380, 440 328 T 740 328 T 1140 328"
           fill="none"
-          stroke="url(#chainB)"
-          strokeWidth="12"
+          stroke="url(#lightChainB)"
+          strokeWidth="16"
           strokeLinecap="round"
         />
-        <text x="72" y="294" fill="#6ee7b7" fontSize="13" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+        <text x="150" y="370" fill="#047857" fontSize="15" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
           Polypeptide Chain B (e.g. Insulin B-Chain)
         </text>
-        <circle cx="215" cy="250" r="17" fill="#facc15" stroke="#fef9c3" strokeWidth="2.5" />
-        <text x="215" y="255" textAnchor="middle" fill="#050814" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          S
-        </text>
-        <circle cx="425" cy="250" r="17" fill="#facc15" stroke="#fef9c3" strokeWidth="2.5" />
-        <text x="425" y="255" textAnchor="middle" fill="#050814" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          S
-        </text>
+        {[400, 740, 960].map((cx) => (
+          <g key={cx}>
+            <circle cx={cx} cy="328" r="22" fill="#facc15" stroke="#92400e" strokeWidth="3" />
+            <text x={cx} y="335" textAnchor="middle" fill="#0f172a" fontSize="17" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+              S
+            </text>
+          </g>
+        ))}
       </g>
 
-      {/* Clinical Examples: Insulin & Immunoglobulin Y-Model */}
-      <g transform="translate(36, 324)" style={{ opacity: beat >= 1 ? 1 : 0.25, transition: 'opacity 0.5s ease' }}>
-        <rect width="272" height="106" rx="14" fill="rgba(15, 23, 42, 0.92)" stroke="#38bdf8" strokeWidth="1.8" />
-        <text x="18" y="30" fill="#38bdf8" fontSize="16" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+      {/* Bottom Half: Clinical Examples */}
+      <g transform="translate(64, 408)" style={{ opacity: beat >= 1 ? 1 : 0.3, transition: 'opacity 0.55s ease' }}>
+        <rect width="560" height="162" rx="22" fill="#f0f9ff" stroke="#0284c7" strokeWidth="2.4" />
+        {/* Custom Insulin A/B Loop Diagram */}
+        <g transform="translate(405, 24)">
+          <rect width="130" height="114" rx="16" fill="#ffffff" stroke="#bae6fd" strokeWidth="1.8" />
+          <path d="M 22 42 C 45 20, 85 20, 108 42" fill="none" stroke="#0284c7" strokeWidth="7" strokeLinecap="round" />
+          <path d="M 18 76 C 45 96, 85 96, 112 76" fill="none" stroke="#059669" strokeWidth="7" strokeLinecap="round" />
+          <line x1="36" y1="36" x2="36" y2="82" stroke="#d97706" strokeWidth="4" className="svg-flow" />
+          <line x1="94" y1="36" x2="94" y2="82" stroke="#d97706" strokeWidth="4" className="svg-flow" />
+          <circle cx="36" cy="59" r="6" fill="#facc15" />
+          <circle cx="94" cy="59" r="6" fill="#facc15" />
+        </g>
+        <text x="30" y="42" fill="#0369a1" fontSize="22" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
           Insulin Hormone
         </text>
-        <text x="18" y="54" fill="#e2e8f0" fontSize="12" fontFamily="Inter, sans-serif">
-          21-aa A-chain & 30-aa B-chain locked
+        <text x="30" y="74" fill="#334155" fontSize="14.5" fontFamily="Inter, sans-serif">
+          21-aa A-chain &amp; 30-aa B-chain locked together
         </text>
-        <text x="18" y="72" fill="#e2e8f0" fontSize="12" fontFamily="Inter, sans-serif">
-          by inter-chain disulfide bridges.
+        <text x="30" y="96" fill="#334155" fontSize="14.5" fontFamily="Inter, sans-serif">
+          by inter-chain &amp; intra-chain -S-S- bridges.
         </text>
-        <text x="18" y="92" fill="#fde047" fontSize="11" fontFamily="JetBrains Mono, monospace">
-          ACTIVE HORMONE FOLDING
+        <text x="30" y="132" fill="#b45309" fontSize="12.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          ESSENTIAL FOR BIOACTIVE HORMONE FOLDING
         </text>
       </g>
 
-      <g transform="translate(332, 324)" style={{ opacity: beat >= 2 ? 1 : 0.25, transition: 'opacity 0.5s ease' }}>
-        <rect width="272" height="106" rx="14" fill="rgba(15, 23, 42, 0.92)" stroke="#a78bfa" strokeWidth="1.8" />
-        {/* Custom Y-shaped Immunoglobulin SVG */}
-        <g transform="translate(212, 18)">
-          <path d="M 22 72 L 22 38 L 4 12 M 22 38 L 40 12" stroke="#c4b5fd" strokeWidth="5" strokeLinecap="round" fill="none" />
-          <path d="M 10 24 L 0 10 M 34 24 L 44 10" stroke="#38bdf8" strokeWidth="4" strokeLinecap="round" fill="none" />
-          <line x1="16" y1="45" x2="28" y2="45" stroke="#facc15" strokeWidth="3" />
-          <line x1="16" y1="53" x2="28" y2="53" stroke="#facc15" strokeWidth="3" />
+      <g transform="translate(656, 408)" style={{ opacity: beat >= 2 ? 1 : 0.3, transition: 'opacity 0.55s ease' }}>
+        <rect width="560" height="162" rx="22" fill="#f5f3ff" stroke="#7c3aed" strokeWidth="2.4" />
+        {/* Custom Y-Shaped Antibody SVG */}
+        <g transform="translate(405, 18)" className="svg-float">
+          <rect width="130" height="126" rx="16" fill="#ffffff" stroke="#ddd6fe" strokeWidth="1.8" />
+          <path d="M 65 110 L 65 60 L 32 22 M 65 60 L 98 22" stroke="#7c3aed" strokeWidth="8" strokeLinecap="round" fill="none" />
+          <path d="M 44 42 L 20 18 M 86 42 L 110 18" stroke="#0284c7" strokeWidth="6" strokeLinecap="round" fill="none" />
+          <line x1="54" y1="68" x2="76" y2="68" stroke="#f59e0b" strokeWidth="4.5" />
+          <line x1="54" y1="80" x2="76" y2="80" stroke="#f59e0b" strokeWidth="4.5" />
+          <circle cx="40" cy="36" r="4.5" fill="#facc15" />
+          <circle cx="90" cy="36" r="4.5" fill="#facc15" />
         </g>
-        <text x="18" y="30" fill="#c4b5fd" fontSize="16" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
-          Immunoglobulins
+        <text x="30" y="42" fill="#6d28d9" fontSize="22" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          Immunoglobulins (IgG)
         </text>
-        <text x="18" y="54" fill="#e2e8f0" fontSize="12" fontFamily="Inter, sans-serif">
-          Heavy & light chains linked via
+        <text x="30" y="74" fill="#334155" fontSize="14.5" fontFamily="Inter, sans-serif">
+          Heavy &amp; light polypeptide chains bolted via
         </text>
-        <text x="18" y="72" fill="#e2e8f0" fontSize="12" fontFamily="Inter, sans-serif">
-          hinge -S-S- bridges.
+        <text x="30" y="96" fill="#334155" fontSize="14.5" fontFamily="Inter, sans-serif">
+          disulfide hinge bridges into Y-geometry.
         </text>
-        <text x="18" y="92" fill="#fde047" fontSize="11" fontFamily="JetBrains Mono, monospace">
-          ANTIBODY ARCHITECTURE
+        <text x="30" y="132" fill="#b45309" fontSize="12.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          ANTIBODY QUATERNARY INTEGRITY
         </text>
       </g>
     </svg>
@@ -354,182 +464,187 @@ export function DisulfideScene({ beat }) {
 /** Act 4: Chondroitin Sulfates (Cartilage & Bone) + Keratin (Hair & Nails) */
 export function StructuralTissuesScene({ beat }) {
   return (
-    <svg viewBox="0 0 640 460" style={{ width: '100%', height: '100%' }}>
-      {/* Left Chamber: Cartilage & Bone Chondroitin Sulfates */}
+    <svg viewBox="0 0 1280 720" style={{ width: '100%', height: '100%' }}>
+      {/* Left Half: Chondroitin Sulfates in Cartilage & Bone */}
       <g style={{ opacity: beat >= 0 ? 1 : 0.35 }}>
-        <rect x="24" y="28" width="286" height="404" rx="18" fill="rgba(56, 189, 248, 0.08)" stroke="#38bdf8" strokeWidth="1.8" />
-        <text x="44" y="58" fill="#38bdf8" fontSize="13" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-          CHONDROITIN SULFATES
+        <rect x="64" y="114" width="560" height="458" rx="26" fill="#f0f9ff" stroke="#0284c7" strokeWidth="2.4" />
+        <text x="96" y="152" fill="#0369a1" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          CHONDROITIN SULFATES (SULFATED GAG MATRIX)
         </text>
-        <text x="44" y="80" fill="#f8fafc" fontSize="18" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
-          Cartilage & Bone Matrix
+        <text x="96" y="184" fill="#0f172a" fontSize="25" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          Cartilage &amp; Bone Cushion
         </text>
 
-        {/* Animated Articular Joint & Sulfated GAG Brushes */}
-        <g transform="translate(167, 200)">
-          {/* Upper Bone Epiphysis */}
-          <path d="M -68 -95 C -68 -55, -88 -42, -74 -20 C -50 -6, 50 -6, 74 -20 C 88 -42, 68 -55, 68 -95 Z" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
-          {/* Articular Cartilage Cushion (Sulfated Matrix) */}
-          <rect x="-74" y="-14" width="148" height="28" rx="12" fill="rgba(34, 211, 238, 0.35)" stroke="#22d3ee" strokeWidth="2.5" className="svg-float" />
-          {/* Sulfur Cross-Brushes */}
-          {[-50, -25, 0, 25, 50].map((x) => (
+        {/* Animated Articular Joint */}
+        <g transform="translate(344, 332)">
+          {/* Upper Femoral Epiphysis */}
+          <path
+            d="M -110 -122 C -110 -70, -142 -50, -118 -24 C -78 -6, 78 -6, 118 -24 C 142 -50, 110 -70, 110 -122 Z"
+            fill="#f8fafc"
+            stroke="#94a3b8"
+            strokeWidth="3"
+          />
+          {/* Articular Cartilage Sulfated Cushion */}
+          <rect x="-120" y="-18" width="240" height="36" rx="18" fill="#bae6fd" stroke="#0284c7" strokeWidth="3" className="svg-float" />
+          {[-84, -42, 0, 42, 84].map((x) => (
             <g key={x}>
-              <line x1={x} y1="-10" x2={x} y2="10" stroke="#facc15" strokeWidth="3" />
-              <circle cx={x} cy="0" r="3.5" fill="#fef08a" />
+              <line x1={x} y1="-12" x2={x} y2="12" stroke="#d97706" strokeWidth="4" />
+              <circle cx={x} cy="0" r="6" fill="#facc15" stroke="#92400e" strokeWidth="1.5" />
             </g>
           ))}
-          {/* Lower Bone Epiphysis */}
-          <path d="M -74 22 C -50 10, 50 10, 74 22 C 88 45, 68 58, 68 95 L -68 95 C -68 58, -88 45, -74 22 Z" fill="#cbd5e1" stroke="#94a3b8" strokeWidth="2" />
+          {/* Lower Tibial Epiphysis */}
+          <path
+            d="M -118 28 C -78 12, 78 12, 118 28 C 142 58, 110 76, 110 122 L -110 122 C -110 76, -142 58, -118 28 Z"
+            fill="#e2e8f0"
+            stroke="#94a3b8"
+            strokeWidth="3"
+          />
         </g>
 
-        <rect x="44" y="330" width="246" height="82" rx="12" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(56,189,248,0.4)" />
-        <text x="58" y="356" fill="#7dd3fc" fontSize="12.5" fontWeight="700" fontFamily="Inter, sans-serif">
-          Weight-Bearing Matrix
+        <rect x="96" y="476" width="496" height="74" rx="14" fill="#ffffff" stroke="#bae6fd" strokeWidth="1.8" />
+        <text x="118" y="506" fill="#0369a1" fontSize="14.5" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+          Hydrated Weight-Bearing Extracellular Matrix
         </text>
-        <text x="58" y="376" fill="#cbd5e1" fontSize="11.5" fontFamily="Inter, sans-serif">
-          Negatively charged SO4 groups bind
-        </text>
-        <text x="58" y="394" fill="#cbd5e1" fontSize="11.5" fontFamily="Inter, sans-serif">
-          water for cartilage shock absorption.
+        <text x="118" y="530" fill="#475569" fontSize="13.5" fontFamily="Inter, sans-serif">
+          Negatively charged SO4 groups bind water for shock absorption.
         </text>
       </g>
 
-      {/* Right Chamber: Keratin Hair & Nail Cables */}
-      <g style={{ opacity: beat >= 1 ? 1 : 0.25, transition: 'opacity 0.5s ease' }}>
-        <rect x="330" y="28" width="286" height="404" rx="18" fill="rgba(250, 204, 21, 0.08)" stroke="#facc15" strokeWidth="1.8" />
-        <text x="350" y="58" fill="#facc15" fontSize="13" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-          SULFUR-RICH KERATIN
+      {/* Right Half: Sulfur-Rich Keratin in Hair & Nails */}
+      <g style={{ opacity: beat >= 1 ? 1 : 0.3, transition: 'opacity 0.55s ease' }}>
+        <rect x="656" y="114" width="560" height="458" rx="26" fill="#fffbeb" stroke="#d97706" strokeWidth="2.4" />
+        <text x="688" y="152" fill="#b45309" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          SULFUR-RICH KERATIN FIBERS
         </text>
-        <text x="350" y="80" fill="#f8fafc" fontSize="18" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
-          Hair & Nail Tensile Fibers
+        <text x="688" y="184" fill="#0f172a" fontSize="25" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          Hair &amp; Nail Tensile Architecture
         </text>
 
         {/* Coiled-Coil Alpha Keratin Helices with Dense Disulfide Rungs */}
-        <g transform="translate(362, 118)">
+        <g transform="translate(716, 224)">
+          <rect x="-18" y="-12" width="476" height="236" rx="20" fill="#ffffff" stroke="#fde68a" strokeWidth="2" />
           {[0, 1, 2, 3].map((row) => (
-            <g key={row} transform={`translate(0, ${row * 44})`}>
-              <path d="M 8 18 Q 62 0, 114 18 T 216 18" fill="none" stroke="#fde047" strokeWidth="5.5" strokeLinecap="round" />
-              <path d="M 8 18 Q 62 36, 114 18 T 216 18" fill="none" stroke="#f59e0b" strokeWidth="4.5" strokeLinecap="round" opacity="0.85" />
+            <g key={row} transform={`translate(10, ${row * 52 + 12})`}>
+              <path d="M 10 20 Q 115 0, 215 20 T 420 20" fill="none" stroke="#f59e0b" strokeWidth="7" strokeLinecap="round" />
+              <path d="M 10 20 Q 115 40, 215 20 T 420 20" fill="none" stroke="#d97706" strokeWidth="5.5" strokeLinecap="round" opacity="0.85" />
             </g>
           ))}
-          {/* Vertical -S-S- Macro Scaling Rungs */}
-          {[42, 92, 142, 188].map((x) => (
+          {[78, 172, 266, 360].map((x) => (
             <g key={x}>
-              <line x1={x} y1="18" x2={x} y2="150" stroke="#22d3ee" strokeWidth="3" className="svg-flow-slow" />
-              <circle cx={x} cy="40" r="5" fill="#facc15" />
-              <circle cx={x} cy="84" r="5" fill="#facc15" />
-              <circle cx={x} cy="128" r="5" fill="#facc15" />
+              <line x1={x} y1="22" x2={x} y2="194" stroke="#0284c7" strokeWidth="4" className="svg-flow-slow" />
+              <circle cx={x} cy="56" r="7" fill="#facc15" stroke="#92400e" strokeWidth="1.5" />
+              <circle cx={x} cy="108" r="7" fill="#facc15" stroke="#92400e" strokeWidth="1.5" />
+              <circle cx={x} cy="160" r="7" fill="#facc15" stroke="#92400e" strokeWidth="1.5" />
             </g>
           ))}
         </g>
 
-        <rect x="350" y="330" width="246" height="82" rx="12" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(250,204,21,0.45)" />
-        <text x="364" y="356" fill="#fde047" fontSize="12.5" fontWeight="700" fontFamily="Inter, sans-serif">
-          Macro Tensile Rigidity
+        <rect x="688" y="476" width="496" height="74" rx="14" fill="#ffffff" stroke="#fde68a" strokeWidth="1.8" />
+        <text x="710" y="506" fill="#b45309" fontSize="14.5" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+          Dense Cysteine Disulfide Cross-Linking
         </text>
-        <text x="364" y="376" fill="#cbd5e1" fontSize="11.5" fontFamily="Inter, sans-serif">
-          High cysteine density forms dense
-        </text>
-        <text x="364" y="394" fill="#cbd5e1" fontSize="11.5" fontFamily="Inter, sans-serif">
-          -S-S- cross-links in hair & nail plates.
+        <text x="710" y="530" fill="#475569" fontSize="13.5" fontFamily="Inter, sans-serif">
+          Microscopic -S-S- rungs create rigid macro strength in hair &amp; nails.
         </text>
       </g>
     </svg>
   );
 }
 
-/** Act 5: -SH Thiol Active Sites & Glutathione (GSH) Antioxidant Defense */
+/** Act 5: -SH Thiol Active Sites & Glutathione (GSH) Antioxidant Shield */
 export function ThiolCatalystScene({ beat }) {
   return (
-    <svg viewBox="0 0 640 460" style={{ width: '100%', height: '100%' }}>
+    <svg viewBox="0 0 1280 720" style={{ width: '100%', height: '100%' }}>
       <defs>
-        <radialGradient id="thiolAura" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#050814" stopOpacity="0" />
+        <radialGradient id="lightThiolAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.65" />
+          <stop offset="100%" stopColor="#fffef9" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      <circle cx="320" cy="210" r="175" fill="url(#thiolAura)" />
+      <circle cx="640" cy="340" r="245" fill="url(#lightThiolAura)" />
+
+      {/* Top Node: Enzyme Catalytic Active Pocket */}
+      <g transform="translate(410, 114)">
+        <rect width="460" height="92" rx="18" fill="#f0f9ff" stroke="#0284c7" strokeWidth="2.4" />
+        <text x="230" y="38" textAnchor="middle" fill="#0369a1" fontSize="20" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          Enzymatic Active-Site Catalysis
+        </text>
+        <text x="230" y="66" textAnchor="middle" fill="#334155" fontSize="14" fontFamily="Inter, sans-serif">
+          Intact -SH nucleophile binds &amp; activates metabolic substrates
+        </text>
+      </g>
+      <line x1="640" y1="208" x2="640" y2="250" stroke="#0284c7" strokeWidth="5" className="svg-flow" />
 
       {/* Central Hexagonal -SH Thiol Key */}
-      <g transform="translate(320, 210)">
+      <g transform="translate(640, 342)">
         <polygon
-          points="0,-82 71,-41 71,41 0,82 -71,41 -71,-41"
-          fill="rgba(15, 23, 42, 0.95)"
-          stroke="#facc15"
-          strokeWidth="3.5"
+          points="0,-96 84,-48 84,48 0,96 -84,48 -84,-48"
+          fill="#ffffff"
+          stroke="#d97706"
+          strokeWidth="4.5"
           className="svg-float"
         />
         <polygon
-          points="0,-66 57,-33 57,33 0,66 -57,33 -57,-33"
-          fill="rgba(250, 204, 21, 0.14)"
-          stroke="#22d3ee"
-          strokeWidth="1.5"
+          points="0,-78 68,-39 68,39 0,78 -68,39 -68,-39"
+          fill="#fef3c7"
+          stroke="#0284c7"
+          strokeWidth="2"
         />
-        <text x="0" y="-4" textAnchor="middle" fill="#fde047" fontSize="34" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+        <text x="0" y="-2" textAnchor="middle" fill="#b45309" fontSize="42" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
           -SH
         </text>
-        <text x="0" y="22" textAnchor="middle" fill="#e2e8f0" fontSize="12" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-          THIOL CORE
+        <text x="0" y="28" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          SULFHYDRYL KEY
         </text>
       </g>
 
-      {/* Top Node: Enzyme Active Pocket */}
-      <g transform="translate(185, 24)">
-        <rect width="270" height="72" rx="14" fill="rgba(15, 23, 42, 0.92)" stroke="#38bdf8" strokeWidth="2" />
-        <text x="135" y="28" textAnchor="middle" fill="#38bdf8" fontSize="15" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
-          Enzyme Active Site Catalysis
-        </text>
-        <text x="135" y="50" textAnchor="middle" fill="#cbd5e1" fontSize="12" fontFamily="Inter, sans-serif">
-          -SH nucleophile binds & activates substrates
-        </text>
-      </g>
-      <line x1="320" y1="96" x2="320" y2="128" stroke="#38bdf8" strokeWidth="3.5" className="svg-flow" />
-
-      {/* Left Node: Glutathione (GSH) Antioxidant Shield */}
-      <g transform="translate(24, 178)" style={{ opacity: beat >= 1 ? 1 : 0.25, transition: 'opacity 0.5s ease' }}>
-        <rect width="186" height="122" rx="14" fill="rgba(15, 23, 42, 0.94)" stroke="#10b981" strokeWidth="2" />
-        <text x="93" y="30" textAnchor="middle" fill="#34d399" fontSize="16" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
+      {/* Left Chamber: Glutathione (GSH) Antioxidant Shield */}
+      <g transform="translate(76, 250)" style={{ opacity: beat >= 1 ? 1 : 0.3, transition: 'opacity 0.55s ease' }}>
+        <rect width="380" height="206" rx="22" fill="#ecfdf5" stroke="#059669" strokeWidth="2.4" />
+        <text x="190" y="42" textAnchor="middle" fill="#047857" fontSize="22" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
           Glutathione (GSH)
         </text>
-        <text x="93" y="54" textAnchor="middle" fill="#e2e8f0" fontSize="12" fontFamily="Inter, sans-serif">
-          Glu - Cys(-SH) - Gly
+        <rect x="44" y="60" width="292" height="44" rx="12" fill="#ffffff" stroke="#10b981" />
+        <text x="190" y="88" textAnchor="middle" fill="#0f172a" fontSize="16" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+          Glu — Cys(-SH) — Gly
         </text>
-        <text x="93" y="78" textAnchor="middle" fill="#fde047" fontSize="11.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-          Neutralizes Peroxides
+        <text x="190" y="136" textAnchor="middle" fill="#b45309" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          NEUTRALIZES REACTIVE PEROXIDES
         </text>
-        <text x="93" y="98" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="Inter, sans-serif">
-          2 GSH + H2O2 -&gt; GSSG + 2 H2O
-        </text>
-      </g>
-      <path d="M 210 220 L 248 220" stroke="#10b981" strokeWidth="4" className="svg-flow" style={{ opacity: beat >= 1 ? 1 : 0.2 }} />
-
-      {/* Right Node: Redox Switch 2 GSH <-> GSSG */}
-      <g transform="translate(430, 178)" style={{ opacity: beat >= 2 ? 1 : 0.25, transition: 'opacity 0.5s ease' }}>
-        <rect width="186" height="122" rx="14" fill="rgba(15, 23, 42, 0.94)" stroke="#a78bfa" strokeWidth="2" />
-        <text x="93" y="30" textAnchor="middle" fill="#c4b5fd" fontSize="15" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
-          Redox Cycling
-        </text>
-        <text x="93" y="58" textAnchor="middle" fill="#fde047" fontSize="14" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-          2 R-SH  &lt;=&gt;  R-S-S-R
-        </text>
-        <text x="93" y="84" textAnchor="middle" fill="#cbd5e1" fontSize="11.5" fontFamily="Inter, sans-serif">
-          Protects thiol enzymes from
-        </text>
-        <text x="93" y="102" textAnchor="middle" fill="#cbd5e1" fontSize="11.5" fontFamily="Inter, sans-serif">
-          irreversible oxidative loss.
+        <text x="190" y="166" textAnchor="middle" fill="#334155" fontSize="14" fontFamily="Inter, sans-serif">
+          2 GSH + H2O2  -&gt;  GSSG + 2 H2O
         </text>
       </g>
-      <path d="M 392 220 L 430 220" stroke="#a78bfa" strokeWidth="4" className="svg-flow" style={{ opacity: beat >= 2 ? 1 : 0.2 }} />
+      <path d="M 458 342 L 548 342" stroke="#059669" strokeWidth="5" className="svg-flow" style={{ opacity: beat >= 1 ? 1 : 0.2 }} />
 
-      {/* Bottom Summary Strip */}
-      <g transform="translate(74, 344)">
-        <rect width="492" height="82" rx="14" fill="rgba(15, 23, 42, 0.9)" stroke="rgba(250, 204, 21, 0.4)" />
-        <text x="246" y="32" textAnchor="middle" fill="#fde047" fontSize="14" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
-          Active-Site Integrity Depends on Unblocked -SH Groups
+      {/* Right Chamber: Reversible Redox Switching */}
+      <g transform="translate(824, 250)" style={{ opacity: beat >= 2 ? 1 : 0.3, transition: 'opacity 0.55s ease' }}>
+        <rect width="380" height="206" rx="22" fill="#f5f3ff" stroke="#7c3aed" strokeWidth="2.4" />
+        <text x="190" y="42" textAnchor="middle" fill="#6d28d9" fontSize="22" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          Thiol-Disulfide Redox Switch
         </text>
-        <text x="246" y="56" textAnchor="middle" fill="#cbd5e1" fontSize="12" fontFamily="Inter, sans-serif">
-          Heavy metals or oxidation of -SH thiol pockets immediately inhibit catalytic enzyme velocity.
+        <rect x="44" y="60" width="292" height="44" rx="12" fill="#ffffff" stroke="#8b5cf6" />
+        <text x="190" y="88" textAnchor="middle" fill="#b45309" fontSize="16" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+          2 R-SH   &lt;=&gt;   R-S-S-R
+        </text>
+        <text x="190" y="136" textAnchor="middle" fill="#334155" fontSize="14" fontFamily="Inter, sans-serif">
+          Reversible cycling shields vital cellular
+        </text>
+        <text x="190" y="160" textAnchor="middle" fill="#334155" fontSize="14" fontFamily="Inter, sans-serif">
+          proteins from irreversible oxidative stress.
+        </text>
+      </g>
+      <path d="M 732 342 L 822 342" stroke="#7c3aed" strokeWidth="5" className="svg-flow" style={{ opacity: beat >= 2 ? 1 : 0.2 }} />
+
+      {/* Bottom Rule Strip */}
+      <g transform="translate(230, 488)">
+        <rect width="820" height="72" rx="16" fill="#fffbeb" stroke="#f59e0b" strokeWidth="2" />
+        <text x="410" y="30" textAnchor="middle" fill="#92400e" fontSize="15.5" fontWeight="800" fontFamily="Space Grotesk, sans-serif">
+          Catalytic Velocity Depends on Unblocked -SH Active Pockets
+        </text>
+        <text x="410" y="54" textAnchor="middle" fill="#475569" fontSize="13.5" fontFamily="Inter, sans-serif">
+          Heavy metals or oxidation of -SH groups immediately inhibits enzymatic activity.
         </text>
       </g>
     </svg>

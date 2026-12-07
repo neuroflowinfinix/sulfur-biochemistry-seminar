@@ -58,8 +58,8 @@ export default function VideoTheaterModal({ initialCueId, onClose, onJumpToAct }
               src={activeCue.src}
             />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '10px' }}>
-              <span style={{ fontSize: '12.5px', color: '#94a3b8' }}>
-                Active Chapter: <strong style={{ color: '#facc15' }}>{activeCue.label}</strong>
+              <span style={{ fontSize: '12.5px', color: '#475569' }}>
+                Active Chapter: <strong style={{ color: '#b45309' }}>{activeCue.label}</strong>
               </span>
               <button
                 type="button"
@@ -82,10 +82,10 @@ export default function VideoTheaterModal({ initialCueId, onClose, onJumpToAct }
                 className={`cue-btn ${cue.id === activeCue.id ? 'active' : ''}`}
                 onClick={() => setActiveCue(cue)}
               >
-                <div style={{ fontWeight: 700, color: cue.id === activeCue.id ? '#22d3ee' : '#f8fafc' }}>
+                <div style={{ fontWeight: 700, color: cue.id === activeCue.id ? '#0284c7' : '#0f172a' }}>
                   {cue.label}
                 </div>
-                <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px', fontFamily: 'JetBrains Mono, monospace' }}>
+                <div style={{ fontSize: '11px', color: '#64748b', marginTop: '2px', fontFamily: 'JetBrains Mono, monospace' }}>
                   Timestamp: {cue.duration}
                 </div>
               </button>
