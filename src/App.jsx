@@ -34,74 +34,6 @@ const SCENE_COMPONENTS = [
   SynthesisTheaterScene,
 ];
 
-/** Parses lightweight markup ([[color|...]], **bold**, __underline__, *italic*) into rich styled JSX */
-function renderInlineFormatting(text, colorClass = '') {
-  const tokenRegex = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*)/g;
-  const parts = text.split(tokenRegex);
-  return parts.map((part, idx) => {
-    if (part.startsWith('**') && part.endsWith('**')) {
-      return (
-        <strong key={idx} className={`rt-bold ${colorClass}`}>
-          {renderInlineFormatting(part.slice(2, -2), colorClass)}
-        </strong>
-      );
-    }
-    if (part.startsWith('__') && part.endsWith('__')) {
-      return (
-        <u key={idx} className={`rt-underline ${colorClass}`}>
-          {renderInlineFormatting(part.slice(2, -2), colorClass)}
-        </u>
-      );
-    }
-    if (part.startsWith('*') && part.endsWith('*')) {
-      return (
-        <em key={idx} className={`rt-italic ${colorClass}`}>
-          {renderInlineFormatting(part.slice(1, -1), colorClass)}
-        </em>
-      );
-    }
-    return (
-      <span key={idx} className={colorClass || undefined}>
-        {part}
-      </span>
-    );
-  });
-}
-
-function renderRichText(raw) {
-  const colorBlockRegex = /\[\[(gold|blue|green|red|purple)\|([^\]]+)\]\]/g;
-  const nodes = [];
-  let lastIdx = 0;
-  let match;
-  let keyCounter = 0;
-
-  while ((match = colorBlockRegex.exec(raw)) !== null) {
-    if (match.index > lastIdx) {
-      nodes.push(
-        <React.Fragment key={`t-${keyCounter++}`}>
-          {renderInlineFormatting(raw.slice(lastIdx, match.index))}
-        </React.Fragment>
-      );
-    }
-    const colorClass = `rt-${match[1]}`;
-    nodes.push(
-      <React.Fragment key={`c-${keyCounter++}`}>
-        {renderInlineFormatting(match[2], colorClass)}
-      </React.Fragment>
-    );
-    lastIdx = colorBlockRegex.lastIndex;
-  }
-
-  if (lastIdx < raw.length) {
-    nodes.push(
-      <React.Fragment key={`t-${keyCounter++}`}>
-        {renderInlineFormatting(raw.slice(lastIdx))}
-      </React.Fragment>
-    );
-  }
-  return nodes;
-}
-
 export default function App() {
   const [actIndex, setActIndex] = useState(0);
   const [beatIndex, setBeatIndex] = useState(0);
@@ -112,7 +44,6 @@ export default function App() {
   const glideTimerRef = useRef(null);
 
   const currentScene = SCENES[actIndex];
-  const currentBeat = currentScene.beats[beatIndex];
 
   const totalBeats = SCENES.reduce((acc, s) => acc + s.beats.length, 0);
   const completedBeats =
@@ -135,7 +66,7 @@ export default function App() {
       if (glideTimerRef.current) clearTimeout(glideTimerRef.current);
       glideTimerRef.current = setTimeout(() => {
         setOutgoingSlide(null);
-      }, 650);
+      }, 620);
     },
     [actIndex, beatIndex]
   );
@@ -202,16 +133,34 @@ export default function App() {
             <h1 className="scene-title">{scene.title}</h1>
           </div>
 
-          <div className="presenter-stamp">
-            <span>
-              Presenter: <strong>Ujjwal V.V.</strong>
-            </span>
-            <span className="presenter-divider" />
-            <span>
-              Roll No: <strong>26025</strong>
-            </span>
-            <span className="presenter-divider" />
-            <span>First Year MBBS</span>
+          <div className="header-right-meta" onClick={(e) => e.stopPropagation()}>
+            <div className="presenter-stamp">
+              <span>
+                Presenter: <strong>Ujjwal V.V.</strong>
+              </span>
+              <span className="presenter-divider" />
+              <span>
+                Roll No: <strong>26025</strong>
+              </span>
+              <span className="presenter-divider" />
+              <span>First Year MBBS</span>
+            </div>
+
+            <div className="slide-counter-pill">
+              {sceneIdx + 1}/{SCENES.length} • {bIdx + 1}/{scene.beats.length}
+            </div>
+
+            <nav className="corner-dock" aria-label="Presentation Controls">
+              <button type="button" className="dock-btn" onClick={stepBackward} aria-label="Previous Beat">
+                <SvgChevronLeft />
+              </button>
+              <button type="button" className="dock-btn" onClick={stepForward} aria-label="Next Beat">
+                <SvgChevronRight />
+              </button>
+              <button type="button" className="dock-btn" onClick={toggleFullscreen} aria-label="Fullscreen">
+                <SvgFullscreen />
+              </button>
+            </nav>
           </div>
         </header>
 
@@ -224,6 +173,7 @@ export default function App() {
           >
             <Visual
               beat={bIdx}
+              beats={scene.beats}
               onOpenVideo={(cueId) => setVideoCueModal(cueId || scene.videoCueId)}
             />
           </div>
@@ -242,10 +192,8 @@ export default function App() {
         stepBackward();
       }}
     >
-      <div className="ambient-grid" />
-
       <div className="stage-frame">
-        {/* Dual-Layer Smooth Cross-Glide Slide Transition Stack */}
+        {/* Full-Screen Dual-Layer Cross-Glide Presentation Stage (No Bottom Box!) */}
         <main className="stage-camera-stack">
           {outgoingSlide &&
             renderSlideLayer(
@@ -262,66 +210,12 @@ export default function App() {
           )}
         </main>
 
-        {/* Dedicated Bottom Rich-Typography Explanation Box (Clean, No Reel/Slide Buttons) */}
-        <footer className="explainer-footer" onClick={(e) => e.stopPropagation()}>
-          <div className="slide-counter-pill">
-            SLIDE {actIndex + 1}/{SCENES.length}
-          </div>
-
-          <div
-            key={`${actIndex}-${beatIndex}`}
-            className="explainer-caption"
-            onClick={stepForward}
-          >
-            <div className="caption-accent" />
-            <div className="caption-copy">
-              <div className="caption-meta">
-                <span className="beat-badge">
-                  STEP {beatIndex + 1}/{currentScene.beats.length}
-                </span>
-                <span className="caption-title">{currentBeat.title}</span>
-              </div>
-              <p className="caption-body">{renderRichText(currentBeat.body)}</p>
-            </div>
-            <div
-              className="caption-beats"
-              onClick={(e) => e.stopPropagation()}
-              aria-label="Scene Beats"
-            >
-              {currentScene.beats.map((b, idx) => (
-                <button
-                  key={b.title}
-                  type="button"
-                  title={b.title}
-                  aria-label={`Beat ${idx + 1}: ${b.title}`}
-                  className={`beat-pill-btn ${
-                    idx === beatIndex ? 'active' : idx < beatIndex ? 'done' : ''
-                  }`}
-                  onClick={() => setBeatIndex(idx)}
-                />
-              ))}
-            </div>
-          </div>
-
-          <nav className="corner-dock" aria-label="Presentation Controls">
-            <button type="button" className="dock-btn" onClick={stepBackward} aria-label="Previous Beat">
-              <SvgChevronLeft />
-            </button>
-            <button type="button" className="dock-btn" onClick={stepForward} aria-label="Next Beat">
-              <SvgChevronRight />
-            </button>
-            <button type="button" className="dock-btn" onClick={toggleFullscreen} aria-label="Fullscreen">
-              <SvgFullscreen />
-            </button>
-          </nav>
-        </footer>
-
         {/* Whisper-thin Progress Rail */}
         <div className="slide-progress-rail">
           <div className="slide-progress-fill" style={{ width: `${progressPercent}%` }} />
         </div>
 
-        {/* Extracted Biochemical Video Reel Modal (opened cleanly via Act 1 / Act 10 SVG badge) */}
+        {/* Extracted Biochemical Video Reel Modal */}
         {videoCueModal && (
           <VideoTheaterModal
             initialCueId={videoCueModal}
