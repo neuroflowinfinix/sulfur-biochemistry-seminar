@@ -1,0 +1,34 @@
+{
+  "name": "sulfur-biochemistry-seminar",
+  "version": "1.0.0",
+  "description": "First Year MBBS Biochemistry Seminar — Sulfur (Element 16): Cinematic Click-Through Presentation by Ujjwal V.V. (Roll No. 26025)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server.js",
+    "preview": "vite preview",
+    "test": "node tests/smoke.test.js"
+  },
+  "keywords": [
+    "sulfur",
+    "biochemistry",
+    "mbbs",
+    "seminar",
+    "presentation",
+    "paps",
+    "disulfide-bridges"
+  ],
+  "author": "Ujjwal V.V. (Roll No. 26025)",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
