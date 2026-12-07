@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { DiagramCallout } from '../../utils/richText.jsx';
 
-/** Act 6: Sulfur Co-Enzymes (B1, B7, Lipoic, CoA-SH) & SAM Methylation — Beside-Diagram Callouts */
+/** Act 6: Sulfur Co-Enzymes (B1, B7, Lipoic, CoA-SH) & SAM Methylation — Zero-Overlap Grid */
 export function CoenzymesSamScene({ beat, beats }) {
   return (
     <svg viewBox="0 0 1440 700" style={{ width: '100%', height: '100%' }}>
@@ -16,9 +16,9 @@ export function CoenzymesSamScene({ beat, beats }) {
         </filter>
       </defs>
 
-      {/* Beat 0: Top Row — Thiamine (B1) & Biotin (B7) Heterocycles + Callout 0 Beside Them */}
+      {/* Beat 0: Top Row — Thiamine (B1) & Biotin (B7) Heterocycles + Callout 0 */}
       <g className="svg-pop">
-        <g transform="translate(64, 52)" filter="url(#medDrop6)">
+        <g transform="translate(64, 48)" filter="url(#medDrop6)">
           <rect width="380" height="142" rx="12" fill="#f0f9ff" stroke="#0369a1" strokeWidth="2.4" />
           <polygon points="64,34 98,54 84,96 44,96 30,54" fill="#bae6fd" stroke="#0369a1" strokeWidth="2.5" className="svg-spin-slow" />
           <text x="64" y="72" textAnchor="middle" fill="#0369a1" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
@@ -35,7 +35,7 @@ export function CoenzymesSamScene({ beat, beats }) {
           </text>
         </g>
 
-        <g transform="translate(476, 52)" filter="url(#medDrop6)">
+        <g transform="translate(476, 48)" filter="url(#medDrop6)">
           <rect width="380" height="142" rx="12" fill="#ecfdf5" stroke="#047857" strokeWidth="2.4" />
           <polygon points="64,34 98,54 84,96 44,96 30,54" fill="#a7f3d0" stroke="#047857" strokeWidth="2.5" className="svg-spin-rev" />
           <text x="64" y="72" textAnchor="middle" fill="#047857" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
@@ -52,13 +52,13 @@ export function CoenzymesSamScene({ beat, beats }) {
           </text>
         </g>
 
-        <polyline points="858,122 908,122" fill="none" stroke="#0369a1" strokeWidth="2" strokeDasharray="5 4" />
-        <circle cx="858" cy="122" r="5" fill="#0369a1" />
+        <polyline points="858,118 908,118" fill="none" stroke="#0369a1" strokeWidth="2" strokeDasharray="5 4" />
+        <circle cx="858" cy="118" r="5" fill="#0369a1" />
         <DiagramCallout
           x={910}
-          y={46}
+          y={40}
           w={470}
-          h={152}
+          h={168}
           accent="#0369a1"
           stepLabel="01 / B-VITAMINS"
           title={beats[0].title}
@@ -67,9 +67,9 @@ export function CoenzymesSamScene({ beat, beats }) {
         />
       </g>
 
-      {/* Beat 1 (Click 1): Middle Row — Lipoic Acid & Pantothenic -> CoA-SH + Callout 1 Beside Them */}
+      {/* Beat 1 (Click 1): Middle Row — Lipoic Acid & Pantothenic -> CoA-SH + Callout 1 */}
       <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
-        <g transform="translate(64, 244)" filter="url(#medDrop6)">
+        <g transform="translate(64, 240)" filter="url(#medDrop6)">
           <rect width="380" height="142" rx="12" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2.4" />
           <g transform="translate(64, 34)" className="svg-pendulum">
             <line x1="0" y1="0" x2="0" y2="50" stroke="#6d28d9" strokeWidth="5.5" strokeLinecap="round" />
@@ -89,7 +89,7 @@ export function CoenzymesSamScene({ beat, beats }) {
           </text>
         </g>
 
-        <g transform="translate(476, 244)" filter="url(#medDrop6)">
+        <g transform="translate(476, 240)" filter="url(#medDrop6)">
           <rect width="380" height="142" rx="12" fill="#fffbeb" stroke="#b45309" strokeWidth="2.4" />
           <circle cx="64" cy="70" r="32" fill="url(#sam3dMed)" className="svg-pulse" />
           <text x="64" y="76" textAnchor="middle" fill="#ffffff" fontSize="16" fontWeight="800" fontFamily="JetBrains Mono, monospace">
@@ -106,13 +106,13 @@ export function CoenzymesSamScene({ beat, beats }) {
           </text>
         </g>
 
-        <polyline points="858,314 908,314" fill="none" stroke="#6d28d9" strokeWidth="2" strokeDasharray="5 4" />
-        <circle cx="858" cy="314" r="5" fill="#6d28d9" />
+        <polyline points="858,310 908,310" fill="none" stroke="#6d28d9" strokeWidth="2" strokeDasharray="5 4" />
+        <circle cx="858" cy="310" r="5" fill="#6d28d9" />
         <DiagramCallout
           x={910}
-          y={238}
+          y={232}
           w={470}
-          h={152}
+          h={168}
           accent="#6d28d9"
           stepLabel="02 / THIOL COFACTORS"
           title={beats[1].title}
@@ -121,9 +121,9 @@ export function CoenzymesSamScene({ beat, beats }) {
         />
       </g>
 
-      {/* Beat 2 (Click 2): Bottom Row — SAM Reactor + Callout 2 Right Beside It */}
+      {/* Beat 2 (Click 2): Bottom Row — SAM Reactor + Callout 2 */}
       <g className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`}>
-        <g transform="translate(64, 438)" filter="url(#medDrop6)">
+        <g transform="translate(64, 434)" filter="url(#medDrop6)">
           <rect width="792" height="196" rx="16" fill="#ffffff" stroke="#0369a1" strokeWidth="2.5" />
           <text x="28" y="34" fill="#0369a1" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             S-ADENOSYL METHIONINE (SAM) — TRANSMETHYLATION CYCLE
@@ -166,13 +166,13 @@ export function CoenzymesSamScene({ beat, beats }) {
           </text>
         </g>
 
-        <polyline points="858,536 908,536" fill="none" stroke="#047857" strokeWidth="2" strokeDasharray="5 4" />
-        <circle cx="858" cy="536" r="5" fill="#047857" />
+        <polyline points="858,532 908,532" fill="none" stroke="#047857" strokeWidth="2" strokeDasharray="5 4" />
+        <circle cx="858" cy="532" r="5" fill="#047857" />
         <DiagramCallout
           x={910}
-          y={452}
+          y={442}
           w={470}
-          h={168}
+          h={180}
           accent="#047857"
           stepLabel="03 / METHYLATION"
           title={beats[2].title}
@@ -184,7 +184,7 @@ export function CoenzymesSamScene({ beat, beats }) {
   );
 }
 
-/** Act 7: Hepatic PAPS Biosynthesis & Sulfoconjugation — 3-Stage Anatomical Axis with Callouts Below Each Stage */
+/** Act 7: Hepatic PAPS Biosynthesis & Sulfoconjugation — 3-Stage Anatomical Axis */
 export function PapsDetoxScene({ beat, beats }) {
   return (
     <svg viewBox="0 0 1440 700" style={{ width: '100%', height: '100%' }}>
@@ -203,7 +203,6 @@ export function PapsDetoxScene({ beat, beats }) {
         </filter>
       </defs>
 
-      {/* Stylized Anatomical Liver Cutaway Framing Stage 2 */}
       <path
         d="M 410 198 C 410 74, 620 46, 860 72 C 1030 92, 1086 184, 1034 294 C 986 384, 804 358, 690 390 C 550 434, 420 374, 410 198 Z"
         fill="url(#liverMed)"
@@ -215,7 +214,7 @@ export function PapsDetoxScene({ beat, beats }) {
         HEPATOCYTE PHASE-II SULFOCONJUGATION AXIS
       </text>
 
-      {/* Beat 0: Stage 1 — Portal Vein Input + Callout 0 Directly Beneath It */}
+      {/* Beat 0: Stage 1 — Portal Vein Input + Callout 0 */}
       <g className="svg-pop">
         <g transform="translate(64, 108)" filter="url(#medDrop7)">
           <rect width="318" height="278" rx="14" fill="#fff1f2" stroke="#be123c" strokeWidth="2.4" />
@@ -239,13 +238,13 @@ export function PapsDetoxScene({ beat, beats }) {
           </text>
         </g>
 
-        <polyline points="223,388 223,440" fill="none" stroke="#be123c" strokeWidth="2" strokeDasharray="5 4" />
+        <polyline points="223,388 223,436" fill="none" stroke="#be123c" strokeWidth="2" strokeDasharray="5 4" />
         <circle cx="223" cy="388" r="5" fill="#be123c" />
         <DiagramCallout
           x={52}
-          y={442}
+          y={438}
           w={380}
-          h={176}
+          h={190}
           accent="#be123c"
           stepLabel="01 / SUBSTRATES"
           title={beats[0].title}
@@ -254,7 +253,7 @@ export function PapsDetoxScene({ beat, beats }) {
         />
       </g>
 
-      {/* Beat 1 (Click 1): Stage 2 — PAPS Sole Donor + Callout 1 Directly Beneath It */}
+      {/* Beat 1 (Click 1): Stage 2 — PAPS Sole Donor + Callout 1 */}
       <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
         <path d="M 386 244 L 546 244" stroke="#be123c" strokeWidth="6" className="svg-flow" />
 
@@ -273,13 +272,13 @@ export function PapsDetoxScene({ beat, beats }) {
           </text>
         </g>
 
-        <polyline points="720,380 720,440" fill="none" stroke="#b45309" strokeWidth="2" strokeDasharray="5 4" />
+        <polyline points="720,380 720,436" fill="none" stroke="#b45309" strokeWidth="2" strokeDasharray="5 4" />
         <circle cx="720" cy="380" r="5" fill="#b45309" />
         <DiagramCallout
           x={490}
-          y={442}
+          y={438}
           w={460}
-          h={176}
+          h={190}
           accent="#b45309"
           stepLabel="02 / PAPS MONOPOLY"
           title={beats[1].title}
@@ -288,7 +287,7 @@ export function PapsDetoxScene({ beat, beats }) {
         />
       </g>
 
-      {/* Beat 2 (Click 2): Stage 3 — Indoxyl Sulfate & Renal Clearance + Callout 2 Directly Beneath It */}
+      {/* Beat 2 (Click 2): Stage 3 — Indoxyl Sulfate & Renal Clearance + Callout 2 */}
       <g className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`}>
         <path d="M 858 244 L 1054 244" stroke="#047857" strokeWidth="6" className="svg-flow" />
         {beat >= 2 && (
@@ -317,13 +316,13 @@ export function PapsDetoxScene({ beat, beats }) {
           </text>
         </g>
 
-        <polyline points="1217,388 1217,440" fill="none" stroke="#047857" strokeWidth="2" strokeDasharray="5 4" />
+        <polyline points="1217,388 1217,436" fill="none" stroke="#047857" strokeWidth="2" strokeDasharray="5 4" />
         <circle cx="1217" cy="388" r="5" fill="#047857" />
         <DiagramCallout
           x={1008}
-          y={442}
+          y={438}
           w={380}
-          h={176}
+          h={190}
           accent="#047857"
           stepLabel="03 / CLEARANCE"
           title={beats[2].title}
@@ -335,7 +334,7 @@ export function PapsDetoxScene({ beat, beats }) {
   );
 }
 
-/** Act 8: Hepatic Oxidation -> Renal Nephron -> ~1.0 g/day Flask -> 80/10/10 Breakdown (Beside-Diagram Callouts) */
+/** Act 8: Hepatic Oxidation -> Renal Nephron -> ~1.0 g/day Flask -> 80/10/10 Breakdown */
 export function ExcretionFlowScene({ beat, beats }) {
   return (
     <svg viewBox="0 0 1440 700" style={{ width: '100%', height: '100%' }}>
@@ -350,9 +349,9 @@ export function ExcretionFlowScene({ beat, beats }) {
         </filter>
       </defs>
 
-      {/* Beat 0: Top-Left Liver Oxidation + Callout 0 Beside It */}
+      {/* Beat 0: Top-Left Liver Oxidation + Callout 0 */}
       <g className="svg-pop">
-        <g transform="translate(64, 52)" filter="url(#medDrop8)">
+        <g transform="translate(64, 42)" filter="url(#medDrop8)">
           <path
             d="M 16 86 C 16 24, 134 8, 248 26 C 322 40, 340 94, 290 132 C 236 170, 146 158, 96 170 C 38 184, 16 144, 16 86 Z"
             fill="#ffe4e6"
@@ -367,13 +366,13 @@ export function ExcretionFlowScene({ beat, beats }) {
           </text>
         </g>
 
-        <polyline points="236,216 236,256" fill="none" stroke="#be123c" strokeWidth="2" strokeDasharray="5 4" />
-        <circle cx="236" cy="216" r="5" fill="#be123c" />
+        <polyline points="236,206 236,242" fill="none" stroke="#be123c" strokeWidth="2" strokeDasharray="5 4" />
+        <circle cx="236" cy="206" r="5" fill="#be123c" />
         <DiagramCallout
           x={64}
-          y={258}
+          y={244}
           w={420}
-          h={136}
+          h={152}
           accent="#be123c"
           stepLabel="01 / OXIDATION"
           title={beats[0].title}
@@ -382,16 +381,16 @@ export function ExcretionFlowScene({ beat, beats }) {
         />
       </g>
 
-      {/* Beat 1 (Click 1): Top-Right Kidney & 1.0 g/day Flask + Callout 1 Beside Flask */}
+      {/* Beat 1 (Click 1): Top-Right Kidney & 1.0 g/day Flask + Callout 1 */}
       <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
-        <path d="M 384 136 L 520 136" stroke="#b45309" strokeWidth="6" className="svg-flow" />
+        <path d="M 384 126 L 520 126" stroke="#b45309" strokeWidth="6" className="svg-flow" />
         {beat >= 1 && (
           <circle r="8" fill="#d97706">
-            <animateMotion dur="1.1s" repeatCount="indefinite" path="M 384 136 L 520 136" />
+            <animateMotion dur="1.1s" repeatCount="indefinite" path="M 384 126 L 520 126" />
           </circle>
         )}
 
-        <g transform="translate(526, 52)" filter="url(#medDrop8)">
+        <g transform="translate(526, 42)" filter="url(#medDrop8)">
           <path
             d="M 88 12 C 154 12, 186 58, 174 114 C 164 164, 118 186, 76 168 C 46 154, 46 124, 62 104 C 72 90, 72 78, 60 66 C 44 48, 52 12, 88 12 Z"
             fill="#e0f2fe"
@@ -406,9 +405,9 @@ export function ExcretionFlowScene({ beat, beats }) {
           </text>
         </g>
 
-        <path d="M 708 136 L 788 136" stroke="#0369a1" strokeWidth="6" className="svg-flow" />
+        <path d="M 708 126 L 788 126" stroke="#0369a1" strokeWidth="6" className="svg-flow" />
 
-        <g transform="translate(794, 40)" filter="url(#medDrop8)">
+        <g transform="translate(794, 34)" filter="url(#medDrop8)">
           <circle cx="96" cy="22" r="5.5" fill="#d97706" className="svg-drip" />
           <path d="M 66 14 L 126 14 L 134 66 L 178 158 C 184 174, 172 188, 154 188 L 38 188 C 20 188, 8 174, 14 158 L 58 66 Z" fill="#ffffff" stroke="#64748b" strokeWidth="3.5" />
           <path d="M 42 114 L 150 114 L 172 158 C 176 170, 166 182, 152 182 L 40 182 C 26 182, 16 170, 20 158 Z" fill="url(#flaskMed)" />
@@ -417,13 +416,13 @@ export function ExcretionFlowScene({ beat, beats }) {
           </text>
         </g>
 
-        <polyline points="974,136 1014,136" fill="none" stroke="#b45309" strokeWidth="2" strokeDasharray="5 4" />
-        <circle cx="974" cy="136" r="5" fill="#b45309" />
+        <polyline points="974,128 1014,128" fill="none" stroke="#b45309" strokeWidth="2" strokeDasharray="5 4" />
+        <circle cx="974" cy="128" r="5" fill="#b45309" />
         <DiagramCallout
           x={1016}
-          y={58}
+          y={48}
           w={370}
-          h={154}
+          h={174}
           accent="#b45309"
           stepLabel="02 / DAILY OUTPUT"
           title={beats[1].title}
@@ -432,19 +431,19 @@ export function ExcretionFlowScene({ beat, beats }) {
         />
       </g>
 
-      {/* Beat 2 (Click 2): Bottom 80% / 10% / 10% Partition Bars + Callout 2 Beside Them */}
+      {/* Beat 2 (Click 2): Bottom 80% / 10% / 10% Partition Bars + Callout 2 */}
       <g className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`}>
-        <g transform="translate(64, 424)" filter="url(#medDrop8)">
-          <rect width="872" height="224" rx="14" fill="#ffffff" stroke="#cbd5e1" strokeWidth="2" />
-          <rect x="28" y="24" width="816" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
-          <rect x="32" y="28" width={beat >= 2 ? 644 : 60} height="36" rx="8" fill="url(#flaskMed)" style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }} />
-          <rect x="680" y="28" width={beat >= 2 ? 80 : 0} height="36" rx="6" fill="#0284c7" style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }} />
-          <rect x="764" y="28" width={beat >= 2 ? 78 : 0} height="36" rx="6" fill="#7c3aed" style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }} />
-          <text x="354" y="51" textAnchor="middle" fill="#0f172a" fontSize="15.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        <g transform="translate(64, 428)" filter="url(#medDrop8)">
+          <rect width="872" height="220" rx="14" fill="#ffffff" stroke="#cbd5e1" strokeWidth="2" />
+          <rect x="28" y="22" width="816" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1" />
+          <rect x="32" y="26" width={beat >= 2 ? 644 : 60} height="36" rx="8" fill="url(#flaskMed)" style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }} />
+          <rect x="680" y="26" width={beat >= 2 ? 80 : 0} height="36" rx="6" fill="#0284c7" style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }} />
+          <rect x="764" y="26" width={beat >= 2 ? 78 : 0} height="36" rx="6" fill="#7c3aed" style={{ transition: 'width 0.9s cubic-bezier(0.22,1,0.36,1)' }} />
+          <text x="354" y="49" textAnchor="middle" fill="#0f172a" fontSize="15.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             80% INORGANIC (~0.8 g/d)
           </text>
 
-          <g transform="translate(28, 86)">
+          <g transform="translate(28, 84)">
             <rect width="258" height="114" rx="10" fill="#fffbeb" stroke="#b45309" strokeWidth="2" />
             <text x="18" y="42" fill="#b45309" fontSize="30" fontWeight="800" fontFamily="Outfit, sans-serif">
               80%
@@ -457,7 +456,7 @@ export function ExcretionFlowScene({ beat, beats }) {
             </text>
           </g>
 
-          <g transform="translate(307, 86)">
+          <g transform="translate(307, 84)">
             <rect width="258" height="114" rx="10" fill="#f0f9ff" stroke="#0369a1" strokeWidth="2" />
             <text x="18" y="42" fill="#0369a1" fontSize="30" fontWeight="800" fontFamily="Outfit, sans-serif">
               10%
@@ -470,7 +469,7 @@ export function ExcretionFlowScene({ beat, beats }) {
             </text>
           </g>
 
-          <g transform="translate(586, 86)">
+          <g transform="translate(586, 84)">
             <rect width="258" height="114" rx="10" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2" />
             <text x="18" y="42" fill="#6d28d9" fontSize="30" fontWeight="800" fontFamily="Outfit, sans-serif">
               10%
@@ -488,9 +487,9 @@ export function ExcretionFlowScene({ beat, beats }) {
         <circle cx="938" cy="536" r="5" fill="#0369a1" />
         <DiagramCallout
           x={974}
-          y={452}
+          y={446}
           w={412}
-          h={174}
+          h={186}
           accent="#0369a1"
           stepLabel="03 / FRACTIONS"
           title={beats[2].title}
@@ -502,7 +501,7 @@ export function ExcretionFlowScene({ beat, beats }) {
   );
 }
 
-/** Act 9: 3-Station Clinical Laboratory Assay — Each Test Tube Paired Directly with Its Clinical Interpretation Callout */
+/** Act 9: 3-Station Clinical Laboratory Assay — Beat 0 Callout Below Bench so Tube 3 is 100% Unobstructed! */
 export function DiagnosticLabScene({ beat, beats }) {
   const [tube1Manual, setTube1Manual] = useState(null);
   const [tube2Manual, setTube2Manual] = useState(null);
@@ -525,28 +524,29 @@ export function DiagnosticLabScene({ beat, beats }) {
         </filter>
       </defs>
 
-      {/* Top Intro Callout (Beat 0) */}
-      <g className="svg-pop">
-        <text x="64" y="48" fill="#0f172a" fontSize="15.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-          URINARY SULFUR FRACTIONATION ASSAY (~1.0 g/DAY SPECIMEN)
-        </text>
-        {beat === 0 && (
+      <text x="64" y="42" fill="#0f172a" fontSize="15" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        URINARY SULFUR FRACTIONATION ASSAY (~1.0 g/DAY SPECIMEN)
+      </text>
+
+      {/* Bench Base */}
+      <rect x="64" y="420" width="1312" height="18" rx="9" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
+
+      {/* Beat 0 Intro Callout Placed Cleanly Below Bench (Never Overlaps Tubes!) */}
+      {beat === 0 && (
+        <g className="svg-pop">
           <DiagramCallout
-            x={940}
-            y={22}
-            w={440}
-            h={112}
+            x={420}
+            y={472}
+            w={600}
+            h={148}
             accent="#b45309"
             stepLabel="ASSAY SETUP"
             title={beats[0].title}
             body={beats[0].body}
             active={beat === 0}
           />
-        )}
-      </g>
-
-      {/* Bench Base */}
-      <rect x="64" y="420" width="1312" height="18" rx="9" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2" />
+        </g>
+      )}
 
       {/* STATION 1: INORGANIC (80%) */}
       <g
@@ -595,7 +595,7 @@ export function DiagnosticLabScene({ beat, beats }) {
           x={64}
           y={474}
           w={412}
-          h={176}
+          h={186}
           accent="#b45309"
           stepLabel="TEST 01 / DIRECT BaCl2"
           title={beats[1].title}
@@ -653,7 +653,7 @@ export function DiagnosticLabScene({ beat, beats }) {
           x={514}
           y={474}
           w={412}
-          h={176}
+          h={186}
           accent="#0369a1"
           stepLabel="TEST 02 / BOIL HCl + BaCl2"
           title={beats[2].title}
@@ -701,7 +701,7 @@ export function DiagnosticLabScene({ beat, beats }) {
           x={964}
           y={474}
           w={412}
-          h={176}
+          h={186}
           accent="#6d28d9"
           stepLabel="TEST 03 / CLINICAL SPIKE"
           title={beats[3].title}
@@ -713,7 +713,7 @@ export function DiagnosticLabScene({ beat, beats }) {
   );
 }
 
-/** Act 10: Integrated Medical Synthesis Circuit + Sequential Beside-Node Callouts */
+/** Act 10: Integrated Medical Synthesis Circuit — Orthogonal Non-Crossing Leader Lines */
 export function SynthesisTheaterScene({ beat, beats, onOpenVideo }) {
   return (
     <svg viewBox="0 0 1440 700" style={{ width: '100%', height: '100%' }}>
@@ -728,81 +728,84 @@ export function SynthesisTheaterScene({ beat, beats, onOpenVideo }) {
         </filter>
       </defs>
 
-      {/* Left Half: 3D Integrated Homeostatic Sulfur Loop */}
-      <g transform="translate(390, 350)">
-        <ellipse rx="250" ry="102" fill="none" stroke="rgba(3, 105, 161, 0.24)" strokeWidth="2.5" className="svg-gyro-a" />
-        <ellipse rx="250" ry="102" transform="rotate(60)" fill="none" stroke="rgba(180, 83, 9, 0.24)" strokeWidth="2.5" className="svg-gyro-b" />
-        <circle r="210" fill="none" stroke="rgba(180, 83, 9, 0.22)" strokeWidth="5" />
-        <circle r="210" fill="none" stroke="#0369a1" strokeWidth="5.5" className="svg-flow-slow" />
+      {/* Left Half: 3D Integrated Homeostatic Sulfur Loop centered at (372, 340) */}
+      <g transform="translate(372, 340)">
+        <ellipse rx="238" ry="96" fill="none" stroke="rgba(3, 105, 161, 0.24)" strokeWidth="2.5" className="svg-gyro-a" />
+        <ellipse rx="238" ry="96" transform="rotate(60)" fill="none" stroke="rgba(180, 83, 9, 0.24)" strokeWidth="2.5" className="svg-gyro-b" />
+        <circle r="198" fill="none" stroke="rgba(180, 83, 9, 0.22)" strokeWidth="5" />
+        <circle r="198" fill="none" stroke="#0369a1" strokeWidth="5.5" className="svg-flow-slow" />
         <circle r="10" fill="#d97706" stroke="#78350f" strokeWidth="2">
-          <animateMotion dur="4.8s" repeatCount="indefinite" path="M 0,-210 A 210,210 0 1,1 0,210 A 210,210 0 1,1 0,-210" />
+          <animateMotion dur="4.8s" repeatCount="indefinite" path="M 0,-198 A 198,198 0 1,1 0,198 A 198,198 0 1,1 0,-198" />
         </circle>
         <circle r="10" fill="#047857" stroke="#ffffff" strokeWidth="2">
-          <animateMotion dur="4.8s" begin="2.4s" repeatCount="indefinite" path="M 0,-210 A 210,210 0 1,1 0,210 A 210,210 0 1,1 0,-210" />
+          <animateMotion dur="4.8s" begin="2.4s" repeatCount="indefinite" path="M 0,-198 A 198,198 0 1,1 0,198 A 198,198 0 1,1 0,-198" />
         </circle>
 
-        <circle r="102" fill="url(#coreMed10)" stroke="#78350f" strokeWidth="3.5" className="svg-pulse" filter="url(#medDrop10)" />
-        <text x="0" y="-10" textAnchor="middle" fill="#0f172a" fontSize="36" fontWeight="800" fontFamily="Outfit, sans-serif">
+        <circle r="96" fill="url(#coreMed10)" stroke="#78350f" strokeWidth="3.5" className="svg-pulse" filter="url(#medDrop10)" />
+        <text x="0" y="-10" textAnchor="middle" fill="#0f172a" fontSize="34" fontWeight="800" fontFamily="Outfit, sans-serif">
           SULFUR
         </text>
-        <text x="0" y="18" textAnchor="middle" fill="#78350f" fontSize="14.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        <text x="0" y="18" textAnchor="middle" fill="#78350f" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
           UJJWAL V.V. | 26025
         </text>
-        <text x="0" y="40" textAnchor="middle" fill="#0369a1" fontSize="13" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        <text x="0" y="40" textAnchor="middle" fill="#0369a1" fontSize="12.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
           FIRST YEAR MBBS
         </text>
 
-        {/* 4 Quadrant Nodes */}
-        <g transform="translate(-145, -246)" filter="url(#medDrop10)">
-          <rect width="290" height="68" rx="10" fill="#ecfdf5" stroke="#047857" strokeWidth="2.5" />
-          <text x="145" y="28" textAnchor="middle" fill="#047857" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        {/* 1. Top Node (y: -234..-166, right edge: +140 -> 512) */}
+        <g transform="translate(-140, -234)" filter="url(#medDrop10)">
+          <rect width="280" height="68" rx="10" fill="#ecfdf5" stroke="#047857" strokeWidth="2.5" />
+          <text x="140" y="28" textAnchor="middle" fill="#047857" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             1. ORGANIC INTAKE
           </text>
-          <text x="145" y="50" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="140" y="50" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             Cysteine &amp; Methionine (~1% wt)
           </text>
         </g>
 
-        <g transform="translate(86, -34)" filter="url(#medDrop10)">
-          <rect width="250" height="68" rx="10" fill="#fffbeb" stroke="#b45309" strokeWidth="2.5" />
-          <text x="125" y="28" textAnchor="middle" fill="#b45309" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        {/* 2. Right Node (x: +84..+324 -> 456..696, y: -34..+34 -> 306..374) */}
+        <g transform="translate(84, -34)" filter="url(#medDrop10)">
+          <rect width="240" height="68" rx="10" fill="#fffbeb" stroke="#b45309" strokeWidth="2.5" />
+          <text x="120" y="28" textAnchor="middle" fill="#b45309" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             2. STRUCTURE
           </text>
-          <text x="125" y="50" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="120" y="50" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             -S-S-, Keratin, GAGs
           </text>
         </g>
 
-        <g transform="translate(-145, 178)" className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`} filter="url(#medDrop10)">
-          <rect width="290" height="68" rx="10" fill="#f0f9ff" stroke="#0369a1" strokeWidth="2.5" />
-          <text x="145" y="28" textAnchor="middle" fill="#0369a1" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        {/* 3. Bottom Node (y: +166..+234 -> 506..574, right edge: 512) */}
+        <g transform="translate(-140, 166)" className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`} filter="url(#medDrop10)">
+          <rect width="280" height="68" rx="10" fill="#f0f9ff" stroke="#0369a1" strokeWidth="2.5" />
+          <text x="140" y="28" textAnchor="middle" fill="#0369a1" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             3. CATALYSIS &amp; PAPS
           </text>
-          <text x="145" y="50" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="140" y="50" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             -SH, GSH, Co-enzymes, SAM
           </text>
         </g>
 
-        <g transform="translate(-336, -34)" className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`} filter="url(#medDrop10)">
-          <rect width="250" height="68" rx="10" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2.5" />
-          <text x="125" y="28" textAnchor="middle" fill="#6d28d9" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+        {/* 4. Left Node (x: -324..-84 -> 48..288) */}
+        <g transform="translate(-324, -34)" className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`} filter="url(#medDrop10)">
+          <rect width="240" height="68" rx="10" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2.5" />
+          <text x="120" y="28" textAnchor="middle" fill="#6d28d9" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
             4. RENAL OUTPUT
           </text>
-          <text x="125" y="50" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
+          <text x="120" y="50" textAnchor="middle" fill="#0f172a" fontSize="13.5" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">
             ~1 g/d (80/10/10 SO4)
           </text>
         </g>
       </g>
 
-      {/* Right Half: Sequential Clinical Summary Callouts Connected Directly to Orbit */}
+      {/* Right Half: Sequential Clinical Callouts with Non-Crossing Orthogonal Circuit Traces */}
       <g className="svg-pop">
-        <polyline points="535,136 740,136 790,136" fill="none" stroke="#047857" strokeWidth="2" strokeDasharray="5 4" />
-        <circle cx="535" cy="136" r="5" fill="#047857" />
+        <polyline points="514,140 790,140" fill="none" stroke="#047857" strokeWidth="2" strokeDasharray="5 4" />
+        <circle cx="514" cy="140" r="5" fill="#047857" />
         <DiagramCallout
           x={792}
-          y={54}
+          y={46}
           w={590}
-          h={154}
+          h={168}
           accent="#047857"
           stepLabel="SUMMARY 01 / STRUCTURE"
           title={beats[0].title}
@@ -812,13 +815,13 @@ export function SynthesisTheaterScene({ beat, beats, onOpenVideo }) {
       </g>
 
       <g className={`beat-stage ${beat >= 1 ? 'visible' : 'hidden'}`}>
-        <polyline points="535,562 740,342 790,342" fill="none" stroke="#0369a1" strokeWidth="2" strokeDasharray="5 4" />
-        <circle cx="535" cy="562" r="5" fill="#0369a1" />
+        <polyline points="514,540 732,540 732,330 790,330" fill="none" stroke="#0369a1" strokeWidth="2" strokeDasharray="5 4" />
+        <circle cx="514" cy="540" r="5" fill="#0369a1" />
         <DiagramCallout
           x={792}
-          y={254}
+          y={246}
           w={590}
-          h={154}
+          h={168}
           accent="#0369a1"
           stepLabel="SUMMARY 02 / METABOLISM"
           title={beats[1].title}
@@ -828,13 +831,13 @@ export function SynthesisTheaterScene({ beat, beats, onOpenVideo }) {
       </g>
 
       <g className={`beat-stage ${beat >= 2 ? 'visible' : 'hidden'}`}>
-        <polyline points="598,350 740,524 790,524" fill="none" stroke="#6d28d9" strokeWidth="2" strokeDasharray="5 4" />
-        <circle cx="598" cy="350" r="5" fill="#6d28d9" />
+        <polyline points="168,376 168,622 760,622 760,522 790,522" fill="none" stroke="#6d28d9" strokeWidth="2" strokeDasharray="5 4" />
+        <circle cx="168" cy="376" r="5" fill="#6d28d9" />
         <DiagramCallout
           x={792}
-          y={446}
+          y={442}
           w={590}
-          h={154}
+          h={168}
           accent="#6d28d9"
           stepLabel="SUMMARY 03 / EXCRETION"
           title={beats[2].title}
@@ -842,9 +845,8 @@ export function SynthesisTheaterScene({ beat, beats, onOpenVideo }) {
           active={beat === 2}
         />
 
-        {/* Subtle Clinical MP4 Archive Trigger */}
         <g
-          transform="translate(1098, 622)"
+          transform="translate(1098, 624)"
           style={{ cursor: 'pointer' }}
           onClick={(e) => {
             e.stopPropagation();
