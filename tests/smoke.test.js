@@ -39,7 +39,7 @@ for (const file of sourceFiles) {
   }
 }
 
-assert.equal(SCENES.length, 10, 'Expected 10 biochemical seminar acts');
+assert.equal(SCENES.length, 15, 'Expected 15 dedicated biochemical seminar slides');
 assert.ok(VIDEO_CUES.length >= 8, 'Expected at least 8 video chapter cues');
 assert.ok(SCENES[0].subtitle.includes('Ujjwal V.V.'), 'Presenter name missing');
 assert.ok(SCENES[0].subtitle.includes('26025'), 'Roll No missing');

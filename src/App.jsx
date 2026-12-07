@@ -2,18 +2,25 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { SCENES } from './data/scenes.js';
 import {
   Element16Scene,
-  DietarySourcesScene,
-  DisulfideScene,
-  StructuralTissuesScene,
-  ThiolCatalystScene,
+  OrganicSourcesScene,
+  InorganicExclusionScene,
+  DisulfideInsulinScene,
+  ImmunoglobulinScene,
 } from './components/scenes/ScenesPartA.jsx';
 import {
-  CoenzymesSamScene,
+  ChondroitinScene,
+  KeratinScene,
+  ThiolActiveSiteScene,
+  GlutathioneRedoxScene,
+  BCoenzymesScene,
+} from './components/scenes/ScenesPartB.jsx';
+import {
+  SamCycleScene,
   PapsDetoxScene,
   ExcretionFlowScene,
   DiagnosticLabScene,
   SynthesisTheaterScene,
-} from './components/scenes/ScenesPartB.jsx';
+} from './components/scenes/ScenesPartC.jsx';
 import VideoTheaterModal from './components/VideoTheaterModal.jsx';
 import {
   SvgChevronLeft,
@@ -23,11 +30,16 @@ import {
 
 const SCENE_COMPONENTS = [
   Element16Scene,
-  DietarySourcesScene,
-  DisulfideScene,
-  StructuralTissuesScene,
-  ThiolCatalystScene,
-  CoenzymesSamScene,
+  OrganicSourcesScene,
+  InorganicExclusionScene,
+  DisulfideInsulinScene,
+  ImmunoglobulinScene,
+  ChondroitinScene,
+  KeratinScene,
+  ThiolActiveSiteScene,
+  GlutathioneRedoxScene,
+  BCoenzymesScene,
+  SamCycleScene,
   PapsDetoxScene,
   ExcretionFlowScene,
   DiagnosticLabScene,

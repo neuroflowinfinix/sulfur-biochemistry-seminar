@@ -29,7 +29,7 @@ export const VIDEO_CUES = [
     src: '/media/sulfur_biochem_reel.mp4',
     startTime: 49,
     duration: '0:49 - 1:19',
-    actIndex: 2,
+    actIndex: 3,
   },
   {
     id: 'thiol-catalyst',
@@ -37,7 +37,7 @@ export const VIDEO_CUES = [
     src: '/media/sulfur_biochem_reel.mp4',
     startTime: 79,
     duration: '1:19 - 1:34',
-    actIndex: 4,
+    actIndex: 7,
   },
   {
     id: 'systemic-tissues',
@@ -45,7 +45,7 @@ export const VIDEO_CUES = [
     src: '/media/sulfur_biochem_reel.mp4',
     startTime: 94,
     duration: '1:34 - 1:49',
-    actIndex: 3,
+    actIndex: 5,
   },
   {
     id: 'paps-pathway',
@@ -53,7 +53,7 @@ export const VIDEO_CUES = [
     src: '/media/sulfur_biochem_reel.mp4',
     startTime: 109,
     duration: '1:49 - 2:09',
-    actIndex: 6,
+    actIndex: 11,
   },
   {
     id: 'urinary-output',
@@ -61,14 +61,14 @@ export const VIDEO_CUES = [
     src: '/media/sulfur_biochem_reel.mp4',
     startTime: 129,
     duration: '2:09 - 2:37',
-    actIndex: 7,
+    actIndex: 12,
   },
 ];
 
 export const SCENES = [
   {
     id: 'element-16',
-    actLabel: 'ACT 01 / ELEMENTAL IDENTITY',
+    actLabel: 'SLIDE 01 / ELEMENTAL IDENTITY',
     kicker: 'ATOMIC NO. 16 | SYMBOL S | FIRST YEAR MBBS BIOCHEMISTRY',
     title: 'Sulfur: The Biochemical Anchor of Life',
     subtitle:
@@ -78,255 +78,330 @@ export const SCENES = [
       {
         title: 'Element 16 Atomic Profile',
         body: '[[gold|**Atomic No. 16**]] ([[blue|*2-8-6 valence shell*]]): __crystalline yellow sulfur__ anchors biological architecture rather than floating as free salts.',
-        camera: 'scale(1.02) translate3d(0%, 0%, 0)',
+        camera: 'scale(1.02) translate3d(2%, 0%, 0)',
       },
       {
         title: '1% Body Protein Benchmark',
         body: 'Human body proteins contain approximately [[gold|**1% sulfur by weight**]]—delivered *exclusively* through [[green|__organic sulfur amino acids__]].',
-        camera: 'scale(1.05) translate3d(2%, -1%, 0)',
+        camera: 'scale(1.04) translate3d(-2%, -1%, 0)',
       },
       {
         title: 'Four Core Biochemical Pillars',
         body: '[[blue|**-S-S- polypeptide bridges**]], [[gold|*cartilage & keratin matrices*]], [[purple|**-SH enzymes & PAPS detox**]], and [[green|__1 g/day urinary sulfate__]].',
-        camera: 'scale(1.04) translate3d(-2%, -1%, 0)',
-      },
-    ],
-  },
-  {
-    id: 'dietary-sources',
-    actLabel: 'ACT 02 / SOURCES & ABSORPTION',
-    kicker: 'BIOAVAILABLE INPUTS VS INORGANIC REJECTION',
-    title: 'Organic Amino Acids Only',
-    subtitle:
-      'Dietary protein supplies sulfur strictly through organic amino acids—while dietary inorganic salts are bypassed completely.',
-    videoCueId: 'amino-sources',
-    beats: [
-      {
-        title: 'Cysteine & Methionine Intake',
-        body: 'Digested proteins release [[gold|**Cysteine**]] (*-CH2-SH*) and [[blue|**Methionine**]] (*-CH2-CH2-S-CH3*)—our __sole utilizable sulfur sources__.',
-        camera: 'scale(1.04) translate3d(2%, 2%, 0)',
-      },
-      {
-        title: 'Portal Delivery to the Systemic Pool',
-        body: 'Absorbed [[green|**Cysteine & Methionine**]] stream through the *portal circulation* directly into [[blue|__tissue synthesis & hepatic reserves__]].',
-        camera: 'scale(1.04) translate3d(-2%, 2%, 0)',
-      },
-      {
-        title: 'Inorganic Sulfates Are NOT Utilized',
-        body: 'Inorganic sulfates of [[red|**Na+, K+, and Mg++**]]—even though abundant in food—are [[red|__NOT utilized__]] in *human biochemical pathways*.',
-        camera: 'scale(1.04) translate3d(0%, -2%, 0)',
-      },
-    ],
-  },
-  {
-    id: 'disulfide-bridges',
-    actLabel: 'ACT 03 / MOLECULAR ARCHITECTURE',
-    kicker: 'COVALENT POLYPEPTIDE LOCKING',
-    title: 'Disulfide Bridges (-S-S-)',
-    subtitle:
-      'Oxidized thiol pairs forge rigid covalent cross-links that fold and tether polypeptide subunits into biologically active conformations.',
-    videoCueId: 'disulfide-bridges',
-    beats: [
-      {
-        title: 'Approaching Cysteine -SH Side Chains',
-        body: 'Adjacent polypeptide chains carry free [[gold|**sulfhydryl (-SH)**]] side chains on *cysteine residues* prior to [[blue|__oxidative locking__]].',
-        camera: 'scale(1.03) translate3d(0%, 2%, 0)',
-      },
-      {
-        title: 'Insulin A & B Chain Covalent Lock',
-        body: 'Oxidation snaps [[gold|**-S-S- disulfide bridges**]] shut—tethering the [[blue|*21-aa A-chain*]] and [[green|*30-aa B-chain*]] of [[blue|__Insulin__]] into active hormone geometry.',
-        camera: 'scale(1.05) translate3d(2%, -2%, 0)',
-      },
-      {
-        title: 'Immunoglobulin (IgG) Hinge Integrity',
-        body: 'Heavy and light polypeptide chains of [[purple|**Immunoglobulins (antibodies)**]] are riveted together by [[gold|__hinge -S-S- bridges__]] into their *Y-shaped frame*.',
-        camera: 'scale(1.05) translate3d(-2%, -2%, 0)',
-      },
-    ],
-  },
-  {
-    id: 'structural-tissues',
-    actLabel: 'ACT 04 / CONNECTIVE & HARD TISSUES',
-    kicker: 'CHONDROITIN SULFATES & KERATIN MATRIX',
-    title: 'Cartilage, Bone, Hair & Nails',
-    subtitle:
-      'Microscopic sulfur bonds scale into macroscopic mechanical strength across skeletal joints and epidermal appendages.',
-    videoCueId: 'systemic-tissues',
-    beats: [
-      {
-        title: 'Chondroitin Sulfates in Cartilage & Bone',
-        body: '[[blue|**Chondroitin sulfates**]] (*sulfated glycosaminoglycans*) bind water inside [[green|__cartilage & bone__]] to form a hydrated, *weight-bearing cushion*.',
-        camera: 'scale(1.05) translate3d(2.5%, 0%, 0)',
-      },
-      {
-        title: 'Sulfur-Rich Keratin in Hair & Nails',
-        body: '[[gold|**Keratin**]] in [[gold|__hair and nails__]] is exceptionally rich in *sulfur-containing cysteine*, packing dense alpha-helical fibers.',
-        camera: 'scale(1.05) translate3d(-2.5%, 0%, 0)',
-      },
-      {
-        title: 'Dense -S-S- Cross-Rungs Give Macro Rigidity',
-        body: 'Covalent [[blue|**-S-S- cross-links**]] stitch keratin coils together—converting *molecular cysteine density* into [[gold|__macroscopic tensile strength__]].',
         camera: 'scale(1.01) translate3d(0%, 0%, 0)',
       },
     ],
   },
   {
-    id: 'thiol-catalysts',
-    actLabel: 'ACT 05 / ENZYMES & ANTIOXIDANTS',
-    kicker: 'THE -SH (SULFHYDRYL) METABOLIC KEY',
-    title: 'Active Sites & Glutathione (GSH)',
+    id: 'organic-sources',
+    actLabel: 'SLIDE 02 / BIOAVAILABLE SOURCES',
+    kicker: 'INTESTINAL ASSIMILATION OF SULFUR AMINO ACIDS',
+    title: 'Organic Amino Acids: Cysteine & Methionine',
     subtitle:
-      'Free sulfhydryl (-SH) groups act as reactive nucleophiles and redox shields at the core of enzymatic catalysis.',
-    videoCueId: 'thiol-catalyst',
+      'Dietary proteins supply utilizable sulfur strictly through Cysteine and Methionine absorbed into the hepatic portal circulation.',
+    videoCueId: 'amino-sources',
     beats: [
       {
-        title: 'Enzymatic Active-Site -SH Pockets',
-        body: 'Many metabolic enzymes require intact [[gold|**-SH groups**]] directly inside their *catalytic pocket* to [[blue|__bind and activate substrates__]].',
-        camera: 'scale(1.04) translate3d(0%, 2%, 0)',
+        title: 'Protease Release of Cysteine & Methionine',
+        body: 'Digested dietary proteins release [[gold|**L-Cysteine**]] (*HS-CH2-AA*) and [[blue|**L-Methionine**]] (*CH3-S-(CH2)2-AA*)—our __only bioavailable sulfur inputs__.',
+        camera: 'scale(1.03) translate3d(2%, 1%, 0)',
       },
       {
-        title: 'Glutathione (GSH) Antioxidant Shield',
-        body: '[[green|**Glutathione (Glu-Cys-Gly)**]] relies on its [[gold|*-SH thiol*]] to neutralize toxic peroxides: [[blue|__2 GSH + H2O2 -> GSSG + 2 H2O__]].',
-        camera: 'scale(1.05) translate3d(2.5%, -1%, 0)',
-      },
-      {
-        title: 'Reversible 2 R-SH <=> R-S-S-R Switching',
-        body: 'Rapid [[purple|**thiol-disulfide redox cycling**]] protects enzymes, while [[red|__heavy metals (Hg++, Pb++)__]] *block -SH* and halt catalysis.',
-        camera: 'scale(1.05) translate3d(-2.5%, -1%, 0)',
+        title: 'Portal Vein Delivery to Tissues & Liver',
+        body: 'Absorbed [[green|**Cysteine & Methionine**]] enter *portal blood* via active transport to fuel [[blue|__protein synthesis, co-enzymes & PAPS__]].',
+        camera: 'scale(1.03) translate3d(-2%, 0%, 0)',
       },
     ],
   },
   {
-    id: 'coenzymes-sam',
-    actLabel: 'ACT 06 / CO-ENZYMES & METHYLATION',
-    kicker: 'VITAMIN DERIVATIVES & TRANSMETHYLATION',
-    title: 'Sulfur Co-Enzymes & SAM',
+    id: 'inorganic-exclusion',
+    actLabel: 'SLIDE 03 / INORGANIC EXCLUSION',
+    kicker: 'DIETARY INORGANIC SALTS VS HUMAN METABOLISM',
+    title: 'Inorganic Sulfates Are NOT Utilized',
     subtitle:
-      'Essential B-complex co-factors and methionine-derived methyl donors carry sulfur at the heart of intermediary metabolism.',
+      'Inorganic sulfates of Sodium, Potassium, and Magnesium present in food cannot be assimilated into human biochemical pathways.',
+    videoCueId: 'amino-sources',
+    beats: [
+      {
+        title: 'Dietary Inorganic Sulfates (Na+, K+, Mg++)',
+        body: 'Food naturally contains inorganic [[red|**Na2SO4, K2SO4, and MgSO4**]] salts alongside *organic protein sulfur*.',
+        camera: 'scale(1.03) translate3d(2%, 0%, 0)',
+      },
+      {
+        title: 'Cellular Barrier: Zero Assimilation',
+        body: 'Unlike plants & microbes, humans [[red|**CANNOT utilize inorganic sulfates**]] to synthesize [[gold|__Cysteine, Methionine, or body proteins__]].',
+        camera: 'scale(1.02) translate3d(-2%, 0%, 0)',
+      },
+    ],
+  },
+  {
+    id: 'disulfide-insulin',
+    actLabel: 'SLIDE 04 / COVALENT ARCHITECTURE',
+    kicker: 'OXIDATIVE -S-S- CROSS-LINKING IN HORMONES',
+    title: 'Disulfide Bridges (-S-S-) & Human Insulin',
+    subtitle:
+      'Oxidized cysteine thiol pairs forge covalent -S-S- cross-links that fold and lock active peptide hormones.',
+    videoCueId: 'disulfide-bridges',
+    beats: [
+      {
+        title: 'Cysteine-to-Cysteine Covalent Snap',
+        body: 'Adjacent [[gold|**-SH thiol pairs**]] oxidize (*2 R-SH + [O] -> R-S-S-R + H2O*) into a __rigid covalent disulfide bridge__.',
+        camera: 'scale(1.03) translate3d(0%, 2%, 0)',
+      },
+      {
+        title: 'Human Insulin (51 Amino Acids)',
+        body: 'Connects the [[blue|**21-aa A-chain**]] and [[green|**30-aa B-chain**]] via *two inter-chain (A7-B7, A20-B19)* and [[gold|__one intra-chain (A6-A11) -S-S- bond__]].',
+        camera: 'scale(1.03) translate3d(0%, -2%, 0)',
+      },
+    ],
+  },
+  {
+    id: 'immunoglobulin-igg',
+    actLabel: 'SLIDE 05 / IMMUNE ARCHITECTURE',
+    kicker: 'ANTIBODY QUATERNARY STABILIZATION',
+    title: 'Immunoglobulins (IgG) Disulfide Frame',
+    subtitle:
+      'Heavy and light polypeptide chains of antibodies rely on disulfide rivets to preserve their Y-shaped antigen-binding geometry.',
+    videoCueId: 'disulfide-bridges',
+    beats: [
+      {
+        title: 'Heavy & Light Polypeptide Chains',
+        body: 'Each [[purple|**Immunoglobulin (IgG)**]] comprises *two Heavy chains (Fc + Fab)* and [[blue|__two Light chains__]] forming twin antigen pockets.',
+        camera: 'scale(1.03) translate3d(2%, 0%, 0)',
+      },
+      {
+        title: 'Hinge & Inter-Chain -S-S- Rivets',
+        body: 'Covalent [[gold|**-S-S- disulfide bridges**]] lock Heavy-Heavy hinge arms and Heavy-Light chains—preventing *unfolding under physiological stress*.',
+        camera: 'scale(1.02) translate3d(-2%, 0%, 0)',
+      },
+    ],
+  },
+  {
+    id: 'chondroitin-cartilage',
+    actLabel: 'SLIDE 06 / CONNECTIVE MATRIX',
+    kicker: 'SULFATED GLYCOSAMINOGLYCANS IN SKELETAL TISSUES',
+    title: 'Chondroitin Sulfates: Cartilage & Bone',
+    subtitle:
+      'Negatively charged sulfate esters on glycosaminoglycans hydrate articular cartilage to withstand mechanical joint compression.',
+    videoCueId: 'systemic-tissues',
+    beats: [
+      {
+        title: 'Articular Cartilage & Bone Cushion',
+        body: '[[blue|**Chondroitin-4/6-sulfates**]] form the hydrated extracellular matrix cushioning [[green|__articular cartilage and bone__]].',
+        camera: 'scale(1.03) translate3d(2%, 0%, 0)',
+      },
+      {
+        title: 'SO4(2-) Hydration & Shock Absorption',
+        body: 'Dense [[gold|**negatively charged SO4 groups**]] (*donated exclusively by PAPS*) trap *H2O shells* for __elastic weight-bearing resilience__.',
+        camera: 'scale(1.02) translate3d(-2%, 0%, 0)',
+      },
+    ],
+  },
+  {
+    id: 'keratin-fibers',
+    actLabel: 'SLIDE 07 / EPIDERMAL STRENGTH',
+    kicker: 'CYSTEINE-RICH ALPHA-KERATIN ARCHITECTURE',
+    title: 'Sulfur-Rich Keratin: Hair & Nails',
+    subtitle:
+      'High cysteine density cross-links alpha-keratin helices into rigid epidermal fibers in hair and nails.',
+    videoCueId: 'systemic-tissues',
+    beats: [
+      {
+        title: 'Cysteine-Rich Alpha-Keratin Coils',
+        body: '[[gold|**Keratin**]] in [[gold|__hair shafts and nail plates__]] is exceptionally rich in *sulfur-containing cysteine residues*.',
+        camera: 'scale(1.03) translate3d(0%, 1%, 0)',
+      },
+      {
+        title: 'Dense -S-S- Rungs Build Macro Rigidity',
+        body: 'Abundant covalent [[blue|**-S-S- cross-links**]] lock adjacent keratin helices together—producing __high tensile strength and insolubility__.',
+        camera: 'scale(1.02) translate3d(0%, -1%, 0)',
+      },
+    ],
+  },
+  {
+    id: 'thiol-active-sites',
+    actLabel: 'SLIDE 08 / ENZYMATIC CATALYSIS',
+    kicker: 'SULFHYDRYL (-SH) ACTIVE SITES & INHIBITION',
+    title: '-SH Groups at Enzyme Active Sites',
+    subtitle:
+      'Many metabolic enzymes and functional peptides require an unblocked sulfhydryl (-SH) group at their catalytic pocket.',
     videoCueId: 'thiol-catalyst',
     beats: [
       {
-        title: 'Thiamine (B1) & Biotin (B7) Sulfur Rings',
-        body: '[[blue|**Thiamine (B1)**]] uses its *thiazole sulfur ring* for decarboxylation, while [[green|**Biotin (B7)**]] uses a __thiophene ring__ for CO2 transfer.',
-        camera: 'scale(1.04) translate3d(0%, 2.5%, 0)',
+        title: 'Nucleophilic -SH Catalytic Pocket',
+        body: 'Critical enzymes rely on free [[gold|**-SH sulfhydryl groups**]] directly at the *active site* to [[blue|__bind and transform substrates__]].',
+        camera: 'scale(1.03) translate3d(2%, 0%, 0)',
       },
       {
-        title: 'Lipoic Acid & Pantothenic Acid (CoA-SH)',
-        body: '[[purple|**Lipoic acid**]] swings a *dithiolane -S-S- arm*, while [[gold|**Pantothenic acid -> CoA-SH**]] forms __high-energy acyl-thioester bonds__.',
-        camera: 'scale(1.03) translate3d(0%, 0%, 0)',
+        title: 'Heavy-Metal & Oxidative Inhibition',
+        body: '[[red|**Heavy metals (Hg++, Pb++)**]] or oxidation bind and block [[gold|*-SH pockets*]], immediately __halting catalytic enzyme velocity__.',
+        camera: 'scale(1.02) translate3d(-2%, 0%, 0)',
+      },
+    ],
+  },
+  {
+    id: 'glutathione-redox',
+    actLabel: 'SLIDE 09 / CELLULAR REDOX SHIELD',
+    kicker: 'GLUTATHIONE (GSH) & THIOL-DISULFIDE CYCLING',
+    title: 'Glutathione (GSH) Antioxidant System',
+    subtitle:
+      'The tripeptide Glu-Cys(-SH)-Gly neutralizes reactive peroxides and cycles reversibly between GSH and GSSG.',
+    videoCueId: 'thiol-catalyst',
+    beats: [
+      {
+        title: 'Glutathione (GSH) Peroxide Neutralization',
+        body: '[[green|**Glutathione (Glu-Cys(-SH)-Gly)**]] uses its [[gold|*-SH thiol*]] to detoxify peroxides: [[blue|__2 GSH + H2O2 -> GSSG + 2 H2O__]].',
+        camera: 'scale(1.03) translate3d(2%, 0%, 0)',
       },
       {
-        title: 'SAM: Primary Methyl (-CH3) Donor',
-        body: '[[gold|**Methionine + ATP**]] synthesize [[blue|**SAM (-S+-CH3)**]], firing *methyl groups* across [[green|__DNA, epinephrine & lipid transmethylation__]].',
-        camera: 'scale(1.04) translate3d(0%, -2.5%, 0)',
+        title: 'Reversible 2 GSH <=> GSSG Regeneration',
+        body: '[[purple|**Glutathione Reductase (NADPH)**]] reduces *GSSG back to 2 GSH*—preserving cellular protein thiol integrity.',
+        camera: 'scale(1.02) translate3d(-2%, 0%, 0)',
+      },
+    ],
+  },
+  {
+    id: 'b-vitamin-cofactors',
+    actLabel: 'SLIDE 10 / METABOLIC CO-ENZYMES',
+    kicker: 'THIAMINE, BIOTIN, LIPOIC ACID & PANTOTHENIC ACID',
+    title: 'Sulfur-Containing Co-Enzymes',
+    subtitle:
+      'Four essential B-complex and metabolic co-factors incorporate sulfur rings or reactive -SH / -S-S- groups.',
+    videoCueId: 'thiol-catalyst',
+    beats: [
+      {
+        title: 'Thiamine (B1) & Biotin (B7)',
+        body: '[[blue|**Thiamine (TPP)**]] carries a *thiazole S-ring* for decarboxylation; [[green|**Biotin (B7)**]] carries a __thiophene S-ring__ for carboxylation.',
+        camera: 'scale(1.03) translate3d(0%, 2%, 0)',
+      },
+      {
+        title: 'Lipoic Acid & CoA-SH (Pantothenic Acid)',
+        body: '[[purple|**Lipoic acid**]] swings a *dithiolane -S-S- arm*, while [[gold|**Pantothenic acid -> CoA-SH**]] forms __high-energy acyl~S-CoA thioesters__.',
+        camera: 'scale(1.03) translate3d(0%, -2%, 0)',
+      },
+    ],
+  },
+  {
+    id: 'sam-transmethylation',
+    actLabel: 'SLIDE 11 / TRANSMETHYLATION',
+    kicker: 'S-ADENOSYL METHIONINE (SAM) CYCLE',
+    title: 'SAM: The Universal Methyl Donor',
+    subtitle:
+      'Activated from L-Methionine and ATP, SAM carries a high-energy sulfonium methyl (-CH3) group for cellular biosynthesis.',
+    videoCueId: 'thiol-catalyst',
+    beats: [
+      {
+        title: 'MAT Activation: Methionine + ATP -> SAM',
+        body: '[[gold|**L-Methionine + ATP**]] combine via *Methionine Adenosyltransferase* to form [[blue|__SAM (-S+-CH3)__]].',
+        camera: 'scale(1.03) translate3d(2%, 0%, 0)',
+      },
+      {
+        title: 'Cellular Transmethylation Targets',
+        body: 'SAM fires reactive [[green|**-CH3 methyl groups**]] into *DNA methylation, Epinephrine, Creatine & Phosphatidylcholine* synthesis.',
+        camera: 'scale(1.02) translate3d(-2%, 0%, 0)',
       },
     ],
   },
   {
     id: 'paps-detox',
-    actLabel: 'ACT 07 / HEPATIC DETOXIFICATION',
+    actLabel: 'SLIDE 12 / HEPATIC DETOXIFICATION',
     kicker: 'PHOSPHOADENOSINE PHOSPHOSULFATE (PAPS)',
-    title: 'PAPS: The Sole Sulfate Transporter',
+    title: 'PAPS: The Sole Active Sulfate Donor',
     subtitle:
-      'Systemic sulfoconjugation of toxins and glycosaminoglycans depends exclusively on one universal active-sulfate donor.',
+      'Introducing sulfate into glycosaminoglycans or detoxifying phenols/indoles depends exclusively on hepatic PAPS.',
     videoCueId: 'paps-pathway',
     beats: [
       {
-        title: 'Phenols, Indoles & GAG Precursors Enter Liver',
-        body: 'Gut bacteria produce [[red|**toxic phenols & indoles**]] from tryptophan, entering the liver via *portal blood* alongside [[blue|__GAG precursors__]].',
-        camera: 'scale(1.05) translate3d(2.5%, 0%, 0)',
+        title: 'Gut Phenols, Indoles & GAG Precursors',
+        body: 'Intestinal bacteria produce [[red|**phenols & indoles**]] from tryptophan, entering the liver alongside [[blue|__GAG matrix precursors__]].',
+        camera: 'scale(1.03) translate3d(2%, 0%, 0)',
       },
       {
-        title: 'PAPS Monopoly: The ONLY Active Sulfate Donor',
-        body: 'To introduce sulfate into *glycosaminoglycans* or detoxify *phenols*, sulfate can [[gold|**ONLY**]] be donated by [[gold|__PAPS__]] (*ATP -> APS -> PAPS*).',
-        camera: 'scale(1.06) translate3d(0%, 0%, 0)',
+        title: 'PAPS Monopoly (ATP -> APS -> PAPS)',
+        body: 'If sulfate is introduced into *GAGs* or *phenols for detoxification*, it can [[gold|**ONLY**]] be donated by [[gold|__PAPS__]].',
+        camera: 'scale(1.04) translate3d(0%, 0%, 0)',
       },
       {
         title: 'Indoxyl Sulfate Safe Renal Clearance',
-        body: 'Hepatic sulfoconjugation converts toxic indoles into polar [[green|**Indoxyl Sulfate**]]—safely excreted out via *renal filtration*.',
-        camera: 'scale(1.05) translate3d(-2.5%, 0%, 0)',
+        body: 'Sulfoconjugation transforms toxic indole into water-soluble [[green|**Indoxyl Sulfate**]], safely excreted in *urine*.',
+        camera: 'scale(1.03) translate3d(-2%, 0%, 0)',
       },
     ],
   },
   {
-    id: 'hepatic-renal-output',
-    actLabel: 'ACT 08 / METABOLIC FATE & EXCRETION',
+    id: 'hepatic-renal-excretion',
+    actLabel: 'SLIDE 13 / METABOLIC EXCRETION',
     kicker: 'HEPATIC OXIDATION TO URINARY SULFATE (SO4)',
-    title: 'Total Urinary Excretion: ~1 g/day',
+    title: 'Total Urinary Excretion: ~1.0 g/day',
     subtitle:
-      'All sulfur groups are ultimately oxidized in the liver to sulfate (SO4) and partitioned into three distinct urinary fractions.',
+      'All sulfur groups are oxidized in the liver to sulfate (SO4) and excreted in urine across an 80% / 10% / 10% distribution.',
     videoCueId: 'urinary-output',
     beats: [
       {
-        title: 'Hepatic Oxidation to Sulfate (SO4)',
-        body: 'All sulfur groups are *ultimately oxidized* in the [[red|**liver**]] to [[gold|__sulfate (SO4)__]] before entering renal circulation.',
-        camera: 'scale(1.04) translate3d(2%, 2%, 0)',
+        title: 'Hepatic Oxidation & Renal Output (~1 g/day)',
+        body: 'The [[red|**liver**]] oxidizes sulfur groups to [[gold|**SO4**]], cleared by the [[blue|*kidneys*]] at __~1.0 gram of sulfur per day__.',
+        camera: 'scale(1.03) translate3d(0%, 2%, 0)',
       },
       {
-        title: 'Renal Filtration (~1 g/day Total)',
-        body: 'Kidneys clear oxidized sulfate into urine, averaging [[gold|**~1.0 g/day**]] of *total urinary sulfur* across __three diagnostic categories__.',
-        camera: 'scale(1.04) translate3d(-2%, 2%, 0)',
-      },
-      {
-        title: '80% / 10% / 10% Three-Fraction Split',
-        body: '[[gold|**80% Inorganic sulfates**]] (~0.8 g), [[blue|**10% Ethereal / Organic sulfates**]] (~0.1 g), and [[purple|**10% Neutral unoxidized sulfur**]] (~0.1 g).',
-        camera: 'scale(1.04) translate3d(0%, -2%, 0)',
+        title: '80% Inorganic / 10% Ethereal / 10% Neutral',
+        body: '[[gold|**80% Inorganic (~0.8 g)**]], [[blue|**10% Ethereal/Organic (~0.1 g)**]], and [[purple|**10% Neutral unoxidized (~0.1 g)**]].',
+        camera: 'scale(1.03) translate3d(0%, -2%, 0)',
       },
     ],
   },
   {
     id: 'diagnostic-lab',
-    actLabel: 'ACT 09 / DIAGNOSTIC BENCH',
-    kicker: 'URINARY FRACTIONATION & CLINICAL MARKERS',
-    title: 'BaCl2 Precipitation & Clinical Significance',
+    actLabel: 'SLIDE 14 / CLINICAL DIAGNOSTICS',
+    kicker: 'BaCl2 PRECIPITATION, HCl BOILING & CLINICAL MARKERS',
+    title: 'Urinary Sulfur Fractionation Lab',
     subtitle:
-      'Sequential wet-lab precipitation differentiates all three urinary sulfur fractions.',
+      'Click sequentially to precipitate inorganic sulfates, hydrolyze ethereal sulfates with HCl, and reveal neutral sulfur clinical spikes.',
     videoCueId: 'urinary-output',
     beats: [
       {
-        title: 'Three Urinary Sulfur Samples Ready',
-        body: 'Three diagnostic urine tubes represent the [[gold|**~1 g/day**]] excreted sulfur fractions. *Click anywhere* to run each reagent test __sequentially__.',
-        camera: 'scale(1.01) translate3d(0%, 0%, 0)',
+        title: 'Three Urinary Fractions Ready for Assay',
+        body: 'Three urine aliquots represent the [[gold|**~1 g/day**]] total excretion. *Click anywhere* to add diagnostic reagents __one by one__.',
+        camera: 'scale(1.0) translate3d(0%, 0%, 0)',
       },
       {
-        title: 'Inorganic (80%): Direct BaCl2 White Precipitate',
-        body: '*Proportional to protein intake*. Treating urine directly with [[blue|**Barium Chloride (BaCl2)**]] yields an immediate [[gold|__white BaSO4 precipitate__]].',
-        camera: 'scale(1.05) translate3d(2.5%, 0%, 0)',
+        title: 'Inorganic (80%): Direct BaCl2 White Ppt',
+        body: '*Proportional to protein intake*. Direct [[blue|**BaCl2**]] immediately yields a [[gold|__white BaSO4 precipitate__]].',
+        camera: 'scale(1.04) translate3d(2%, 0%, 0)',
       },
       {
         title: 'Ethereal (10%): Boil with HCl + BaCl2',
-        body: 'From *tryptophan -> phenol/indoxyl* by gut bacteria (rises in [[red|**intestinal stasis**]]). No direct ppt; must [[blue|__boil with HCl first__]], then add **BaCl2**.',
-        camera: 'scale(1.05) translate3d(0%, 0%, 0)',
+        body: 'Gut putrefaction (*tryptophan -> phenol/indoxyl*); rises in [[red|**intestinal stasis**]]. Must [[blue|__boil with HCl first__]], then add **BaCl2**.',
+        camera: 'scale(1.04) translate3d(0%, 0%, 0)',
       },
       {
-        title: 'Neutral (10%): Jaundice & Amino Aciduria Spike',
-        body: 'Amino acids, thiocyanates & urochrome (*does NOT vary with diet*). Elevated in [[red|**obstructive jaundice**]] ([[gold|__taurocholic acid__]]) & [[purple|**amino acidurias**]].',
-        camera: 'scale(1.05) translate3d(-2.5%, 0%, 0)',
+        title: 'Neutral (10%): Jaundice & Amino Aciduria',
+        body: '*Diet-independent* (*amino acids, SCN-, urochrome*). Spikes in [[red|**obstructive jaundice**]] ([[gold|__taurocholic acid__]]) & [[purple|**amino acidurias**]].',
+        camera: 'scale(1.04) translate3d(-2%, 0%, 0)',
       },
     ],
   },
   {
     id: 'synthesis-theater',
-    actLabel: 'ACT 10 / BIOCHEMICAL SYNTHESIS',
-    kicker: 'SEMINAR SUMMARY & ELEMENT 16 ARCHIVE',
+    actLabel: 'SLIDE 15 / SEMINAR SYNTHESIS',
+    kicker: 'INTEGRATED ELEMENT 16 CIRCUIT & ARCHIVE REEL',
     title: 'The Sulfur Homeostatic Loop',
     subtitle:
-      'Complete metabolic circuit from Cysteine & Methionine intake to 1 g/day renal excretion — presented by Ujjwal V.V., Roll No. 26025, First Year MBBS.',
+      'Complete metabolic circuit from Cysteine & Methionine intake to 1 g/day urinary clearance — presented by Ujjwal V.V. (Roll No. 26025).',
     videoCueId: 'bio-overview',
     beats: [
       {
-        title: 'Intake & Structural Architecture',
-        body: 'Organic [[green|**Cysteine & Methionine**]] (*~1% protein wt*) forge covalent [[gold|**-S-S- bridges**]] ([[blue|__Insulin, IgG__]]), *keratin*, and *chondroitin sulfates*.',
-        camera: 'scale(1.03) translate3d(0%, 1.5%, 0)',
+        title: 'Organic Intake & Covalent Structure',
+        body: '[[green|**Cysteine & Methionine**]] (*~1% protein wt*) build [[gold|**-S-S- bridges**]] ([[blue|__Insulin, IgG__]]), *keratin*, and *chondroitin sulfates*.',
+        camera: 'scale(1.02) translate3d(0%, 1%, 0)',
       },
       {
         title: 'Catalysis, Co-Enzymes & PAPS Detox',
-        body: '[[blue|**-SH active sites**]], [[green|**Glutathione**]], *B-vitamin co-enzymes* (Thiamine, Biotin, CoA, Lipoic acid), **SAM**, and [[gold|__PAPS__]] power metabolism & detox.',
-        camera: 'scale(1.03) translate3d(0%, -1.5%, 0)',
+        body: '[[blue|**-SH active sites**]], [[green|**GSH**]], *B1/B7/Lipoic/CoA*, **SAM**, and [[gold|__PAPS__]] power metabolism & liver detoxification.',
+        camera: 'scale(1.02) translate3d(0%, -1%, 0)',
       },
       {
-        title: 'Renal Clearance & Clinical Diagnostics',
-        body: 'Hepatic oxidation outputs [[gold|**~1 g/day urinary sulfur**]] ([[gold|__80% inorganic__]], [[blue|__10% ethereal__]], [[purple|__10% neutral__]])—presented by *Ujjwal V.V. (26025)*.',
+        title: '1 g/day Renal Output & Video Archive',
+        body: 'Hepatic oxidation outputs [[gold|**~1 g/day urinary S**]] ([[gold|__80% inorganic__]], [[blue|__10% ethereal__]], [[purple|__10% neutral__]])—*Ujjwal V.V. (26025)*.',
         camera: 'scale(1.01) translate3d(0%, 0%, 0)',
       },
     ],
