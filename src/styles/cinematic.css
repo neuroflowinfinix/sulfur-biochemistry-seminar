@@ -82,39 +82,97 @@ button:focus:not(:focus-visible),
   width: min(98vw, calc(96vh * 16 / 9));
   height: min(96vh, calc(98vw * 9 / 16));
   border-radius: 20px;
-  background: linear-gradient(160deg, #ffffff 0%, #fffdf6 58%, #f0f9ff 100%);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(254, 249, 195, 0.42) 0%, transparent 55%),
+    radial-gradient(circle at 85% 20%, rgba(186, 230, 253, 0.35) 0%, transparent 45%),
+    linear-gradient(160deg, #ffffff 0%, #fffdf6 58%, #f0f9ff 100%);
   border: 1.5px solid rgba(15, 23, 42, 0.09);
   box-shadow:
-    0 24px 64px rgba(15, 23, 42, 0.12),
+    0 24px 64px rgba(15, 23, 42, 0.13),
     0 6px 20px rgba(217, 119, 6, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  perspective: 1600px;
+  perspective: 1800px;
 }
 
-.stage-camera {
+.stage-camera-stack {
   position: relative;
   flex: 1;
   min-height: 0;
+  overflow: hidden;
+  perspective: 1800px;
+}
+
+.stage-layer {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   transform-style: preserve-3d;
+  will-change: transform, opacity;
 }
 
-.stage-camera.scene-enter {
-  animation: cameraWhipIn 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.stage-layer.incoming-forward {
+  animation: glideInForward 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes cameraWhipIn {
+.stage-layer.incoming-backward {
+  animation: glideInBackward 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stage-layer.outgoing-forward {
+  pointer-events: none;
+  animation: glideOutForward 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stage-layer.outgoing-backward {
+  pointer-events: none;
+  animation: glideOutBackward 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes glideInForward {
   0% {
     opacity: 0;
-    transform: perspective(1600px) translate3d(44px, 8px, -70px) rotateY(-3deg) scale(0.97);
+    transform: translate3d(5%, 0, 0) scale(1.025);
   }
   100% {
     opacity: 1;
-    transform: perspective(1600px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes glideOutForward {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-5%, 0, 0) scale(0.96);
+  }
+}
+
+@keyframes glideInBackward {
+  0% {
+    opacity: 0;
+    transform: translate3d(-5%, 0, 0) scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes glideOutBackward {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(5%, 0, 0) scale(0.96);
   }
 }
 
@@ -145,8 +203,8 @@ button:focus:not(:focus-visible),
 }
 
 .scene-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(22px, 2.3vw, 33px);
+  font-family: 'Outfit', 'Space Grotesk', sans-serif;
+  font-size: clamp(22px, 2.35vw, 34px);
   line-height: 1.14;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -193,6 +251,10 @@ button:focus:not(:focus-visible),
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 1600px;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(2, 132, 199, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 .visual-camera-rig {
@@ -202,6 +264,7 @@ button:focus:not(:focus-visible),
   align-items: center;
   justify-content: center;
   transform-origin: center center;
+  transform-style: preserve-3d;
   will-change: transform;
   transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -293,9 +356,10 @@ button:focus:not(:focus-visible),
 }
 
 .caption-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(15px, 1.3vw, 18px);
+  font-family: 'Outfit', 'Space Grotesk', sans-serif;
+  font-size: clamp(16px, 1.4vw, 19.5px);
   font-weight: 800;
+  letter-spacing: -0.015em;
   color: var(--text-main);
   white-space: nowrap;
   overflow: hidden;
@@ -303,10 +367,52 @@ button:focus:not(:focus-visible),
 }
 
 .caption-body {
-  font-size: clamp(13px, 1.1vw, 15.5px);
-  line-height: 1.4;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(14px, 1.22vw, 16.8px);
+  line-height: 1.44;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: #1e293b;
+}
+
+/* Rich Styled Explanation Text (Bold, Italic, Colored Underline, Semantic Colors) */
+.rt-bold {
+  font-weight: 800;
+}
+
+.rt-italic {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.rt-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 3px;
+}
+
+.rt-gold {
+  color: #b45309;
+  text-decoration-color: #f59e0b;
+}
+
+.rt-blue {
+  color: #0369a1;
+  text-decoration-color: #06b6d4;
+}
+
+.rt-green {
+  color: #047857;
+  text-decoration-color: #10b981;
+}
+
+.rt-red {
+  color: #be123c;
+  text-decoration-color: #f43f5e;
+}
+
+.rt-purple {
+  color: #6d28d9;
+  text-decoration-color: #8b5cf6;
 }
 
 .caption-beats {
@@ -549,6 +655,22 @@ button:focus:not(:focus-visible),
   50% { transform: scaleX(1.035); }
 }
 
+@keyframes gyroTiltA {
+  0%, 100% { transform: rotate3d(1, 0.4, 0, 12deg) rotateZ(0deg); }
+  50% { transform: rotate3d(1, 0.4, 0, -12deg) rotateZ(180deg); }
+}
+
+@keyframes gyroTiltB {
+  0%, 100% { transform: rotate3d(-0.5, 1, 0.2, 14deg) rotateZ(360deg); }
+  50% { transform: rotate3d(-0.5, 1, 0.2, -14deg) rotateZ(180deg); }
+}
+
+@keyframes needleSweep {
+  0% { transform: rotate(-42deg); }
+  60% { transform: rotate(46deg); }
+  100% { transform: rotate(38deg); }
+}
+
 /* Sequential one-by-one beat reveal helpers */
 .beat-stage {
   transition:
@@ -626,6 +748,24 @@ button:focus:not(:focus-visible),
   transform-box: fill-box;
   transform-origin: center;
   animation: waveStretch 2.4s ease-in-out infinite;
+}
+
+.svg-gyro-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gyroTiltA 14s linear infinite;
+}
+
+.svg-gyro-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gyroTiltB 11s linear infinite;
+}
+
+.svg-needle {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: needleSweep 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .svg-spin-slow {

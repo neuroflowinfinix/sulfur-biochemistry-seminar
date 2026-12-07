@@ -18,10 +18,7 @@ import VideoTheaterModal from './components/VideoTheaterModal.jsx';
 import {
   SvgChevronLeft,
   SvgChevronRight,
-  SvgClose,
-  SvgFilmReel,
   SvgFullscreen,
-  SvgLayers,
 } from './components/Icons.jsx';
 
 const SCENE_COMPONENTS = [
@@ -37,53 +34,136 @@ const SCENE_COMPONENTS = [
   SynthesisTheaterScene,
 ];
 
+/** Parses lightweight markup ([[color|...]], **bold**, __underline__, *italic*) into rich styled JSX */
+function renderInlineFormatting(text, colorClass = '') {
+  const tokenRegex = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*)/g;
+  const parts = text.split(tokenRegex);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className={`rt-bold ${colorClass}`}>
+          {renderInlineFormatting(part.slice(2, -2), colorClass)}
+        </strong>
+      );
+    }
+    if (part.startsWith('__') && part.endsWith('__')) {
+      return (
+        <u key={idx} className={`rt-underline ${colorClass}`}>
+          {renderInlineFormatting(part.slice(2, -2), colorClass)}
+        </u>
+      );
+    }
+    if (part.startsWith('*') && part.endsWith('*')) {
+      return (
+        <em key={idx} className={`rt-italic ${colorClass}`}>
+          {renderInlineFormatting(part.slice(1, -1), colorClass)}
+        </em>
+      );
+    }
+    return (
+      <span key={idx} className={colorClass || undefined}>
+        {part}
+      </span>
+    );
+  });
+}
+
+function renderRichText(raw) {
+  const colorBlockRegex = /\[\[(gold|blue|green|red|purple)\|([^\]]+)\]\]/g;
+  const nodes = [];
+  let lastIdx = 0;
+  let match;
+  let keyCounter = 0;
+
+  while ((match = colorBlockRegex.exec(raw)) !== null) {
+    if (match.index > lastIdx) {
+      nodes.push(
+        <React.Fragment key={`t-${keyCounter++}`}>
+          {renderInlineFormatting(raw.slice(lastIdx, match.index))}
+        </React.Fragment>
+      );
+    }
+    const colorClass = `rt-${match[1]}`;
+    nodes.push(
+      <React.Fragment key={`c-${keyCounter++}`}>
+        {renderInlineFormatting(match[2], colorClass)}
+      </React.Fragment>
+    );
+    lastIdx = colorBlockRegex.lastIndex;
+  }
+
+  if (lastIdx < raw.length) {
+    nodes.push(
+      <React.Fragment key={`t-${keyCounter++}`}>
+        {renderInlineFormatting(raw.slice(lastIdx))}
+      </React.Fragment>
+    );
+  }
+  return nodes;
+}
+
 export default function App() {
   const [actIndex, setActIndex] = useState(0);
   const [beatIndex, setBeatIndex] = useState(0);
-  const [showChapters, setShowChapters] = useState(false);
+  const [outgoingSlide, setOutgoingSlide] = useState(null);
+  const [glideDirection, setGlideDirection] = useState('forward');
   const [videoCueModal, setVideoCueModal] = useState(null);
-  const [transitionKey, setTransitionKey] = useState(0);
   const viewportRef = useRef(null);
+  const glideTimerRef = useRef(null);
 
   const currentScene = SCENES[actIndex];
   const currentBeat = currentScene.beats[beatIndex];
-  const ActiveVisual = SCENE_COMPONENTS[actIndex];
 
   const totalBeats = SCENES.reduce((acc, s) => acc + s.beats.length, 0);
   const completedBeats =
     SCENES.slice(0, actIndex).reduce((acc, s) => acc + s.beats.length, 0) + beatIndex + 1;
   const progressPercent = (completedBeats / totalBeats) * 100;
 
-  const goToAct = useCallback((nextAct, nextBeat = 0) => {
-    const bounded = Math.max(0, Math.min(SCENES.length - 1, nextAct));
-    setActIndex(bounded);
-    setBeatIndex(nextBeat);
-    setTransitionKey((k) => k + 1);
-  }, []);
+  const goToAct = useCallback(
+    (nextAct, nextBeat = 0) => {
+      const bounded = Math.max(0, Math.min(SCENES.length - 1, nextAct));
+      if (bounded === actIndex) {
+        setBeatIndex(nextBeat);
+        return;
+      }
+      const dir = bounded > actIndex ? 'forward' : 'backward';
+      setGlideDirection(dir);
+      setOutgoingSlide({ act: actIndex, beat: beatIndex, dir, id: `${actIndex}-${Date.now()}` });
+      setActIndex(bounded);
+      setBeatIndex(nextBeat);
+
+      if (glideTimerRef.current) clearTimeout(glideTimerRef.current);
+      glideTimerRef.current = setTimeout(() => {
+        setOutgoingSlide(null);
+      }, 650);
+    },
+    [actIndex, beatIndex]
+  );
+
+  useEffect(() => () => clearTimeout(glideTimerRef.current), []);
 
   const stepForward = useCallback(() => {
-    if (showChapters || videoCueModal) return;
+    if (videoCueModal) return;
     if (beatIndex < currentScene.beats.length - 1) {
       setBeatIndex((b) => b + 1);
     } else if (actIndex < SCENES.length - 1) {
       goToAct(actIndex + 1, 0);
     }
-  }, [actIndex, beatIndex, currentScene.beats.length, goToAct, showChapters, videoCueModal]);
+  }, [actIndex, beatIndex, currentScene.beats.length, goToAct, videoCueModal]);
 
   const stepBackward = useCallback(() => {
-    if (showChapters || videoCueModal) return;
+    if (videoCueModal) return;
     if (beatIndex > 0) {
       setBeatIndex((b) => b - 1);
     } else if (actIndex > 0) {
       const prevAct = actIndex - 1;
       goToAct(prevAct, SCENES[prevAct].beats.length - 1);
     }
-  }, [actIndex, beatIndex, goToAct, showChapters, videoCueModal]);
+  }, [actIndex, beatIndex, goToAct, videoCueModal]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setShowChapters(false);
         setVideoCueModal(null);
         return;
       }
@@ -108,6 +188,50 @@ export default function App() {
     }
   };
 
+  const renderSlideLayer = (sceneIdx, bIdx, layerClass, keyVal) => {
+    const scene = SCENES[sceneIdx];
+    const beatObj = scene.beats[bIdx] || scene.beats[0];
+    const Visual = SCENE_COMPONENTS[sceneIdx];
+    return (
+      <div key={keyVal} className={`stage-layer ${layerClass}`}>
+        <header className="slide-header-stamp">
+          <div className="slide-title-block">
+            <div className="scene-kicker">
+              {scene.actLabel} | {scene.kicker}
+            </div>
+            <h1 className="scene-title">{scene.title}</h1>
+          </div>
+
+          <div className="presenter-stamp">
+            <span>
+              Presenter: <strong>Ujjwal V.V.</strong>
+            </span>
+            <span className="presenter-divider" />
+            <span>
+              Roll No: <strong>26025</strong>
+            </span>
+            <span className="presenter-divider" />
+            <span>First Year MBBS</span>
+          </div>
+        </header>
+
+        <section className="explainer-canvas">
+          <div
+            className="visual-camera-rig"
+            style={{
+              transform: beatObj?.camera || 'scale(1)',
+            }}
+          >
+            <Visual
+              beat={bIdx}
+              onOpenVideo={(cueId) => setVideoCueModal(cueId || scene.videoCueId)}
+            />
+          </div>
+        </section>
+      </div>
+    );
+  };
+
   return (
     <div
       ref={viewportRef}
@@ -121,164 +245,83 @@ export default function App() {
       <div className="ambient-grid" />
 
       <div className="stage-frame">
-        {/* 3-Zone Non-Overlapping Animated Custom-SVG Explainer Stage */}
-        <main key={transitionKey} className="stage-camera scene-enter">
-          {/* ZONE 1: Dedicated Top Slide Title & Presenter Stamp */}
-          <header className="slide-header-stamp">
-            <div className="slide-title-block">
-              <div className="scene-kicker">
-                {currentScene.actLabel} | {currentScene.kicker}
-              </div>
-              <h1 className="scene-title">{currentScene.title}</h1>
-            </div>
-
-            <div className="presenter-stamp">
-              <span>
-                Presenter: <strong>Ujjwal V.V.</strong>
-              </span>
-              <span className="presenter-divider" />
-              <span>
-                Roll No: <strong>26025</strong>
-              </span>
-              <span className="presenter-divider" />
-              <span>First Year MBBS</span>
-            </div>
-          </header>
-
-          {/* ZONE 2: Dedicated Clipped SVG Camera Stage (1280x560) */}
-          <section className="explainer-canvas">
-            <div
-              className="visual-camera-rig"
-              style={{
-                transform: currentBeat?.camera || 'scale(1)',
-              }}
-            >
-              <ActiveVisual
-                beat={beatIndex}
-                onOpenVideo={(cueId) => setVideoCueModal(cueId || currentScene.videoCueId)}
-              />
-            </div>
-          </section>
-
-          {/* ZONE 3: Dedicated Bottom Kinetic Explainer Caption & Subtle Controls */}
-          <footer className="explainer-footer" onClick={(e) => e.stopPropagation()}>
-            <div className="slide-counter-pill">
-              SLIDE {actIndex + 1}/{SCENES.length}
-            </div>
-
-            <div
-              key={`${actIndex}-${beatIndex}`}
-              className="explainer-caption"
-              onClick={stepForward}
-            >
-              <div className="caption-accent" />
-              <div className="caption-copy">
-                <div className="caption-meta">
-                  <span className="beat-badge">
-                    STEP {beatIndex + 1}/{currentScene.beats.length}
-                  </span>
-                  <span className="caption-title">{currentBeat.title}</span>
-                </div>
-                <p className="caption-body">{currentBeat.body}</p>
-              </div>
-              <div
-                className="caption-beats"
-                onClick={(e) => e.stopPropagation()}
-                aria-label="Scene Beats"
-              >
-                {currentScene.beats.map((b, idx) => (
-                  <button
-                    key={b.title}
-                    type="button"
-                    title={b.title}
-                    aria-label={`Beat ${idx + 1}: ${b.title}`}
-                    className={`beat-pill-btn ${
-                      idx === beatIndex ? 'active' : idx < beatIndex ? 'done' : ''
-                    }`}
-                    onClick={() => setBeatIndex(idx)}
-                  />
-                ))}
-              </div>
-            </div>
-
-            <nav className="corner-dock" aria-label="Presentation Controls">
-              <button type="button" className="dock-btn" onClick={stepBackward} aria-label="Previous Beat">
-                <SvgChevronLeft />
-              </button>
-              <button type="button" className="dock-btn" onClick={stepForward} aria-label="Next Beat">
-                <SvgChevronRight />
-              </button>
-              <button
-                type="button"
-                className="dock-btn accent"
-                onClick={() => setVideoCueModal(currentScene.videoCueId)}
-              >
-                <SvgFilmReel />
-                <span>Reel</span>
-              </button>
-              <button type="button" className="dock-btn" onClick={() => setShowChapters(true)}>
-                <SvgLayers />
-                <span>Slides</span>
-              </button>
-              <button type="button" className="dock-btn" onClick={toggleFullscreen} aria-label="Fullscreen">
-                <SvgFullscreen />
-              </button>
-            </nav>
-          </footer>
+        {/* Dual-Layer Smooth Cross-Glide Slide Transition Stack */}
+        <main className="stage-camera-stack">
+          {outgoingSlide &&
+            renderSlideLayer(
+              outgoingSlide.act,
+              outgoingSlide.beat,
+              `outgoing-${outgoingSlide.dir}`,
+              `out-${outgoingSlide.id}`
+            )}
+          {renderSlideLayer(
+            actIndex,
+            beatIndex,
+            outgoingSlide ? `incoming-${glideDirection}` : '',
+            `in-${actIndex}`
+          )}
         </main>
+
+        {/* Dedicated Bottom Rich-Typography Explanation Box (Clean, No Reel/Slide Buttons) */}
+        <footer className="explainer-footer" onClick={(e) => e.stopPropagation()}>
+          <div className="slide-counter-pill">
+            SLIDE {actIndex + 1}/{SCENES.length}
+          </div>
+
+          <div
+            key={`${actIndex}-${beatIndex}`}
+            className="explainer-caption"
+            onClick={stepForward}
+          >
+            <div className="caption-accent" />
+            <div className="caption-copy">
+              <div className="caption-meta">
+                <span className="beat-badge">
+                  STEP {beatIndex + 1}/{currentScene.beats.length}
+                </span>
+                <span className="caption-title">{currentBeat.title}</span>
+              </div>
+              <p className="caption-body">{renderRichText(currentBeat.body)}</p>
+            </div>
+            <div
+              className="caption-beats"
+              onClick={(e) => e.stopPropagation()}
+              aria-label="Scene Beats"
+            >
+              {currentScene.beats.map((b, idx) => (
+                <button
+                  key={b.title}
+                  type="button"
+                  title={b.title}
+                  aria-label={`Beat ${idx + 1}: ${b.title}`}
+                  className={`beat-pill-btn ${
+                    idx === beatIndex ? 'active' : idx < beatIndex ? 'done' : ''
+                  }`}
+                  onClick={() => setBeatIndex(idx)}
+                />
+              ))}
+            </div>
+          </div>
+
+          <nav className="corner-dock" aria-label="Presentation Controls">
+            <button type="button" className="dock-btn" onClick={stepBackward} aria-label="Previous Beat">
+              <SvgChevronLeft />
+            </button>
+            <button type="button" className="dock-btn" onClick={stepForward} aria-label="Next Beat">
+              <SvgChevronRight />
+            </button>
+            <button type="button" className="dock-btn" onClick={toggleFullscreen} aria-label="Fullscreen">
+              <SvgFullscreen />
+            </button>
+          </nav>
+        </footer>
 
         {/* Whisper-thin Progress Rail */}
         <div className="slide-progress-rail">
           <div className="slide-progress-fill" style={{ width: `${progressPercent}%` }} />
         </div>
 
-        {/* Slide Map Overlay */}
-        {showChapters && (
-          <div
-            className="overlay-backdrop"
-            onClick={(e) => {
-              e.stopPropagation();
-              setShowChapters(false);
-            }}
-          >
-            <div className="overlay-panel" onClick={(e) => e.stopPropagation()}>
-              <div className="overlay-header">
-                <div>
-                  <div className="scene-kicker">FIRST YEAR MBBS SEMINAR DECK</div>
-                  <h2 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '20px', marginTop: '4px' }}>
-                    Biochemical Properties of Sulfur — All 10 Acts
-                  </h2>
-                </div>
-                <button type="button" className="hud-btn" onClick={() => setShowChapters(false)}>
-                  <SvgClose />
-                  <span>Close</span>
-                </button>
-              </div>
-              <div className="chapter-grid">
-                {SCENES.map((scene, idx) => (
-                  <button
-                    key={scene.id}
-                    type="button"
-                    className={`chapter-item ${idx === actIndex ? 'active' : ''}`}
-                    onClick={() => {
-                      goToAct(idx, 0);
-                      setShowChapters(false);
-                    }}
-                  >
-                    <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: '#0284c7', fontWeight: 700 }}>
-                      {scene.actLabel}
-                    </div>
-                    <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '15px', fontWeight: 700, marginTop: '3px', color: '#0f172a' }}>
-                      {scene.title}
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Extracted Biochemical Video Reel Modal */}
+        {/* Extracted Biochemical Video Reel Modal (opened cleanly via Act 1 / Act 10 SVG badge) */}
         {videoCueModal && (
           <VideoTheaterModal
             initialCueId={videoCueModal}
