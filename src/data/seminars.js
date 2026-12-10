@@ -1,5 +1,6 @@
 import { SCENES } from './scenes.js';
 import { CHLORIDE_SCENES } from './chlorideScenes.js';
+import { COBALT_MOLYBDENUM_SCENES } from './cobaltMolybdenumScenes.js';
 
 export const SEMINARS = [
   {
@@ -8,7 +9,7 @@ export const SEMINARS = [
     name: 'neuroflowinfinix',
     topic: 'Sulfur: Biochemical Functions',
     description:
-      '4-slide, 5-minute seminar strictly covering disulfide bridges (-S-S-), keratin & chondroitin sulfates, -SH catalysis & GSH, co-enzymes & SAM, and PAPS.',
+      '4-slide seminar covering disulfide bridges (-S-S-), keratin & chondroitin sulfates, -SH catalysis & GSH, co-enzymes & SAM, and PAPS.',
     presenter: 'Ujjwal V.V.',
     rollNo: '26025',
     course: 'First Year MBBS (Biochemistry)',
@@ -27,5 +28,18 @@ export const SEMINARS = [
     course: 'First Year MBBS (Biochemistry)',
     password: 'jay111',
     scenes: CHLORIDE_SCENES,
+  },
+  {
+    number: 3,
+    id: 'cobalt-and-molybdenum',
+    name: 'cobalt and molybdenum',
+    topic: 'Cobalt & Molybdenum: Trace Elements, B12 Corrin & Clinical Pathology',
+    description:
+      '5-slide seminar covering microminerals (<100 mg/day), molybdoprotein & xanthine oxidase, molybdenosis & Cu/Cys therapy, Vitamin B12 Corrin ring, and Mo vs. Co matrix.',
+    presenter: 'Alok Yadav',
+    rollNo: '26098',
+    course: 'First Year MBBS (Biochemistry)',
+    password: 'guitar333',
+    scenes: COBALT_MOLYBDENUM_SCENES,
   },
 ];

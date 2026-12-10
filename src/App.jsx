@@ -15,6 +15,13 @@ import {
   ChloridePathologyScene,
 } from './components/scenes/ChlorideScenes.jsx';
 import {
+  MoCoClassificationScene,
+  MoPhysiologyEnzymesScene,
+  MoDeficiencyToxicityScene,
+  CoVitaminB12Scene,
+  MoCoSummaryMatrixScene,
+} from './components/scenes/CobaltMolybdenumScenes.jsx';
+import {
   SvgChevronLeft,
   SvgChevronRight,
   SvgFullscreen,
@@ -31,6 +38,11 @@ const SCENE_REGISTRY = {
   'chloride-donnan-values': ChlorideDonnanScene,
   'chloride-physiological-functions': ChlorideFunctionsScene,
   'chloride-clinical-pathology': ChloridePathologyScene,
+  'mo-co-classification': MoCoClassificationScene,
+  'mo-physiology-enzymes': MoPhysiologyEnzymesScene,
+  'mo-deficiency-toxicity': MoDeficiencyToxicityScene,
+  'co-vitamin-b12': CoVitaminB12Scene,
+  'mo-co-summary-matrix': MoCoSummaryMatrixScene,
 };
 
 export default function App() {

@@ -7,6 +7,7 @@ import app from '../server.js';
 import worker from '../src/worker.js';
 import { SCENES } from '../src/data/scenes.js';
 import { CHLORIDE_SCENES } from '../src/data/chlorideScenes.js';
+import { COBALT_MOLYBDENUM_SCENES } from '../src/data/cobaltMolybdenumScenes.js';
 import { SEMINARS } from '../src/data/seminars.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -62,7 +63,7 @@ for (const file of sourceFiles) {
 assert.equal(fs.existsSync(path.join(ROOT, 'public/media')), false, 'Expected public/media reel directory to be removed');
 assert.equal(fs.existsSync(path.join(ROOT, 'src/components/VideoTheaterModal.jsx')), false, 'Expected VideoTheaterModal.jsx to be removed');
 
-assert.equal(SEMINARS.length, 2, 'Expected 2 seminars registered in SEMINARS');
+assert.equal(SEMINARS.length, 3, 'Expected 3 seminars registered in SEMINARS');
 assert.equal(SEMINARS[0].number, 1);
 assert.equal(SEMINARS[0].name, 'neuroflowinfinix');
 assert.equal(SEMINARS[0].password, 'sat0001');
@@ -75,6 +76,12 @@ assert.equal(SEMINARS[1].password, 'jay111');
 assert.equal(SEMINARS[1].presenter, 'Jayesh Patil');
 assert.equal(SEMINARS[1].rollNo, '26064');
 
+assert.equal(SEMINARS[2].number, 3);
+assert.equal(SEMINARS[2].name, 'cobalt and molybdenum');
+assert.equal(SEMINARS[2].password, 'guitar333');
+assert.equal(SEMINARS[2].presenter, 'Alok Yadav');
+assert.equal(SEMINARS[2].rollNo, '26098');
+
 assert.equal(SCENES.length, 4, 'Expected 4 spacious slides for Sulfur seminar');
 assert.equal(SCENES.reduce((acc, s) => acc + s.beats.length, 0), 12, 'Expected 12 beats for Sulfur seminar');
 assert.ok(SCENES[0].subtitle.includes('Ujjwal V.V.'));
@@ -84,6 +91,11 @@ assert.equal(CHLORIDE_SCENES.length, 5, 'Expected 5 spacious slides for Chloride
 assert.equal(CHLORIDE_SCENES.reduce((acc, s) => acc + s.beats.length, 0), 15, 'Expected 15 beats for Chloride Metabolism seminar');
 assert.ok(CHLORIDE_SCENES[0].subtitle.includes('Jayesh Patil'));
 assert.ok(CHLORIDE_SCENES[0].subtitle.includes('26064'));
+
+assert.equal(COBALT_MOLYBDENUM_SCENES.length, 5, 'Expected 5 spacious slides for Cobalt & Molybdenum seminar');
+assert.equal(COBALT_MOLYBDENUM_SCENES.reduce((acc, s) => acc + s.beats.length, 0), 15, 'Expected 15 beats for Cobalt & Molybdenum seminar');
+assert.ok(COBALT_MOLYBDENUM_SCENES[0].subtitle.includes('Alok Yadav'));
+assert.ok(COBALT_MOLYBDENUM_SCENES[0].subtitle.includes('26098'));
 
 function verifySceneSvgFile(relPath, expectedCount) {
   const scenesSrc = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
@@ -120,6 +132,7 @@ function verifySceneSvgFile(relPath, expectedCount) {
 
 verifySceneSvgFile('src/components/scenes/BiochemScenes.jsx', 4);
 verifySceneSvgFile('src/components/scenes/ChlorideScenes.jsx', 5);
+verifySceneSvgFile('src/components/scenes/CobaltMolybdenumScenes.jsx', 5);
 
 assert.ok(fs.existsSync(path.join(ROOT, 'wrangler.jsonc')), 'Expected wrangler.jsonc for Cloudflare Workers');
 const workerHealthRes = await worker.fetch(new Request('https://example.workers.dev/api/health'), {
@@ -151,4 +164,4 @@ try {
   await new Promise((resolve) => server.close(resolve));
 }
 
-console.log('All Sulfur & Chloride Biochemistry Seminar checks passed.');
+console.log('All Sulfur, Chloride, and Cobalt & Molybdenum Biochemistry Seminar checks passed.');

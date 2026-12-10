@@ -12,6 +12,10 @@ Interactive seminar directory and click-through presentation app built with Reac
    - **Presenter:** Jayesh Patil (Roll No. 26064, First Year MBBS)
    - **Format:** 5 spacious slides (15 animated beats) covering NaCl dietary sources & renal conservation (`5-10 g/d`, `~110 mEq/L` threshold), passive channels / CFTR / ORS coupled reabsorption, Plasma (`96-106 mEq/L`) vs. CSF (`~125 mEq/L`) Gibbs-Donnan equilibrium, Chloride shift (Hamburger effect) & gastric HCl (`pH 0.8`), and hyperchloremia / hypochloremia / urine `Cl-` diagnostics.
 
+3. **cobalt and molybdenum** — *Cobalt & Molybdenum: Trace Elements, B12 Corrin & Clinical Pathology*
+   - **Presenter:** Alok Yadav (Roll No. 26098, First Year MBBS)
+   - **Format:** 5 spacious slides (15 animated beats) covering micromineral classification (`< 100 mg/day`), Mo intake (`100 ug/day`) & molybdoprotein pterin complex (`Xanthine` & `Aldehyde oxidase`), Mo deficiency vs. molybdenosis (`Cu` + `Cysteine` management), Vitamin B12 Corrin ring (`4% Co`, 5th/6th valencies, erythropoietin & polycythemia), and Mo vs. Co comparison matrix.
+
 ## Controls
 
 - **Portal:** Select a numbered seminar option, enter its seminar password, and click **Start**
