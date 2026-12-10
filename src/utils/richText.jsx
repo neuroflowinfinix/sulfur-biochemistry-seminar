@@ -81,7 +81,7 @@ export function DiagramCallout({
   active = false,
 }) {
   return (
-    <foreignObject x={x} y={y} width={w} height={h} style={{ overflow: 'visible' }}>
+    <foreignObject x={x} y={y} width={w} height={h} style={{ overflow: 'hidden' }}>
       <div
         xmlns="http://www.w3.org/1999/xhtml"
         className={`diagram-callout ${active ? 'is-active' : ''}`}

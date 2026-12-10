@@ -72,6 +72,38 @@ assert.equal(totalBeats, 12, 'Expected 12 structured animation beats across the 
 assert.ok(SCENES[0].subtitle.includes('Ujjwal V.V.'), 'Presenter name missing');
 assert.ok(SCENES[0].subtitle.includes('26025'), 'Roll No missing');
 
+// Verify all 4 slide SVGs avoid transform+animation collisions and callout overlaps on PC screens
+const scenesSrc = fs.readFileSync(path.join(ROOT, 'src/components/scenes/BiochemScenes.jsx'), 'utf8');
+assert.equal(
+  /<g[^>]*transform=[^>]*className=["'][^"']*(svg-|beat-stage)/.test(scenesSrc) ||
+    /<g[^>]*className=["'][^"']*(svg-|beat-stage)[^>]*transform=/.test(scenesSrc),
+  false,
+  'Found <g> combining transform attribute with CSS animated className'
+);
+const viewBoxMatches = scenesSrc.match(/viewBox="0 0 1440 700"/g) || [];
+assert.equal(viewBoxMatches.length, 4, 'Expected 4 full-screen 1440x700 slide SVGs');
+
+const sceneBlocks = scenesSrc.split(/export function /).slice(1);
+assert.equal(sceneBlocks.length, 4, 'Expected 4 exported scene components');
+for (const block of sceneBlocks) {
+  const calloutBoxes = [];
+  const calloutRe = /<DiagramCallout[\s\S]*?x=\{(\d+)\}[\s\S]*?y=\{(\d+)\}[\s\S]*?w=\{(\d+)\}[\s\S]*?h=\{(\d+)\}/g;
+  let m;
+  while ((m = calloutRe.exec(block)) !== null) {
+    calloutBoxes.push({ x: Number(m[1]), y: Number(m[2]), w: Number(m[3]), h: Number(m[4]) });
+  }
+  assert.equal(calloutBoxes.length, 3, 'Expected 3 DiagramCallouts per slide');
+  for (let i = 0; i < calloutBoxes.length; i++) {
+    const box = calloutBoxes[i];
+    assert.ok(box.x >= 800 && box.x + box.w <= 1400, `Callout horizontal bounds invalid: ${JSON.stringify(box)}`);
+    assert.ok(box.y >= 24 && box.y + box.h <= 676, `Callout vertical bounds invalid: ${JSON.stringify(box)}`);
+    if (i > 0) {
+      const prev = calloutBoxes[i - 1];
+      assert.ok(box.y - (prev.y + prev.h) >= 20, `Callouts overlap or lack spacing: ${JSON.stringify(prev)} vs ${JSON.stringify(box)}`);
+    }
+  }
+}
+
 assert.ok(fs.existsSync(path.join(ROOT, 'wrangler.jsonc')), 'Expected wrangler.jsonc for Cloudflare Workers');
 const workerHealthRes = await worker.fetch(new Request('https://example.workers.dev/api/health'), {
   ASSETS: { fetch: () => new Response('ok') },

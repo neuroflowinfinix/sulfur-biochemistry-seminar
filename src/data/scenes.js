@@ -10,17 +10,17 @@ export const SCENES = [
       {
         title: 'Disulfide Bridges (-S-S-) in Insulin & IgG',
         body: 'Oxidized [[gold|**-SH thiol pairs**]] (*2 R-SH -> R-S-S-R*) lock [[blue|**Insulin (51 aa)**]] (*A6-A11, A7-B7, A20-B19*) and [[purple|__IgG Heavy/Light hinge chains__]].',
-        camera: 'scale(1.02) translate3d(1%, 1%, 0)',
+        camera: 'scale(1)',
       },
       {
         title: 'Cysteine-Rich Alpha-Keratin (Hair & Nails)',
         body: '[[gold|**Alpha-Keratin**]] in *hair cortex (~14% Cys)* and *nail plates* forms dense [[blue|**-S-S- covalent rungs**]]—yielding __high tensile strength & insolubility__.',
-        camera: 'scale(1.03) translate3d(0%, 0%, 0)',
+        camera: 'scale(1)',
       },
       {
         title: 'Chondroitin Sulfates (Cartilage & Bone)',
         body: 'Negatively charged [[gold|**SO4(2-) groups**]] on [[green|**Chondroitin-4/6-sulfate**]] trap *H2O hydration shells* for __elastic weight-bearing shock absorption__.',
-        camera: 'scale(1.02) translate3d(-1%, -1%, 0)',
+        camera: 'scale(1)',
       },
     ],
   },
@@ -35,17 +35,17 @@ export const SCENES = [
       {
         title: 'Nucleophilic -SH Enzyme Active Sites',
         body: 'Critical metabolic enzymes require free [[gold|**-SH sulfhydryl groups**]] inside the *catalytic pocket* to [[green|__bind substrates at 100% velocity__]].',
-        camera: 'scale(1.02) translate3d(1%, 1%, 0)',
+        camera: 'scale(1)',
       },
       {
         title: 'Heavy-Metal & Oxidative Enzyme Inhibition',
         body: '[[red|**Hg++ and Pb++**]] or oxidation bind catalytic [[gold|*-SH pockets*]] into *mercaptides (-S-Hg-S-)*, immediately __blocking substrate turnover__.',
-        camera: 'scale(1.03) translate3d(1%, -1%, 0)',
+        camera: 'scale(1)',
       },
       {
         title: 'Glutathione (GSH) Antioxidant Cycle',
         body: '[[green|**Glu-Cys(-SH)-Gly (GSH)**]] neutralizes peroxides (*2 GSH + H2O2 -> GSSG + 2 H2O*) and regenerates via [[purple|__Glutathione Reductase (NADPH)__]].',
-        camera: 'scale(1.02) translate3d(-1%, -1%, 0)',
+        camera: 'scale(1)',
       },
     ],
   },
@@ -60,17 +60,17 @@ export const SCENES = [
       {
         title: 'Thiamine (B1 / TPP) & Biotin (B7) S-Rings',
         body: '[[blue|**Thiamine (TPP)**]] carries a *thiazole S-ring* for pyruvate decarboxylation; [[green|**Biotin (B7)**]] carries a __thiophene S-ring__ for CO2 carboxylation.',
-        camera: 'scale(1.02) translate3d(1%, 1%, 0)',
+        camera: 'scale(1)',
       },
       {
         title: 'Lipoic Acid & Pantothenic Acid (CoA-SH)',
         body: '[[purple|**Lipoic acid**]] swings a redox *dithiolane -S-S- arm* (*PDH/KGDH*), while [[gold|**CoA-SH**]] forms __high-energy acyl~S-CoA thioesters__.',
-        camera: 'scale(1.03) translate3d(0%, 0%, 0)',
+        camera: 'scale(1)',
       },
       {
         title: 'SAM: Universal Methyl (-CH3) Donor',
         body: '[[gold|**L-Methionine + ATP -> SAM**]] (*MAT*) donates reactive [[green|**-CH3 groups**]] for *DNA methylation, Epinephrine, Creatine & Lecithin* synthesis.',
-        camera: 'scale(1.02) translate3d(-1%, -1%, 0)',
+        camera: 'scale(1)',
       },
     ],
   },
@@ -85,17 +85,17 @@ export const SCENES = [
       {
         title: 'Two-Step Sulfate Activation (ATP -> APS -> PAPS)',
         body: '[[gold|**ATP + SO4(2-)**]] converts via *ATP Sulfurylase* to *APS*, then *APS Kinase* forms [[gold|__PAPS — the sole active sulfate donor__]].',
-        camera: 'scale(1.02) translate3d(1%, 1%, 0)',
+        camera: 'scale(1)',
       },
       {
         title: 'GAG Matrix & Steroid Hormone Sulfation',
         body: 'Sulfotransferases transfer [[blue|**SO4(2-) exclusively from PAPS**]] onto *Chondroitin / Heparan GAGs* and [[purple|__steroid hormone conjugates__]].',
-        camera: 'scale(1.03) translate3d(0%, 0%, 0)',
+        camera: 'scale(1)',
       },
       {
         title: 'Hepatic Detoxification of Phenols & Indoles',
         body: 'Hepatic [[green|**PAPS sulfoconjugation**]] converts toxic gut *phenols & indoles* into hydrophilic [[green|__Indoxyl Sulfate__]] for safe renal clearance.',
-        camera: 'scale(1.02) translate3d(-1%, -1%, 0)',
+        camera: 'scale(1)',
       },
     ],
   },
