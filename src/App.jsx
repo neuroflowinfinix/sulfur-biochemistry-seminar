@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { SEMINARS } from './data/seminars.js';
 import SeminarPortal from './components/SeminarPortal.jsx';
+import SlideOverviewModal from './components/SlideOverviewModal.jsx';
+import ShortcutsModal from './components/ShortcutsModal.jsx';
 import {
   StructuralArchitectureScene,
   CatalysisRedoxScene,
@@ -31,6 +33,8 @@ import {
   SvgChevronLeft,
   SvgChevronRight,
   SvgFullscreen,
+  SvgGrid,
+  SvgHelp,
   SvgHome,
 } from './components/Icons.jsx';
 
@@ -61,16 +65,16 @@ export default function App() {
   const [beatIndex, setBeatIndex] = useState(0);
   const [outgoingSlide, setOutgoingSlide] = useState(null);
   const [glideDirection, setGlideDirection] = useState('forward');
+  const [showOverview, setShowOverview] = useState(false);
+  const [showShortcuts, setShowShortcuts] = useState(false);
   const viewportRef = useRef(null);
   const glideTimerRef = useRef(null);
 
   const scenes = activeSeminar?.scenes || SEMINARS[0].scenes;
   const currentScene = scenes[actIndex] || scenes[0];
 
-  const totalBeats = scenes.reduce((acc, s) => acc + s.beats.length, 0);
-  const completedBeats =
-    scenes.slice(0, actIndex).reduce((acc, s) => acc + s.beats.length, 0) + beatIndex + 1;
-  const progressPercent = (completedBeats / totalBeats) * 100;
+  const isAtStart = actIndex === 0 && beatIndex === 0;
+  const isAtEnd = actIndex === scenes.length - 1 && beatIndex === currentScene.beats.length - 1;
 
   const goToAct = useCallback(
     (nextAct, nextBeat = 0) => {
@@ -88,7 +92,7 @@ export default function App() {
       if (glideTimerRef.current) clearTimeout(glideTimerRef.current);
       glideTimerRef.current = setTimeout(() => {
         setOutgoingSlide(null);
-      }, 620);
+      }, 540);
     },
     [actIndex, beatIndex, scenes.length]
   );
@@ -96,28 +100,85 @@ export default function App() {
   useEffect(() => () => clearTimeout(glideTimerRef.current), []);
 
   const stepForward = useCallback(() => {
-    if (!activeSeminar) return;
+    if (!activeSeminar || showOverview || showShortcuts) return;
     if (beatIndex < currentScene.beats.length - 1) {
       setBeatIndex((b) => b + 1);
     } else if (actIndex < scenes.length - 1) {
       goToAct(actIndex + 1, 0);
     }
-  }, [activeSeminar, actIndex, beatIndex, currentScene.beats.length, goToAct, scenes.length]);
+  }, [activeSeminar, actIndex, beatIndex, currentScene.beats.length, goToAct, scenes.length, showOverview, showShortcuts]);
 
   const stepBackward = useCallback(() => {
-    if (!activeSeminar) return;
+    if (!activeSeminar || showOverview || showShortcuts) return;
     if (beatIndex > 0) {
       setBeatIndex((b) => b - 1);
     } else if (actIndex > 0) {
       const prevAct = actIndex - 1;
       goToAct(prevAct, scenes[prevAct].beats.length - 1);
     }
-  }, [activeSeminar, actIndex, beatIndex, goToAct, scenes]);
+  }, [activeSeminar, actIndex, beatIndex, goToAct, scenes, showOverview, showShortcuts]);
+
+  const toggleFullscreen = useCallback((e) => {
+    e?.stopPropagation?.();
+    if (!document.fullscreenElement) {
+      viewportRef.current?.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }, []);
 
   useEffect(() => {
     if (!activeSeminar) return undefined;
     const onKeyDown = (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) {
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        if (showOverview || showShortcuts) {
+          e.preventDefault();
+          setShowOverview(false);
+          setShowShortcuts(false);
+        }
+        return;
+      }
+
+      if (e.key === '?') {
+        e.preventDefault();
+        setShowOverview(false);
+        setShowShortcuts((prev) => !prev);
+        return;
+      }
+
+      if (e.key === 'g' || e.key === 'G' || e.key === 'o' || e.key === 'O') {
+        e.preventDefault();
+        setShowShortcuts(false);
+        setShowOverview((prev) => !prev);
+        return;
+      }
+
+      if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleFullscreen();
+        return;
+      }
+
+      if (showOverview || showShortcuts) return;
+
+      if (e.key === 'Home') {
+        e.preventDefault();
+        goToAct(0, 0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        const lastAct = scenes.length - 1;
+        goToAct(lastAct, scenes[lastAct].beats.length - 1);
+      } else if (
+        e.key === 'ArrowRight' ||
+        e.key === ' ' ||
+        e.key === 'PageDown' ||
+        (e.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A')
+      ) {
         e.preventDefault();
         stepForward();
       } else if (e.key === 'ArrowLeft' || e.key === 'Backspace' || e.key === 'PageUp') {
@@ -127,20 +188,13 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeSeminar, stepForward, stepBackward]);
-
-  const toggleFullscreen = (e) => {
-    e.stopPropagation();
-    if (!document.fullscreenElement) {
-      viewportRef.current?.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
-    }
-  };
+  }, [activeSeminar, goToAct, scenes, showOverview, showShortcuts, stepBackward, stepForward, toggleFullscreen]);
 
   const handleStartSeminar = (seminar) => {
     if (glideTimerRef.current) clearTimeout(glideTimerRef.current);
     setOutgoingSlide(null);
+    setShowOverview(false);
+    setShowShortcuts(false);
     setActIndex(0);
     setBeatIndex(0);
     setActiveSeminar(seminar);
@@ -150,6 +204,8 @@ export default function App() {
     e.stopPropagation();
     if (glideTimerRef.current) clearTimeout(glideTimerRef.current);
     setOutgoingSlide(null);
+    setShowOverview(false);
+    setShowShortcuts(false);
     setActiveSeminar(null);
   };
 
@@ -157,54 +213,12 @@ export default function App() {
     return <SeminarPortal seminars={SEMINARS} onStartSeminar={handleStartSeminar} />;
   }
 
-  const renderSlideLayer = (sceneIdx, bIdx, layerClass, keyVal) => {
+  const renderSlideBody = (sceneIdx, bIdx, layerClass, keyVal) => {
     const scene = scenes[sceneIdx];
     const beatObj = scene.beats[bIdx] || scene.beats[0];
     const Visual = SCENE_REGISTRY[scene.id];
     return (
       <div key={keyVal} className={`stage-layer ${layerClass}`}>
-        <header className="slide-header-stamp">
-          <div className="slide-title-block">
-            <div className="scene-kicker">
-              {scene.actLabel} | {scene.kicker}
-            </div>
-            <h1 className="scene-title">{scene.title}</h1>
-          </div>
-
-          <div className="header-right-meta" onClick={(e) => e.stopPropagation()}>
-            <div className="presenter-stamp">
-              <span>
-                Presenter: <strong>{activeSeminar.presenter}</strong>
-              </span>
-              <span className="presenter-divider" />
-              <span>
-                Roll No: <strong>{activeSeminar.rollNo}</strong>
-              </span>
-              <span className="presenter-divider" />
-              <span>First Year MBBS</span>
-            </div>
-
-            <div className="slide-counter-pill">
-              {sceneIdx + 1}/{scenes.length} • {bIdx + 1}/{scene.beats.length}
-            </div>
-
-            <nav className="corner-dock" aria-label="Presentation Controls">
-              <button type="button" className="dock-btn" onClick={handleReturnToPortal} aria-label="Seminar Directory">
-                <SvgHome />
-              </button>
-              <button type="button" className="dock-btn" onClick={stepBackward} aria-label="Previous Beat">
-                <SvgChevronLeft />
-              </button>
-              <button type="button" className="dock-btn" onClick={stepForward} aria-label="Next Beat">
-                <SvgChevronRight />
-              </button>
-              <button type="button" className="dock-btn" onClick={toggleFullscreen} aria-label="Fullscreen">
-                <SvgFullscreen />
-              </button>
-            </nav>
-          </div>
-        </header>
-
         <section className="explainer-canvas">
           <div
             className="visual-camera-rig"
@@ -223,6 +237,7 @@ export default function App() {
     <div
       ref={viewportRef}
       className="presentation-viewport"
+      data-theme={activeSeminar.theme || 'sulfur'}
       onClick={stepForward}
       onContextMenu={(e) => {
         e.preventDefault();
@@ -230,16 +245,121 @@ export default function App() {
       }}
     >
       <div className="stage-frame">
-        {/* Full-Screen Dual-Layer Cross-Glide Presentation Stage */}
+        {/* Persistent Static Header (Decoupled from Slide Transitions) */}
+        <header className="slide-header-stamp" onClick={(e) => e.stopPropagation()}>
+          <div className="slide-title-block">
+            <div className="scene-kicker">
+              <span className="kicker-act">{currentScene.actLabel}</span>
+              <span className="kicker-sep">|</span>
+              <span className="kicker-detail">{currentScene.kicker}</span>
+            </div>
+            <h1 className="scene-title">{currentScene.title}</h1>
+          </div>
+
+          <div className="header-right-meta">
+            <div className="presenter-stamp">
+              <span>
+                Presenter: <strong>{activeSeminar.presenter}</strong>
+              </span>
+              <span className="presenter-divider" />
+              <span>
+                Roll No: <strong>{activeSeminar.rollNo}</strong>
+              </span>
+              <span className="presenter-divider" />
+              <span>First Year MBBS</span>
+            </div>
+
+            <div className="slide-counter-pill" aria-live="polite">
+              <span>
+                Slide {actIndex + 1}/{scenes.length}
+              </span>
+              <span className="counter-dot" />
+              <span>
+                Beat {beatIndex + 1}/{currentScene.beats.length}
+              </span>
+            </div>
+
+            <nav className="corner-dock" aria-label="Presentation Controls">
+              <button
+                type="button"
+                className="dock-btn"
+                onClick={handleReturnToPortal}
+                aria-label="Seminar Directory"
+                title="Seminar Directory"
+              >
+                <SvgHome />
+              </button>
+              <button
+                type="button"
+                className="dock-btn"
+                onClick={stepBackward}
+                disabled={isAtStart}
+                aria-disabled={isAtStart}
+                aria-label="Previous Beat"
+                title="Previous Beat (Left Arrow)"
+              >
+                <SvgChevronLeft />
+              </button>
+              <button
+                type="button"
+                className="dock-btn"
+                onClick={stepForward}
+                disabled={isAtEnd}
+                aria-disabled={isAtEnd}
+                aria-label="Next Beat"
+                title="Next Beat (Right Arrow / Space)"
+              >
+                <SvgChevronRight />
+              </button>
+              <button
+                type="button"
+                className="dock-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowShortcuts(false);
+                  setShowOverview((prev) => !prev);
+                }}
+                aria-label="Slide Overview Grid"
+                title="Slide Overview (G)"
+              >
+                <SvgGrid />
+              </button>
+              <button
+                type="button"
+                className="dock-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowOverview(false);
+                  setShowShortcuts((prev) => !prev);
+                }}
+                aria-label="Keyboard Shortcuts"
+                title="Keyboard Shortcuts (?)"
+              >
+                <SvgHelp />
+              </button>
+              <button
+                type="button"
+                className="dock-btn"
+                onClick={toggleFullscreen}
+                aria-label="Fullscreen"
+                title="Toggle Fullscreen (F)"
+              >
+                <SvgFullscreen />
+              </button>
+            </nav>
+          </div>
+        </header>
+
+        {/* Cross-Gliding Slide Content Stack */}
         <main className="stage-camera-stack">
           {outgoingSlide &&
-            renderSlideLayer(
+            renderSlideBody(
               outgoingSlide.act,
               outgoingSlide.beat,
               `outgoing-${outgoingSlide.dir}`,
               `out-${outgoingSlide.id}`
             )}
-          {renderSlideLayer(
+          {renderSlideBody(
             actIndex,
             beatIndex,
             outgoingSlide ? `incoming-${glideDirection}` : '',
@@ -247,10 +367,50 @@ export default function App() {
           )}
         </main>
 
-        {/* Whisper-thin Progress Rail */}
-        <div className="slide-progress-rail">
-          <div className="slide-progress-fill" style={{ width: `${progressPercent}%` }} />
-        </div>
+        {/* Interactive Segmented Slide & Beat Progress Dock */}
+        <footer
+          className="segmented-progress-dock"
+          aria-label="Slide Progress Navigation"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {scenes.map((sc, idx) => {
+            const isPast = idx < actIndex;
+            const isCurrent = idx === actIndex;
+            const fillRatio = isPast
+              ? 100
+              : isCurrent
+              ? ((beatIndex + 1) / sc.beats.length) * 100
+              : 0;
+            return (
+              <button
+                key={sc.id}
+                type="button"
+                className={`progress-segment ${isCurrent ? 'is-current' : ''} ${isPast ? 'is-past' : ''}`}
+                onClick={() => goToAct(idx, 0)}
+                aria-label={`Jump to Slide ${idx + 1}: ${sc.title}`}
+              >
+                <span className="segment-tooltip">
+                  0{idx + 1}. {sc.title}
+                </span>
+                <span className="segment-track">
+                  <span className="segment-fill" style={{ width: `${fillRatio}%` }} />
+                </span>
+              </button>
+            );
+          })}
+        </footer>
+
+        {showOverview && (
+          <SlideOverviewModal
+            seminar={activeSeminar}
+            scenes={scenes}
+            activeActIndex={actIndex}
+            onSelectSlide={(targetAct) => goToAct(targetAct, 0)}
+            onClose={() => setShowOverview(false)}
+          />
+        )}
+
+        {showShortcuts && <ShortcutsModal onClose={() => setShowShortcuts(false)} />}
       </div>
     </div>
   );

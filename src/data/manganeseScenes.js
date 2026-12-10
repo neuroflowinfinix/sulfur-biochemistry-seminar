@@ -14,7 +14,7 @@ export const MANGANESE_SCENES = [
       },
       {
         title: 'Mitochondrial TCA Cycle Enzymes (IDH & SDH)',
-        body: '[[purple|**Mn2+**]] is required by [[blue|**Isocitrate Dehydrogenase**]] and [[green|**Succinate Dehydrogenase**]] inside the mitochondrial matrix to sustain aerobic ATP flux.',
+        body: '[[purple|**Mn²⁺**]] is required by [[blue|**Isocitrate Dehydrogenase**]] and [[green|**Succinate Dehydrogenase**]] inside the mitochondrial matrix to sustain aerobic ATP flux.',
         camera: 'scale(1)',
       },
       {
@@ -44,7 +44,7 @@ export const MANGANESE_SCENES = [
       },
       {
         title: 'RNA Polymerase Transcriptional Activity',
-        body: '[[green|**Mn2+**]] is required for [[purple|**RNA polymerase**]] catalytic activity—supporting *mRNA transcription* and protein biosynthesis.',
+        body: '[[green|**Mn²⁺**]] is required for [[purple|**RNA polymerase**]] catalytic activity—supporting *mRNA transcription* and protein biosynthesis.',
         camera: 'scale(1)',
       },
     ],
@@ -59,7 +59,7 @@ export const MANGANESE_SCENES = [
     beats: [
       {
         title: 'Mitochondrial Mn-Dependent Superoxide Dismutase',
-        body: '[[purple|**Mitochondrial Superoxide Dismutase (Mn-SOD)**]] is a *manganese metalloenzyme* converting toxic [[red|**2 O2.-**]] into *H2O2 + O2*.',
+        body: '[[purple|**Mitochondrial Superoxide Dismutase (Mn-SOD)**]] is a *manganese metalloenzyme* converting toxic [[red|**2 O₂•⁻**]] into *H₂O₂ + O₂*.',
         camera: 'scale(1)',
       },
       {

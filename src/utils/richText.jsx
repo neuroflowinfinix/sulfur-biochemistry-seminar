@@ -1,33 +1,52 @@
 import React from 'react';
 
-function renderInlineFormatting(text, colorClass = '') {
+const NON_BREAKING_CHEMICAL_RE =
+  /(-S-S-|Ad-S⁺-CH₃|Glu-Cys\(-SH\)-Gly|-S-Hg-S-|-SH|→\s*PAPS|SO₄²⁻|H₂O₂|O₂•⁻|HCO₃⁻|H₂CO₃|Mn-SOD|CoA-SH|5–10\s*g\/day|5–8\s*g\/day|100\s*µg\/day)/g;
+
+function wrapChemicalTokens(text, keyPrefix) {
+  const segments = text.split(NON_BREAKING_CHEMICAL_RE);
+  return segments.map((seg, i) => {
+    if (!seg) return null;
+    if (i % 2 === 1) {
+      return (
+        <span key={`${keyPrefix}-nw-${i}`} className="rt-nowrap">
+          {seg}
+        </span>
+      );
+    }
+    return <React.Fragment key={`${keyPrefix}-tx-${i}`}>{seg}</React.Fragment>;
+  });
+}
+
+function renderInlineFormatting(text, colorClass = '', keyPrefix = 'il') {
   const tokenRegex = /(\*\*[^*]+\*\*|__[^_]+__|\*[^*]+\*)/g;
   const parts = text.split(tokenRegex);
   return parts.map((part, idx) => {
+    const k = `${keyPrefix}-${idx}`;
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={idx} className={`rt-bold ${colorClass}`}>
-          {renderInlineFormatting(part.slice(2, -2), colorClass)}
+        <strong key={k} className={`rt-bold ${colorClass}`}>
+          {renderInlineFormatting(part.slice(2, -2), colorClass, k)}
         </strong>
       );
     }
     if (part.startsWith('__') && part.endsWith('__')) {
       return (
-        <u key={idx} className={`rt-underline ${colorClass}`}>
-          {renderInlineFormatting(part.slice(2, -2), colorClass)}
-        </u>
+        <span key={k} className={`rt-pill ${colorClass}`}>
+          {renderInlineFormatting(part.slice(2, -2), colorClass, k)}
+        </span>
       );
     }
     if (part.startsWith('*') && part.endsWith('*')) {
       return (
-        <em key={idx} className={`rt-italic ${colorClass}`}>
-          {renderInlineFormatting(part.slice(1, -1), colorClass)}
+        <em key={k} className={`rt-italic ${colorClass}`}>
+          {renderInlineFormatting(part.slice(1, -1), colorClass, k)}
         </em>
       );
     }
     return (
-      <span key={idx} className={colorClass || undefined}>
-        {part}
+      <span key={k} className={colorClass || undefined}>
+        {wrapChemicalTokens(part, k)}
       </span>
     );
   });
@@ -45,14 +64,14 @@ export function renderRichText(raw) {
     if (match.index > lastIdx) {
       nodes.push(
         <React.Fragment key={`t-${keyCounter++}`}>
-          {renderInlineFormatting(raw.slice(lastIdx, match.index))}
+          {renderInlineFormatting(raw.slice(lastIdx, match.index), '', `t-${keyCounter}`)}
         </React.Fragment>
       );
     }
     const colorClass = `rt-${match[1]}`;
     nodes.push(
       <React.Fragment key={`c-${keyCounter++}`}>
-        {renderInlineFormatting(match[2], colorClass)}
+        {renderInlineFormatting(match[2], colorClass, `c-${keyCounter}`)}
       </React.Fragment>
     );
     lastIdx = colorBlockRegex.lastIndex;
@@ -61,40 +80,68 @@ export function renderRichText(raw) {
   if (lastIdx < raw.length) {
     nodes.push(
       <React.Fragment key={`t-${keyCounter++}`}>
-        {renderInlineFormatting(raw.slice(lastIdx))}
+        {renderInlineFormatting(raw.slice(lastIdx), '', `e-${keyCounter}`)}
       </React.Fragment>
     );
   }
   return nodes;
 }
 
-/** Reusable In-Situ Clinical Callout Box rendered beside diagrams via SVG <foreignObject> */
-export function DiagramCallout({
-  x,
-  y,
-  w = 340,
-  h = 155,
+/** Semantic Callout Card paired beside an SVG diagram inside a shared CSS Grid row */
+export function CalloutCard({
   accent = '#0369a1',
   stepLabel,
   title,
   body,
   active = false,
+  compact = false,
 }) {
   return (
-    <foreignObject x={x} y={y} width={w} height={h} style={{ overflow: 'hidden' }}>
-      <div
-        xmlns="http://www.w3.org/1999/xhtml"
-        className={`diagram-callout ${active ? 'is-active' : ''}`}
-        style={{ borderLeftColor: accent }}
-      >
-        <div className="callout-head">
-          <span className="callout-step" style={{ color: accent, background: `${accent}14` }}>
-            {stepLabel}
-          </span>
-          <span className="callout-title">{title}</span>
-        </div>
-        <div className="callout-body">{renderRichText(body)}</div>
+    <article
+      className={`diagram-callout ${active ? 'is-active' : 'is-past'} ${compact ? 'is-compact' : ''}`}
+      style={{ '--callout-accent': accent }}
+    >
+      <div className="callout-head">
+        <span className="callout-step" style={{ color: accent, background: `${accent}16` }}>
+          {stepLabel}
+        </span>
+        <h3 className="callout-title">{title}</h3>
       </div>
-    </foreignObject>
+      <div className="callout-body">{renderRichText(body)}</div>
+    </article>
+  );
+}
+
+/** Shared CSS Grid row pairing a custom SVG panel with a pixel-aligned CalloutCard */
+export function SlideGridRow({
+  visible = true,
+  active = false,
+  accent = '#0369a1',
+  stepLabel,
+  title,
+  body,
+  compact = false,
+  children,
+}) {
+  if (!visible) return null;
+  return (
+    <div className={`slide-grid-row ${active ? 'is-active-row' : 'is-revealed-row'}`}>
+      <div className="slide-diagram-cell">{children}</div>
+      <div className="row-connector-bridge" aria-hidden="true" style={{ '--bridge-color': accent }}>
+        <span className="bridge-dot" />
+        <span className="bridge-line" />
+        <span className="bridge-arrow" />
+      </div>
+      <div className="slide-callout-cell">
+        <CalloutCard
+          accent={accent}
+          stepLabel={stepLabel}
+          title={title}
+          body={body}
+          active={active}
+          compact={compact}
+        />
+      </div>
+    </div>
   );
 }

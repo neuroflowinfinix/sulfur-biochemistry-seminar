@@ -9,7 +9,7 @@ export const SCENES = [
     beats: [
       {
         title: 'Disulfide Bridges (-S-S-) in Insulin & IgG',
-        body: 'Oxidized [[gold|**-SH thiol pairs**]] (*2 R-SH -> R-S-S-R*) lock [[blue|**Insulin (51 aa)**]] (*A6-A11, A7-B7, A20-B19*) and [[purple|__IgG Heavy/Light hinge chains__]].',
+        body: 'Oxidized [[gold|**-SH thiol pairs**]] (*2 R-SH → R-S-S-R*) lock [[blue|**Insulin (51 aa)**]] (*A6-A11, A7-B7, A20-B19*) and [[purple|__IgG Heavy/Light hinge chains__]].',
         camera: 'scale(1)',
       },
       {
@@ -19,7 +19,7 @@ export const SCENES = [
       },
       {
         title: 'Chondroitin Sulfates (Cartilage & Bone)',
-        body: 'Negatively charged [[gold|**SO4(2-) groups**]] on [[green|**Chondroitin-4/6-sulfate**]] trap *H2O hydration shells* for __elastic weight-bearing shock absorption__.',
+        body: 'Negatively charged [[gold|**SO₄²⁻ groups**]] on [[green|**Chondroitin-4/6-sulfate**]] trap *H₂O hydration shells* for __elastic weight-bearing shock absorption__.',
         camera: 'scale(1)',
       },
     ],
@@ -39,12 +39,12 @@ export const SCENES = [
       },
       {
         title: 'Heavy-Metal & Oxidative Enzyme Inhibition',
-        body: '[[red|**Hg++ and Pb++**]] or oxidation bind catalytic [[gold|*-SH pockets*]] into *mercaptides (-S-Hg-S-)*, immediately __blocking substrate turnover__.',
+        body: '[[red|**Hg²⁺ and Pb²⁺**]] or oxidation bind catalytic [[gold|*-SH pockets*]] into *mercaptides (-S-Hg-S-)*, immediately __blocking substrate turnover__.',
         camera: 'scale(1)',
       },
       {
         title: 'Glutathione (GSH) Antioxidant Cycle',
-        body: '[[green|**Glu-Cys(-SH)-Gly (GSH)**]] neutralizes peroxides (*2 GSH + H2O2 -> GSSG + 2 H2O*) and regenerates via [[purple|__Glutathione Reductase (NADPH)__]].',
+        body: '[[green|**Glu-Cys(-SH)-Gly (GSH)**]] neutralizes peroxides (*2 GSH + H₂O₂ → GSSG + 2 H₂O*) and regenerates via [[purple|__Glutathione Reductase (NADPH)__]].',
         camera: 'scale(1)',
       },
     ],
@@ -59,7 +59,7 @@ export const SCENES = [
     beats: [
       {
         title: 'Thiamine (B1 / TPP) & Biotin (B7) S-Rings',
-        body: '[[blue|**Thiamine (TPP)**]] carries a *thiazole S-ring* for pyruvate decarboxylation; [[green|**Biotin (B7)**]] carries a __thiophene S-ring__ for CO2 carboxylation.',
+        body: '[[blue|**Thiamine (TPP)**]] carries a *thiazole S-ring* for pyruvate decarboxylation; [[green|**Biotin (B7)**]] carries a __thiophene S-ring__ for CO₂ carboxylation.',
         camera: 'scale(1)',
       },
       {
@@ -68,8 +68,8 @@ export const SCENES = [
         camera: 'scale(1)',
       },
       {
-        title: 'SAM: Universal Methyl (-CH3) Donor',
-        body: '[[gold|**L-Methionine + ATP -> SAM**]] (*MAT*) donates reactive [[green|**-CH3 groups**]] for *DNA methylation, Epinephrine, Creatine & Lecithin* synthesis.',
+        title: 'SAM: Universal Methyl (-CH₃) Donor',
+        body: '[[gold|**L-Methionine + ATP → SAM**]] (*MAT*) donates reactive [[green|**-CH₃ groups**]] for *DNA methylation, Epinephrine, Creatine & Lecithin* synthesis.',
         camera: 'scale(1)',
       },
     ],
@@ -83,13 +83,13 @@ export const SCENES = [
       'Every biological sulfate esterification—from cartilage GAGs and steroids to hepatic detoxification of phenols and indoles—depends exclusively on PAPS.',
     beats: [
       {
-        title: 'Two-Step Sulfate Activation (ATP -> APS -> PAPS)',
-        body: '[[gold|**ATP + SO4(2-)**]] converts via *ATP Sulfurylase* to *APS*, then *APS Kinase* forms [[gold|__PAPS — the sole active sulfate donor__]].',
+        title: 'Two-Step Sulfate Activation (ATP → APS → PAPS)',
+        body: '[[gold|**ATP + SO₄²⁻**]] converts via *ATP Sulfurylase* to *APS*, then *APS Kinase* forms [[gold|__PAPS — the sole active sulfate donor__]].',
         camera: 'scale(1)',
       },
       {
         title: 'GAG Matrix & Steroid Hormone Sulfation',
-        body: 'Sulfotransferases transfer [[blue|**SO4(2-) exclusively from PAPS**]] onto *Chondroitin / Heparan GAGs* and [[purple|__steroid hormone conjugates__]].',
+        body: 'Sulfotransferases transfer [[blue|**SO₄²⁻ exclusively from PAPS**]] onto *Chondroitin / Heparan GAGs* and [[purple|__steroid hormone conjugates__]].',
         camera: 'scale(1)',
       },
       {

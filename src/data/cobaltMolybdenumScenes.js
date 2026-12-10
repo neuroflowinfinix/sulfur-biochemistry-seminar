@@ -2,7 +2,7 @@ export const COBALT_MOLYBDENUM_SCENES = [
   {
     id: 'mo-co-classification',
     actLabel: 'SLIDE 01 / TRACE ELEMENTS OVERVIEW',
-    kicker: 'MICROMINERALS (< 100 MG/DAY) | ELEMENT 42 (Mo) & ELEMENT 27 (Co)',
+    kicker: 'MICROMINERALS (< 100 mg/day) | ELEMENT 42 (Mo) & ELEMENT 27 (Co)',
     title: 'Essential Trace Elements: Molybdenum & Cobalt',
     subtitle:
       'Presented by Alok Yadav (Roll No. 26098). Classification as microminerals (< 100 mg/day) and their unique hepatic co-factor and Vitamin B12 roles.',
@@ -27,14 +27,14 @@ export const COBALT_MOLYBDENUM_SCENES = [
   {
     id: 'mo-physiology-enzymes',
     actLabel: 'SLIDE 02 / MOLYBDENUM BIOCHEMISTRY',
-    kicker: '100 UG/DAY INTAKE | MOLYBDOPTERIN COMPLEX | XANTHINE & ALDEHYDE OXIDASE',
+    kicker: '100 µg/day INTAKE | MOLYBDOPTERIN COMPLEX | XANTHINE & ALDEHYDE OXIDASE',
     title: 'Molybdenum: Physiology, Pterin Complex & Enzymes',
     subtitle:
       'Molybdenum coordinates sulfur atoms into a substituted pterin complex to power Xanthine oxidase and Aldehyde oxidase electron transfer.',
     beats: [
       {
-        title: 'Dietary Intake (100 ug/day) & Urinary Excretion',
-        body: 'Mean dietary intake is strictly [[green|**100 microgram/day**]], excreted primarily in *urine*—excretion increases with higher [[gold|__protein and cysteine intake__]].',
+        title: 'Dietary Intake (100 µg/day) & Urinary Excretion',
+        body: 'Mean dietary intake is strictly [[green|**100 µg/day**]], excreted primarily in *urine*—excretion increases with higher [[gold|__protein and cysteine intake__]].',
         camera: 'scale(1)',
       },
       {
@@ -44,7 +44,7 @@ export const COBALT_MOLYBDENUM_SCENES = [
       },
       {
         title: 'Xanthine Oxidase & Aldehyde Oxidase Activation',
-        body: 'Integral to [[blue|**Xanthine oxidase**]] and [[purple|**Aldehyde oxidase**]]. In purine degradation, electrons pass [[green|**Substrate -> Mo -> FAD**]], forming *H2O2*.',
+        body: 'Integral to [[blue|**Xanthine oxidase**]] and [[purple|**Aldehyde oxidase**]]. In purine degradation, electrons pass [[green|**Substrate → Mo → FAD**]], forming *H₂O₂*.',
         camera: 'scale(1)',
       },
     ],
@@ -94,7 +94,7 @@ export const COBALT_MOLYBDENUM_SCENES = [
       },
       {
         title: 'Erythropoietin Stimulation & Polycythemia Warning',
-        body: 'Cobalt stimulates [[green|**erythropoietin**]] production (*B12 deficiency -> macrocytic anemia*); prolonged excess in animals causes [[red|__toxic polycythemia__]].',
+        body: 'Cobalt stimulates [[green|**erythropoietin**]] production (*B12 deficiency → macrocytic anemia*); prolonged excess in animals causes [[red|__toxic polycythemia__]].',
         camera: 'scale(1)',
       },
     ],
@@ -109,7 +109,7 @@ export const COBALT_MOLYBDENUM_SCENES = [
     beats: [
       {
         title: 'Sources & Key Structural Coordination',
-        body: '[[green|**Mo**]]: *Cereals (100 ug/day)* -> *Molybdoprotein bound by S*. [[blue|**Co**]]: *Sourced via Vitamin B12* -> *Central atom of the Corrin Ring*.',
+        body: '[[green|**Mo**]]: *Cereals (100 µg/day)* → *Molybdoprotein bound by S*. [[blue|**Co**]]: *Sourced via Vitamin B12* → *Central atom of the Corrin Ring*.',
         camera: 'scale(1)',
       },
       {

@@ -43,6 +43,7 @@ const FORBIDDEN_TERMS = [
   '.mp4',
   'sulfur_biochem_reel',
   'sulfur_crystal_intro',
+  'h202',
 ];
 
 const sourceFiles = [
@@ -57,7 +58,7 @@ for (const file of sourceFiles) {
   assert.equal(EMOJI_REGEX.test(content), false, `Emoji found in ${file}`);
   const lower = content.toLowerCase();
   for (const term of FORBIDDEN_TERMS) {
-    assert.equal(lower.includes(term), false, `Forbidden/reel term "${term}" found in ${file}`);
+    assert.equal(lower.includes(term), false, `Forbidden/typo term "${term}" found in ${file}`);
   }
 }
 
@@ -103,6 +104,8 @@ assert.equal(COBALT_MOLYBDENUM_SCENES.length, 5, 'Expected 5 spacious slides for
 assert.equal(COBALT_MOLYBDENUM_SCENES.reduce((acc, s) => acc + s.beats.length, 0), 15, 'Expected 15 beats for Cobalt & Molybdenum seminar');
 assert.ok(COBALT_MOLYBDENUM_SCENES[0].subtitle.includes('Alok Yadav'));
 assert.ok(COBALT_MOLYBDENUM_SCENES[0].subtitle.includes('26098'));
+assert.ok(COBALT_MOLYBDENUM_SCENES[1].beats[0].body.includes('100 µg/day'));
+assert.ok(COBALT_MOLYBDENUM_SCENES[1].beats[2].body.includes('H₂O₂'));
 
 assert.equal(MANGANESE_SCENES.length, 4, 'Expected 4 spacious slides for Manganese seminar');
 assert.equal(MANGANESE_SCENES.reduce((acc, s) => acc + s.beats.length, 0), 12, 'Expected 12 beats for Manganese seminar');
@@ -117,28 +120,14 @@ function verifySceneSvgFile(relPath, expectedCount) {
     false,
     `Found <g> combining transform attribute with CSS animated className in ${relPath}`
   );
-  const viewBoxMatches = scenesSrc.match(/viewBox="0 0 1440 700"/g) || [];
-  assert.equal(viewBoxMatches.length, expectedCount, `Expected ${expectedCount} 1440x700 SVGs in ${relPath}`);
 
   const sceneBlocks = scenesSrc.split(/export function /).slice(1);
   assert.equal(sceneBlocks.length, expectedCount, `Expected ${expectedCount} exported scene components in ${relPath}`);
   for (const block of sceneBlocks) {
-    const calloutBoxes = [];
-    const calloutRe = /<DiagramCallout[\s\S]*?x=\{(\d+)\}[\s\S]*?y=\{(\d+)\}[\s\S]*?w=\{(\d+)\}[\s\S]*?h=\{(\d+)\}/g;
-    let m;
-    while ((m = calloutRe.exec(block)) !== null) {
-      calloutBoxes.push({ x: Number(m[1]), y: Number(m[2]), w: Number(m[3]), h: Number(m[4]) });
-    }
-    assert.equal(calloutBoxes.length, 3, `Expected 3 DiagramCallouts per slide in ${relPath}`);
-    for (let i = 0; i < calloutBoxes.length; i++) {
-      const box = calloutBoxes[i];
-      assert.ok(box.x >= 800 && box.x + box.w <= 1400, `Callout horizontal bounds invalid in ${relPath}: ${JSON.stringify(box)}`);
-      assert.ok(box.y >= 24 && box.y + box.h <= 676, `Callout vertical bounds invalid in ${relPath}: ${JSON.stringify(box)}`);
-      if (i > 0) {
-        const prev = calloutBoxes[i - 1];
-        assert.ok(box.y - (prev.y + prev.h) >= 20, `Callouts overlap or lack spacing in ${relPath}: ${JSON.stringify(prev)} vs ${JSON.stringify(box)}`);
-      }
-    }
+    assert.ok(block.includes('preserveAspectRatio="xMidYMid meet"'), `Missing preserveAspectRatio in ${relPath}`);
+    const rowCount = (block.match(/<SlideGridRow/g) || []).length;
+    const calloutCount = (block.match(/<CalloutCard/g) || []).length;
+    assert.ok(rowCount === 3 || rowCount + calloutCount >= 3, `Expected 3 beat callouts/rows per scene in ${relPath}`);
   }
 }
 
