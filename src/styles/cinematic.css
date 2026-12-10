@@ -23,6 +23,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 html,
 body,
 #root {
@@ -413,33 +419,6 @@ button:focus:not(:focus-visible),
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Modal & Action Buttons */
-.hud-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 13px;
-  border-radius: 8px;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  background: #ffffff;
-  color: var(--text-main);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.hud-btn:hover {
-  border-color: var(--cyan-flow);
-  color: var(--cyan-flow);
-}
-
-.hud-btn.accent {
-  background: #fffbeb;
-  border-color: rgba(180, 83, 9, 0.35);
-  color: #92400e;
-}
-
 /* SVG Animations */
 @keyframes spinSlow {
   from { transform: rotate(0deg); }
@@ -689,79 +668,292 @@ button:focus:not(:focus-visible),
   animation: deflectBounce 2.1s ease-in-out infinite;
 }
 
-/* Video Modal Overlay */
-.overlay-backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 60;
-  background: rgba(241, 245, 249, 0.86);
-  backdrop-filter: blur(12px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 26px;
+/* Seminar Directory Portal & Password Gate */
+.presentation-viewport.portal-mode {
+  cursor: default;
+  overflow-y: auto;
 }
 
-.overlay-panel {
-  width: min(980px, 94%);
-  max-height: 88%;
-  background: #ffffff;
-  border: 1.5px solid rgba(15, 23, 42, 0.14);
-  border-radius: 14px;
-  padding: 20px 24px;
-  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.16);
+.portal-shell {
+  width: 100%;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  overflow-y: auto;
-  color: var(--text-main);
 }
 
-.overlay-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
-  padding-bottom: 10px;
-}
-
-.video-layout {
+.portal-main {
+  flex: 1;
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 36px 28px 48px;
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
-  gap: 16px;
+  grid-template-columns: 1.3fr 0.95fr;
+  gap: 28px;
   align-items: start;
 }
 
-.video-player {
-  width: 100%;
-  border-radius: 10px;
-  border: 1.5px solid rgba(3, 105, 161, 0.28);
-  background: #0f172a;
+.portal-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--cyan-flow);
+  margin-bottom: 14px;
 }
 
-.video-cue-list {
+.seminar-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  max-height: 360px;
-  overflow-y: auto;
+  gap: 14px;
 }
 
-.cue-btn {
+.seminar-option-card {
+  width: 100%;
   text-align: left;
-  padding: 8px 11px;
-  border-radius: 8px;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  background: #f8fafc;
-  color: var(--text-secondary);
-  font-size: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 2px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.cue-btn:hover,
-.cue-btn.active {
-  border-color: var(--cyan-flow);
-  background: #e0f2fe;
+.seminar-option-card:hover {
+  border-color: var(--cyan-bright);
+  transform: translateY(-2px);
+}
+
+.seminar-option-card.is-selected {
+  border-color: var(--sulfur-bright);
+  box-shadow:
+    0 16px 36px rgba(180, 83, 9, 0.14),
+    0 0 0 2px rgba(217, 119, 6, 0.22);
+}
+
+.seminar-number-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f59e0b, #b45309);
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.seminar-option-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.seminar-option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.seminar-option-name {
+  font-family: 'Outfit', 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
   color: var(--text-main);
+}
+
+.seminar-lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #fffbeb;
+  border: 1px solid rgba(180, 83, 9, 0.28);
+  color: var(--sulfur-gold);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.seminar-option-topic {
+  margin-top: 4px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--cyan-flow);
+}
+
+.seminar-option-desc {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.seminar-option-meta {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seminar-option-meta span {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.portal-password-panel {
+  position: sticky;
+  top: 24px;
+}
+
+.password-card {
+  padding: 26px 26px 28px;
+  border-radius: 18px;
+  border: 2px solid rgba(3, 105, 161, 0.22);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.1);
+}
+
+.password-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: var(--cyan-flow);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.password-card-title {
+  margin-top: 14px;
+  font-family: 'Outfit', 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.password-card-subtitle {
+  margin-top: 4px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.password-form {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.password-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.password-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.password-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid rgba(15, 23, 42, 0.16);
+  background: #f8fafc;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.password-input:focus {
+  border-color: var(--cyan-bright);
+  background: #ffffff;
+}
+
+.password-input.has-error {
+  border-color: var(--coral-alert);
+  background: #fff1f2;
+}
+
+.password-toggle-btn {
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.password-error {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #fff1f2;
+  border: 1px solid rgba(190, 18, 60, 0.28);
+  color: var(--coral-alert);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.password-submit-btn {
+  margin-top: 4px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(3, 105, 161, 0.24);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.password-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(3, 105, 161, 0.3);
+}
+
+@media (max-width: 900px) {
+  .portal-main {
+    grid-template-columns: 1fr;
+    padding: 22px 16px 36px;
+  }
+
+  .presenter-stamp {
+    display: none;
+  }
 }

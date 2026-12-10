@@ -1,70 +1,46 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { SCENES } from './data/scenes.js';
+import { SEMINARS } from './data/seminars.js';
+import SeminarPortal from './components/SeminarPortal.jsx';
 import {
-  Element16Scene,
-  OrganicSourcesScene,
-  InorganicExclusionScene,
-  DisulfideInsulinScene,
-  ImmunoglobulinScene,
-} from './components/scenes/ScenesPartA.jsx';
-import {
-  ChondroitinScene,
-  KeratinScene,
-  ThiolActiveSiteScene,
-  GlutathioneRedoxScene,
-  BCoenzymesScene,
-} from './components/scenes/ScenesPartB.jsx';
-import {
-  SamCycleScene,
-  PapsDetoxScene,
-  ExcretionFlowScene,
-  DiagnosticLabScene,
-  SynthesisTheaterScene,
-} from './components/scenes/ScenesPartC.jsx';
-import VideoTheaterModal from './components/VideoTheaterModal.jsx';
+  StructuralArchitectureScene,
+  CatalysisRedoxScene,
+  CoenzymesSamScene,
+  PapsSulfoconjugationScene,
+} from './components/scenes/BiochemScenes.jsx';
 import {
   SvgChevronLeft,
   SvgChevronRight,
   SvgFullscreen,
+  SvgHome,
 } from './components/Icons.jsx';
 
 const SCENE_COMPONENTS = [
-  Element16Scene,
-  OrganicSourcesScene,
-  InorganicExclusionScene,
-  DisulfideInsulinScene,
-  ImmunoglobulinScene,
-  ChondroitinScene,
-  KeratinScene,
-  ThiolActiveSiteScene,
-  GlutathioneRedoxScene,
-  BCoenzymesScene,
-  SamCycleScene,
-  PapsDetoxScene,
-  ExcretionFlowScene,
-  DiagnosticLabScene,
-  SynthesisTheaterScene,
+  StructuralArchitectureScene,
+  CatalysisRedoxScene,
+  CoenzymesSamScene,
+  PapsSulfoconjugationScene,
 ];
 
 export default function App() {
+  const [activeSeminar, setActiveSeminar] = useState(null);
   const [actIndex, setActIndex] = useState(0);
   const [beatIndex, setBeatIndex] = useState(0);
   const [outgoingSlide, setOutgoingSlide] = useState(null);
   const [glideDirection, setGlideDirection] = useState('forward');
-  const [videoCueModal, setVideoCueModal] = useState(null);
   const viewportRef = useRef(null);
   const glideTimerRef = useRef(null);
 
-  const currentScene = SCENES[actIndex];
+  const scenes = activeSeminar?.scenes || SEMINARS[0].scenes;
+  const currentScene = scenes[actIndex] || scenes[0];
 
-  const totalBeats = SCENES.reduce((acc, s) => acc + s.beats.length, 0);
+  const totalBeats = scenes.reduce((acc, s) => acc + s.beats.length, 0);
   const completedBeats =
-    SCENES.slice(0, actIndex).reduce((acc, s) => acc + s.beats.length, 0) + beatIndex + 1;
+    scenes.slice(0, actIndex).reduce((acc, s) => acc + s.beats.length, 0) + beatIndex + 1;
   const progressPercent = (completedBeats / totalBeats) * 100;
 
   const goToAct = useCallback(
     (nextAct, nextBeat = 0) => {
-      const bounded = Math.max(0, Math.min(SCENES.length - 1, nextAct));
+      const bounded = Math.max(0, Math.min(scenes.length - 1, nextAct));
       if (bounded === actIndex) {
         setBeatIndex(nextBeat);
         return;
@@ -80,36 +56,33 @@ export default function App() {
         setOutgoingSlide(null);
       }, 620);
     },
-    [actIndex, beatIndex]
+    [actIndex, beatIndex, scenes.length]
   );
 
   useEffect(() => () => clearTimeout(glideTimerRef.current), []);
 
   const stepForward = useCallback(() => {
-    if (videoCueModal) return;
+    if (!activeSeminar) return;
     if (beatIndex < currentScene.beats.length - 1) {
       setBeatIndex((b) => b + 1);
-    } else if (actIndex < SCENES.length - 1) {
+    } else if (actIndex < scenes.length - 1) {
       goToAct(actIndex + 1, 0);
     }
-  }, [actIndex, beatIndex, currentScene.beats.length, goToAct, videoCueModal]);
+  }, [activeSeminar, actIndex, beatIndex, currentScene.beats.length, goToAct, scenes.length]);
 
   const stepBackward = useCallback(() => {
-    if (videoCueModal) return;
+    if (!activeSeminar) return;
     if (beatIndex > 0) {
       setBeatIndex((b) => b - 1);
     } else if (actIndex > 0) {
       const prevAct = actIndex - 1;
-      goToAct(prevAct, SCENES[prevAct].beats.length - 1);
+      goToAct(prevAct, scenes[prevAct].beats.length - 1);
     }
-  }, [actIndex, beatIndex, goToAct, videoCueModal]);
+  }, [activeSeminar, actIndex, beatIndex, goToAct, scenes]);
 
   useEffect(() => {
+    if (!activeSeminar) return undefined;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setVideoCueModal(null);
-        return;
-      }
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown') {
         e.preventDefault();
         stepForward();
@@ -120,7 +93,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [stepForward, stepBackward]);
+  }, [activeSeminar, stepForward, stepBackward]);
 
   const toggleFullscreen = (e) => {
     e.stopPropagation();
@@ -131,8 +104,27 @@ export default function App() {
     }
   };
 
+  const handleStartSeminar = (seminar) => {
+    if (glideTimerRef.current) clearTimeout(glideTimerRef.current);
+    setOutgoingSlide(null);
+    setActIndex(0);
+    setBeatIndex(0);
+    setActiveSeminar(seminar);
+  };
+
+  const handleReturnToPortal = (e) => {
+    e.stopPropagation();
+    if (glideTimerRef.current) clearTimeout(glideTimerRef.current);
+    setOutgoingSlide(null);
+    setActiveSeminar(null);
+  };
+
+  if (!activeSeminar) {
+    return <SeminarPortal seminars={SEMINARS} onStartSeminar={handleStartSeminar} />;
+  }
+
   const renderSlideLayer = (sceneIdx, bIdx, layerClass, keyVal) => {
-    const scene = SCENES[sceneIdx];
+    const scene = scenes[sceneIdx];
     const beatObj = scene.beats[bIdx] || scene.beats[0];
     const Visual = SCENE_COMPONENTS[sceneIdx];
     return (
@@ -148,21 +140,24 @@ export default function App() {
           <div className="header-right-meta" onClick={(e) => e.stopPropagation()}>
             <div className="presenter-stamp">
               <span>
-                Presenter: <strong>Ujjwal V.V.</strong>
+                Presenter: <strong>{activeSeminar.presenter}</strong>
               </span>
               <span className="presenter-divider" />
               <span>
-                Roll No: <strong>26025</strong>
+                Roll No: <strong>{activeSeminar.rollNo}</strong>
               </span>
               <span className="presenter-divider" />
               <span>First Year MBBS</span>
             </div>
 
             <div className="slide-counter-pill">
-              {sceneIdx + 1}/{SCENES.length} • {bIdx + 1}/{scene.beats.length}
+              {sceneIdx + 1}/{scenes.length} • {bIdx + 1}/{scene.beats.length}
             </div>
 
             <nav className="corner-dock" aria-label="Presentation Controls">
+              <button type="button" className="dock-btn" onClick={handleReturnToPortal} aria-label="Seminar Directory">
+                <SvgHome />
+              </button>
               <button type="button" className="dock-btn" onClick={stepBackward} aria-label="Previous Beat">
                 <SvgChevronLeft />
               </button>
@@ -183,11 +178,7 @@ export default function App() {
               transform: beatObj?.camera || 'scale(1)',
             }}
           >
-            <Visual
-              beat={bIdx}
-              beats={scene.beats}
-              onOpenVideo={(cueId) => setVideoCueModal(cueId || scene.videoCueId)}
-            />
+            <Visual beat={bIdx} beats={scene.beats} />
           </div>
         </section>
       </div>
@@ -205,7 +196,7 @@ export default function App() {
       }}
     >
       <div className="stage-frame">
-        {/* Full-Screen Dual-Layer Cross-Glide Presentation Stage (No Bottom Box!) */}
+        {/* Full-Screen Dual-Layer Cross-Glide Presentation Stage */}
         <main className="stage-camera-stack">
           {outgoingSlide &&
             renderSlideLayer(
@@ -226,15 +217,6 @@ export default function App() {
         <div className="slide-progress-rail">
           <div className="slide-progress-fill" style={{ width: `${progressPercent}%` }} />
         </div>
-
-        {/* Extracted Biochemical Video Reel Modal */}
-        {videoCueModal && (
-          <VideoTheaterModal
-            initialCueId={videoCueModal}
-            onClose={() => setVideoCueModal(null)}
-            onJumpToAct={(targetAct) => goToAct(targetAct, 0)}
-          />
-        )}
       </div>
     </div>
   );
