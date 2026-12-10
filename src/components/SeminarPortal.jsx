@@ -42,17 +42,19 @@ export default function SeminarPortal({ seminars, onStartSeminar }) {
           </div>
 
           <div className="header-right-meta">
-            <div className="presenter-stamp">
-              <span>
-                Presenter: <strong>Ujjwal V.V.</strong>
-              </span>
-              <span className="presenter-divider" />
-              <span>
-                Roll No: <strong>26025</strong>
-              </span>
-              <span className="presenter-divider" />
-              <span>First Year MBBS</span>
-            </div>
+            {selectedSeminar && (
+              <div className="presenter-stamp">
+                <span>
+                  Presenter: <strong>{selectedSeminar.presenter}</strong>
+                </span>
+                <span className="presenter-divider" />
+                <span>
+                  Roll No: <strong>{selectedSeminar.rollNo}</strong>
+                </span>
+                <span className="presenter-divider" />
+                <span>First Year MBBS</span>
+              </div>
+            )}
           </div>
         </header>
 
@@ -83,9 +85,9 @@ export default function SeminarPortal({ seminars, onStartSeminar }) {
                       <div className="seminar-option-topic">{seminar.topic}</div>
                       <div className="seminar-option-desc">{seminar.description}</div>
                       <div className="seminar-option-meta">
+                        <span>{seminar.presenter} (Roll {seminar.rollNo})</span>
                         <span>{seminar.scenes.length} Slides</span>
-                        <span>{totalBeats} Animated Beats</span>
-                        <span>5 Min Seminar</span>
+                        <span>{totalBeats} Beats</span>
                       </div>
                     </div>
                   </button>
@@ -103,7 +105,9 @@ export default function SeminarPortal({ seminars, onStartSeminar }) {
                 </div>
 
                 <h2 className="password-card-title">{selectedSeminar.name}</h2>
-                <p className="password-card-subtitle">{selectedSeminar.topic}</p>
+                <p className="password-card-subtitle">
+                  {selectedSeminar.topic} — {selectedSeminar.presenter} (Roll No: {selectedSeminar.rollNo}, First Year MBBS)
+                </p>
 
                 <form className="password-form" onSubmit={handleUnlock}>
                   <label htmlFor="seminar-password-input" className="password-label">

@@ -1,23 +1,20 @@
-# Sulfur Biochemical Functions — MBBS Seminar Portal
+# First Year MBBS Biochemistry Seminar Directory
 
-Interactive seminar directory and presentation app built with React, Vite, Express, and custom animated SVGs.
+Interactive seminar directory and click-through presentation app built with React, Vite, Express, and custom animated SVGs for laptop/PC displays.
 
-- **Presenter:** Ujjwal V.V.
-- **Roll No:** 26025
-- **Course:** First Year MBBS (Biochemistry)
+## Registered Seminars
 
-## Seminar Directory
+1. **neuroflowinfinix** — *Sulfur: Biochemical Functions*
+   - **Presenter:** Ujjwal V.V. (Roll No. 26025, First Year MBBS)
+   - **Format:** 4 spacious slides (12 animated beats) covering disulfide bridges (`-S-S-`), alpha-keratin & chondroitin sulfates, `-SH` enzyme catalysis & Glutathione (`GSH`), sulfur co-enzymes & SAM, and PAPS sulfoconjugation.
 
-1. **neuroflowinfinix** — *Sulfur: Biochemical Functions* (Password protected)
-   - 4 spacious slides (12 animated beats total) designed for a 5-minute seminar:
-     1. **Structural Cross-Linking & Connective Matrices:** Disulfide (`-S-S-`) bridges in Human Insulin & IgG, cysteine-rich alpha-keratin in hair & nails, and chondroitin-4/6-sulfate hydration in cartilage & bone.
-     2. **Sulfhydryl Catalysis & Cellular Redox Shield:** Nucleophilic `-SH` enzyme active sites, heavy-metal (`Hg++`, `Pb++`) mercaptide inhibition, and the Glutathione (`GSH <=> GSSG`) peroxide shield.
-     3. **Sulfur Co-Enzymes & Universal Transmethylation:** Thiamine (B1 / TPP), Biotin (B7), Lipoic acid, CoA-SH (`~S-CoA` thioesters), and S-Adenosyl Methionine (SAM) methyl donation.
-     4. **PAPS — Sole Active Sulfate Donor & Detoxification:** Sulfate activation (`ATP -> APS -> PAPS`), GAG & steroid sulfation, and hepatic detoxification of gut phenols & indoles into Indoxyl Sulfate.
+2. **chloride metabolism** — *Chloride (Cl-) Metabolism: Sources, Transport & Clinical Pathology*
+   - **Presenter:** Jayesh Patil (Roll No. 26064, First Year MBBS)
+   - **Format:** 5 spacious slides (15 animated beats) covering NaCl dietary sources & renal conservation (`5-10 g/d`, `~110 mEq/L` threshold), passive channels / CFTR / ORS coupled reabsorption, Plasma (`96-106 mEq/L`) vs. CSF (`~125 mEq/L`) Gibbs-Donnan equilibrium, Chloride shift (Hamburger effect) & gastric HCl (`pH 0.8`), and hyperchloremia / hypochloremia / urine `Cl-` diagnostics.
 
 ## Controls
 
-- **Portal:** Select seminar `1. neuroflowinfinix`, enter the seminar password, and click **Start neuroflowinfinix Seminar**
+- **Portal:** Select a numbered seminar option, enter its seminar password, and click **Start**
 - **Click anywhere on the stage / `Space` / `Right Arrow`:** Advance to next animation beat or next slide
 - **Right-click / `Left Arrow`:** Step backward
 - **Top-right corner dock:** Seminar Directory / Previous / Next / Fullscreen controls
@@ -28,12 +25,6 @@ Interactive seminar directory and presentation app built with React, Vite, Expre
 npm install
 npm run build
 npm start
-```
-
-For hot-reload development:
-
-```bash
-npm run dev
 ```
 
 Run verification suite:

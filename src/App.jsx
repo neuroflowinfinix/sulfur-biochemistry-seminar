@@ -8,18 +8,30 @@ import {
   PapsSulfoconjugationScene,
 } from './components/scenes/BiochemScenes.jsx';
 import {
+  ChlorideBalanceScene,
+  ChlorideTransportScene,
+  ChlorideDonnanScene,
+  ChlorideFunctionsScene,
+  ChloridePathologyScene,
+} from './components/scenes/ChlorideScenes.jsx';
+import {
   SvgChevronLeft,
   SvgChevronRight,
   SvgFullscreen,
   SvgHome,
 } from './components/Icons.jsx';
 
-const SCENE_COMPONENTS = [
-  StructuralArchitectureScene,
-  CatalysisRedoxScene,
-  CoenzymesSamScene,
-  PapsSulfoconjugationScene,
-];
+const SCENE_REGISTRY = {
+  'structural-architecture': StructuralArchitectureScene,
+  'catalysis-redox': CatalysisRedoxScene,
+  'coenzymes-sam': CoenzymesSamScene,
+  'paps-sulfoconjugation': PapsSulfoconjugationScene,
+  'chloride-sources-balance': ChlorideBalanceScene,
+  'chloride-transport-cftr': ChlorideTransportScene,
+  'chloride-donnan-values': ChlorideDonnanScene,
+  'chloride-physiological-functions': ChlorideFunctionsScene,
+  'chloride-clinical-pathology': ChloridePathologyScene,
+};
 
 export default function App() {
   const [activeSeminar, setActiveSeminar] = useState(null);
@@ -126,7 +138,7 @@ export default function App() {
   const renderSlideLayer = (sceneIdx, bIdx, layerClass, keyVal) => {
     const scene = scenes[sceneIdx];
     const beatObj = scene.beats[bIdx] || scene.beats[0];
-    const Visual = SCENE_COMPONENTS[sceneIdx];
+    const Visual = SCENE_REGISTRY[scene.id];
     return (
       <div key={keyVal} className={`stage-layer ${layerClass}`}>
         <header className="slide-header-stamp">
