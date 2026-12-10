@@ -1,6 +1,7 @@
 import { SCENES } from './scenes.js';
 import { CHLORIDE_SCENES } from './chlorideScenes.js';
 import { COBALT_MOLYBDENUM_SCENES } from './cobaltMolybdenumScenes.js';
+import { MANGANESE_SCENES } from './manganeseScenes.js';
 
 export const SEMINARS = [
   {
@@ -41,5 +42,18 @@ export const SEMINARS = [
     course: 'First Year MBBS (Biochemistry)',
     password: 'guitar333',
     scenes: COBALT_MOLYBDENUM_SCENES,
+  },
+  {
+    number: 4,
+    id: 'biochemical-functions-of-manganese',
+    name: 'biochemical functions of manganese',
+    topic: 'Manganese (Mn): Enzymatic Cofactors, Mn-SOD & Biosynthesis',
+    description:
+      '4-slide seminar covering Mn enzyme cofactors (hexokinase, IDH, SDH, arginase), glycosyltransferases & RNA polymerase, mitochondrial Mn-SOD & anti-peroxidation, and hemoglobin & cholesterol synthesis.',
+    presenter: 'Om Thule',
+    rollNo: '26091',
+    course: 'First Year MBBS (Biochemistry)',
+    password: 'om999',
+    scenes: MANGANESE_SCENES,
   },
 ];

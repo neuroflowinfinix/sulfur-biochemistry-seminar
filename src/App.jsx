@@ -22,6 +22,12 @@ import {
   MoCoSummaryMatrixScene,
 } from './components/scenes/CobaltMolybdenumScenes.jsx';
 import {
+  MnMetabolicEnzymesScene,
+  MnMatrixGlycosylScene,
+  MnAntioxidantSodScene,
+  MnBiosynthesisSummaryScene,
+} from './components/scenes/ManganeseScenes.jsx';
+import {
   SvgChevronLeft,
   SvgChevronRight,
   SvgFullscreen,
@@ -43,6 +49,10 @@ const SCENE_REGISTRY = {
   'mo-deficiency-toxicity': MoDeficiencyToxicityScene,
   'co-vitamin-b12': CoVitaminB12Scene,
   'mo-co-summary-matrix': MoCoSummaryMatrixScene,
+  'mn-metabolic-enzymes': MnMetabolicEnzymesScene,
+  'mn-matrix-glycosyl': MnMatrixGlycosylScene,
+  'mn-antioxidant-sod': MnAntioxidantSodScene,
+  'mn-biosynthesis-summary': MnBiosynthesisSummaryScene,
 };
 
 export default function App() {

@@ -16,6 +16,10 @@ Interactive seminar directory and click-through presentation app built with Reac
    - **Presenter:** Alok Yadav (Roll No. 26098, First Year MBBS)
    - **Format:** 5 spacious slides (15 animated beats) covering micromineral classification (`< 100 mg/day`), Mo intake (`100 ug/day`) & molybdoprotein pterin complex (`Xanthine` & `Aldehyde oxidase`), Mo deficiency vs. molybdenosis (`Cu` + `Cysteine` management), Vitamin B12 Corrin ring (`4% Co`, 5th/6th valencies, erythropoietin & polycythemia), and Mo vs. Co comparison matrix.
 
+4. **biochemical functions of manganese** — *Manganese (Mn): Enzymatic Cofactors, Mn-SOD & Biosynthesis*
+   - **Presenter:** Om Thule (Roll No. 26091, First Year MBBS)
+   - **Format:** 4 spacious slides (12 animated beats) covering Mn enzyme cofactors (Hexokinase, Phosphoglucomutase, Pyruvate carboxylase, IDH, SDH, Arginase, Glutamine synthetase, Peptidase), glycosyltransferases (mucopolysaccharides, chondroitin sulfate, glycoproteins), bone/reproduction/CNS & RNA polymerase, mitochondrial Mn-SOD & lipid peroxidation inhibition, and hemoglobin & cholesterol biosynthesis.
+
 ## Controls
 
 - **Portal:** Select a numbered seminar option, enter its seminar password, and click **Start**

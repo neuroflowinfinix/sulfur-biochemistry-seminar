@@ -60,7 +60,9 @@ export default function SeminarPortal({ seminars, onStartSeminar }) {
 
         <main className="portal-main">
           <section className="portal-directory" aria-label="Available Seminars">
-            <div className="portal-section-label">SELECT SEMINAR TOPIC</div>
+            <div className="portal-section-label">
+              SELECT SEMINAR TOPIC ({seminars.length} AVAILABLE — SCROLL LIST)
+            </div>
 
             <div className="seminar-list">
               {seminars.map((seminar) => {
