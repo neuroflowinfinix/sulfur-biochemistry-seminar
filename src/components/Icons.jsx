@@ -91,3 +91,23 @@ export function SvgCheck({ size = 14 }) {
     </svg>
   );
 }
+
+export function SvgCube({ size = 14 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" />
+      <path d="M12 11.5L20 7" />
+      <path d="M12 11.5v10" />
+      <path d="M12 11.5L4 7" />
+    </svg>
+  );
+}
+
+export function SvgRotateCcw({ size = 13 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+      <path d="M3 3v5h5" />
+    </svg>
+  );
+}

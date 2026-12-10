@@ -1,20 +1,19 @@
 import React from 'react';
-import { SlideGridRow } from '../../utils/richText.jsx';
+import SlideStageLayout from '../SlideStageLayout.jsx';
 
 /**
  * Manganese Slide 1: Enzyme Cofactors (Glycolysis, TCA Cycle & Urea/Nitrogen)
  */
-export function MnMetabolicEnzymesScene({ beat, beats }) {
-  return (
-    <div className="slide-rows-stage" data-beats={beat + 1}>
-      <SlideGridRow
-        visible={beat >= 0}
-        active={beat === 0}
-        accent="#047857"
-        stepLabel="01 / CARBOHYDRATES"
-        title={beats[0].title}
-        body={beats[0].body}
-      >
+export function MnMetabolicEnzymesScene({ beat, beats, isOutgoing }) {
+  const stepSpecs = [
+    { stepLabel: '01 / CARBOHYDRATES', accent: '#047857', hudCaption: '3D Mn²⁺ Carbohydrate Kinase Coordination' },
+    { stepLabel: '02 / TCA CYCLE', accent: '#0369a1', hudCaption: '3D Mitochondrial TCA Dehydrogenase Ring' },
+    { stepLabel: '03 / NITROGEN', accent: '#b45309', hudCaption: '3D Urea Cycle & Glutamine Synthetase Catalytic Core' },
+  ];
+
+  const renderSchematic = (b) => {
+    if (b === 0) {
+      return (
         <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
           <defs>
             <linearGradient id="mnTileM1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -64,16 +63,11 @@ export function MnMetabolicEnzymesScene({ beat, beats }) {
             </g>
           ))}
         </svg>
-      </SlideGridRow>
+      );
+    }
 
-      <SlideGridRow
-        visible={beat >= 1}
-        active={beat === 1}
-        accent="#0369a1"
-        stepLabel="02 / TCA CYCLE"
-        title={beats[1].title}
-        body={beats[1].body}
-      >
+    if (b === 1) {
+      return (
         <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
           <rect width="700" height="198" rx="18" fill="#eff6ff" stroke="#0369a1" strokeWidth="2.4" />
           <text x="350" y="28" textAnchor="middle" fill="#0c4a6e" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
@@ -115,90 +109,95 @@ export function MnMetabolicEnzymesScene({ beat, beats }) {
             </text>
           </g>
         </svg>
-      </SlideGridRow>
+      );
+    }
 
-      <SlideGridRow
-        visible={beat >= 2}
-        active={beat === 2}
-        accent="#b45309"
-        stepLabel="03 / NITROGEN"
-        title={beats[2].title}
-        body={beats[2].body}
-      >
-        <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
-          <rect width="700" height="198" rx="18" fill="#fffbeb" stroke="#b45309" strokeWidth="2.4" />
-          <text x="350" y="28" textAnchor="middle" fill="#92400e" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
-            UREA CYCLE &amp; NITROGEN METABOLISM METALLOENZYMES
-          </text>
+    return (
+      <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
+        <rect width="700" height="198" rx="18" fill="#fffbeb" stroke="#b45309" strokeWidth="2.4" />
+        <text x="350" y="28" textAnchor="middle" fill="#92400e" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
+          UREA CYCLE &amp; NITROGEN METABOLISM METALLOENZYMES
+        </text>
 
-          {[
-            {
-              x: 22,
-              title: 'Arginase',
-              badge: 'UREA CYCLE',
-              line1: 'Arginine →',
-              line2: 'Urea + Ornithine',
-              stroke: '#b45309',
-              tc: '#78350f',
-            },
-            {
-              x: 246,
-              title: 'Glutamine Synthetase',
-              badge: 'NH₃ DETOX',
-              line1: 'Glutamate + NH₃ →',
-              line2: 'Glutamine',
-              stroke: '#047857',
-              tc: '#065f46',
-            },
-            {
-              x: 470,
-              title: 'Peptidases',
-              badge: 'PROTEOLYSIS',
-              line1: 'Peptide Bonds →',
-              line2: 'Free Amino Acids',
-              stroke: '#6d28d9',
-              tc: '#5b21b6',
-            },
-          ].map((card) => (
-            <g key={card.title} transform={`translate(${card.x}, 44)`}>
-              <g className="svg-pulse">
-                <rect width="208" height="136" rx="12" fill="#ffffff" stroke={card.stroke} strokeWidth="2.2" />
-                <rect x="26" y="12" width="156" height="22" rx="6" fill={card.stroke} />
-                <text x="104" y="27" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-                  {card.badge}
-                </text>
-                <text x="104" y="58" textAnchor="middle" fill={card.tc} fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
-                  {card.title}
-                </text>
-                <text x="104" y="90" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-                  {card.line1}
-                </text>
-                <text x="104" y="112" textAnchor="middle" fill="#0f172a" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-                  {card.line2}
-                </text>
-              </g>
+        {[
+          {
+            x: 22,
+            title: 'Arginase',
+            badge: 'UREA CYCLE',
+            line1: 'Arginine →',
+            line2: 'Urea + Ornithine',
+            stroke: '#b45309',
+            tc: '#78350f',
+          },
+          {
+            x: 246,
+            title: 'Glutamine Synthetase',
+            badge: 'NH₃ DETOX',
+            line1: 'Glutamate + NH₃ →',
+            line2: 'Glutamine',
+            stroke: '#047857',
+            tc: '#065f46',
+          },
+          {
+            x: 470,
+            title: 'Peptidases',
+            badge: 'PROTEOLYSIS',
+            line1: 'Peptide Bonds →',
+            line2: 'Free Amino Acids',
+            stroke: '#6d28d9',
+            tc: '#5b21b6',
+          },
+        ].map((card) => (
+          <g key={card.title} transform={`translate(${card.x}, 44)`}>
+            <g className="svg-pulse">
+              <rect width="208" height="136" rx="12" fill="#ffffff" stroke={card.stroke} strokeWidth="2.2" />
+              <rect x="26" y="12" width="156" height="22" rx="6" fill={card.stroke} />
+              <text x="104" y="27" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                {card.badge}
+              </text>
+              <text x="104" y="58" textAnchor="middle" fill={card.tc} fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
+                {card.title}
+              </text>
+              <text x="104" y="90" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+                {card.line1}
+              </text>
+              <text x="104" y="112" textAnchor="middle" fill="#0f172a" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                {card.line2}
+              </text>
             </g>
-          ))}
-        </svg>
-      </SlideGridRow>
-    </div>
+          </g>
+        ))}
+      </svg>
+    );
+  };
+
+  return (
+    <SlideStageLayout
+      sceneId="mn-metabolic-enzymes"
+      theme="manganese"
+      beat={beat}
+      beats={beats}
+      isOutgoing={isOutgoing}
+      hudTitle="3D Mn²⁺ Enzyme Metalloenzyme Coordination"
+      stepSpecs={stepSpecs}
+      renderActiveSchematic={renderSchematic}
+    />
   );
 }
 
 /**
  * Manganese Slide 2: Glycosyltransferases, Bone/Reproduction/CNS & RNA Polymerase
  */
-export function MnMatrixGlycosylScene({ beat, beats }) {
-  return (
-    <div className="slide-rows-stage" data-beats={beat + 1}>
-      <SlideGridRow
-        visible={beat >= 0}
-        active={beat === 0}
-        accent="#0369a1"
-        stepLabel="01 / MATRIX SYNTHESIS"
-        title={beats[0].title}
-        body={beats[0].body}
-      >
+export function MnMatrixGlycosylScene({ beat, beats, isOutgoing }) {
+  const stepSpecs = [
+    { stepLabel: '01 / MATRIX SYNTHESIS', accent: '#0369a1', hudCaption: '3D Branching Proteoglycan & Chondroitin Matrix' },
+    { stepLabel: '02 / SYSTEMIC ROLES', accent: '#b45309', hudCaption: '3D Osteoid, Reproductive & Neural Hubs' },
+    { stepLabel: '03 / RNA POLYMERASE', accent: '#6d28d9', hudCaption: '3D RNA Pol Gliding Along DNA Helix' },
+  ];
+
+  const renderSchematic = (b) => {
+    if (b === 0) {
+      return (
         <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
           <rect width="700" height="198" rx="18" fill="#f0f9ff" stroke="#0369a1" strokeWidth="2.4" />
           <text x="350" y="28" textAnchor="middle" fill="#0c4a6e" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
@@ -236,16 +235,11 @@ export function MnMatrixGlycosylScene({ beat, beats }) {
             </g>
           ))}
         </svg>
-      </SlideGridRow>
+      );
+    }
 
-      <SlideGridRow
-        visible={beat >= 1}
-        active={beat === 1}
-        accent="#b45309"
-        stepLabel="02 / SYSTEMIC ROLES"
-        title={beats[1].title}
-        body={beats[1].body}
-      >
+    if (b === 1) {
+      return (
         <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
           <rect width="700" height="198" rx="18" fill="#fffbeb" stroke="#b45309" strokeWidth="2.4" />
           <text x="350" y="28" textAnchor="middle" fill="#92400e" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
@@ -277,78 +271,82 @@ export function MnMatrixGlycosylScene({ beat, beats }) {
             </g>
           ))}
         </svg>
-      </SlideGridRow>
+      );
+    }
 
-      <SlideGridRow
-        visible={beat >= 2}
-        active={beat === 2}
-        accent="#6d28d9"
-        stepLabel="03 / RNA POLYMERASE"
-        title={beats[2].title}
-        body={beats[2].body}
-      >
-        <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
-          <rect width="700" height="198" rx="18" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2.4" />
-          <text x="350" y="28" textAnchor="middle" fill="#5b21b6" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
-            RNA POLYMERASE CATALYTIC ACTIVITY (GENE TRANSCRIPTION)
+    return (
+      <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
+        <rect width="700" height="198" rx="18" fill="#f5f3ff" stroke="#6d28d9" strokeWidth="2.4" />
+        <text x="350" y="28" textAnchor="middle" fill="#5b21b6" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
+          RNA POLYMERASE CATALYTIC ACTIVITY (GENE TRANSCRIPTION)
+        </text>
+
+        <g transform="translate(22, 44)">
+          <rect width="656" height="136" rx="12" fill="#ffffff" stroke="#6d28d9" strokeWidth="2" />
+
+          <g transform="translate(22, 28)">
+            <g className="svg-stretch">
+              <path d="M 0 22 Q 48 4, 96 22 T 192 22 T 288 22" fill="none" stroke="#0369a1" strokeWidth="6" strokeLinecap="round" />
+              <path d="M 0 54 Q 48 72, 96 54 T 192 54 T 288 54" fill="none" stroke="#0f766e" strokeWidth="6" strokeLinecap="round" />
+            </g>
+          </g>
+          <text x="166" y="116" textAnchor="middle" fill="#0c4a6e" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            DNA TEMPLATE DUPLEX
           </text>
 
-          <g transform="translate(22, 44)">
-            <rect width="656" height="136" rx="12" fill="#ffffff" stroke="#6d28d9" strokeWidth="2" />
-
-            <g transform="translate(22, 28)">
-              <g className="svg-stretch">
-                <path d="M 0 22 Q 48 4, 96 22 T 192 22 T 288 22" fill="none" stroke="#0369a1" strokeWidth="6" strokeLinecap="round" />
-                <path d="M 0 54 Q 48 72, 96 54 T 192 54 T 288 54" fill="none" stroke="#0f766e" strokeWidth="6" strokeLinecap="round" />
-              </g>
+          <g transform="translate(362, 68)">
+            <g className="svg-pulse">
+              <ellipse rx="76" ry="44" fill="#ede9fe" stroke="#6d28d9" strokeWidth="3" />
+              <text x="0" y="-4" textAnchor="middle" fill="#5b21b6" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
+                RNA Pol
+              </text>
+              <text x="0" y="18" textAnchor="middle" fill="#047857" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+                Mn²⁺ Cofactor
+              </text>
             </g>
-            <text x="166" y="116" textAnchor="middle" fill="#0c4a6e" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              DNA TEMPLATE DUPLEX
-            </text>
-
-            <g transform="translate(362, 68)">
-              <g className="svg-pulse">
-                <ellipse rx="76" ry="44" fill="#ede9fe" stroke="#6d28d9" strokeWidth="3" />
-                <text x="0" y="-4" textAnchor="middle" fill="#5b21b6" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
-                  RNA Pol
-                </text>
-                <text x="0" y="18" textAnchor="middle" fill="#047857" fontSize="12" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-                  Mn²⁺ Cofactor
-                </text>
-              </g>
-            </g>
-
-            <path d="M 442 68 L 500 68" stroke="#b45309" strokeWidth="4.5" className="svg-flow" />
-            <polygon points="494,60 508,68 494,76" fill="#b45309" />
-            <rect x="514" y="34" width="122" height="68" rx="10" fill="#fef3c7" stroke="#b45309" strokeWidth="2" />
-            <text x="575" y="64" textAnchor="middle" fill="#78350f" fontSize="16" fontWeight="800" fontFamily="Outfit, sans-serif">
-              mRNA
-            </text>
-            <text x="575" y="86" textAnchor="middle" fill="#92400e" fontSize="11" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              5&apos; → 3&apos; Strand
-            </text>
           </g>
-        </svg>
-      </SlideGridRow>
-    </div>
+
+          <path d="M 442 68 L 500 68" stroke="#b45309" strokeWidth="4.5" className="svg-flow" />
+          <polygon points="494,60 508,68 494,76" fill="#b45309" />
+          <rect x="514" y="34" width="122" height="68" rx="10" fill="#fef3c7" stroke="#b45309" strokeWidth="2" />
+          <text x="575" y="64" textAnchor="middle" fill="#78350f" fontSize="16" fontWeight="800" fontFamily="Outfit, sans-serif">
+            mRNA
+          </text>
+          <text x="575" y="86" textAnchor="middle" fill="#92400e" fontSize="11" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            5&apos; → 3&apos; Strand
+          </text>
+        </g>
+      </svg>
+    );
+  };
+
+  return (
+    <SlideStageLayout
+      sceneId="mn-matrix-glycosyl"
+      theme="manganese"
+      beat={beat}
+      beats={beats}
+      isOutgoing={isOutgoing}
+      hudTitle="3D GAG Matrix & RNA Polymerase Helix"
+      stepSpecs={stepSpecs}
+      renderActiveSchematic={renderSchematic}
+    />
   );
 }
 
 /**
  * Manganese Slide 3: Mitochondrial Mn-SOD, Oxygen Toxicity & Lipid Peroxidation Shield
  */
-export function MnAntioxidantSodScene({ beat, beats }) {
-  return (
-    <div className="slide-rows-stage" data-beats={beat + 1}>
-      <SlideGridRow
-        visible={beat >= 0}
-        active={beat === 0}
-        accent="#6d28d9"
-        stepLabel="01 / Mn-SOD ENZYME"
-        title={beats[0].title}
-        body={beats[0].body}
-      >
-        {/* Fixed S4S3B1: generous vertical padding inside red 2 O2.- box so + 2 H+ never crowds bottom */}
+export function MnAntioxidantSodScene({ beat, beats, isOutgoing }) {
+  const stepSpecs = [
+    { stepLabel: '01 / Mn-SOD ENZYME', accent: '#6d28d9', hudCaption: '3D Mn-SOD Disproportionating O₂•⁻ → H₂O₂ + O₂' },
+    { stepLabel: '02 / O₂ TOXICITY', accent: '#0369a1', hudCaption: '3D Mitochondrion Cristae Chamber Shielded' },
+    { stepLabel: '03 / LIPID SHIELD', accent: '#047857', hudCaption: '3D Phospholipid Bilayer Guarded Against Peroxidation' },
+  ];
+
+  const renderSchematic = (b) => {
+    if (b === 0) {
+      return (
         <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
           <defs>
             <radialGradient id="sodCoreM3" cx="35%" cy="30%" r="65%">
@@ -409,16 +407,11 @@ export function MnAntioxidantSodScene({ beat, beats }) {
             </text>
           </g>
         </svg>
-      </SlideGridRow>
+      );
+    }
 
-      <SlideGridRow
-        visible={beat >= 1}
-        active={beat === 1}
-        accent="#0369a1"
-        stepLabel="02 / O₂ TOXICITY"
-        title={beats[1].title}
-        body={beats[1].body}
-      >
+    if (b === 1) {
+      return (
         <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
           <rect width="700" height="198" rx="18" fill="#eff6ff" stroke="#0369a1" strokeWidth="2.4" />
           <text x="350" y="28" textAnchor="middle" fill="#0c4a6e" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
@@ -454,80 +447,85 @@ export function MnAntioxidantSodScene({ beat, beats }) {
             </g>
           </g>
         </svg>
-      </SlideGridRow>
+      );
+    }
 
-      <SlideGridRow
-        visible={beat >= 2}
-        active={beat === 2}
-        accent="#047857"
-        stepLabel="03 / LIPID SHIELD"
-        title={beats[2].title}
-        body={beats[2].body}
-      >
-        <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
-          <rect width="700" height="198" rx="18" fill="#ecfdf5" stroke="#047857" strokeWidth="2.4" />
-          <text x="350" y="28" textAnchor="middle" fill="#065f46" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
-            INHIBITION OF MEMBRANE LIPID PEROXIDATION
+    return (
+      <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
+        <rect width="700" height="198" rx="18" fill="#ecfdf5" stroke="#047857" strokeWidth="2.4" />
+        <text x="350" y="28" textAnchor="middle" fill="#065f46" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
+          INHIBITION OF MEMBRANE LIPID PEROXIDATION
+        </text>
+
+        <g transform="translate(22, 44)">
+          <rect width="194" height="136" rx="12" fill="#fff1f2" stroke="#be123c" strokeWidth="2" />
+          <text x="97" y="42" textAnchor="middle" fill="#be123c" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
+            Peroxyl Radicals
           </text>
+          <text x="97" y="74" textAnchor="middle" fill="#881337" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            ROO• / OH•
+          </text>
+          <text x="97" y="106" textAnchor="middle" fill="#be123c" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+            Attack PUFA Chains
+          </text>
+        </g>
 
-          <g transform="translate(22, 44)">
-            <rect width="194" height="136" rx="12" fill="#fff1f2" stroke="#be123c" strokeWidth="2" />
-            <text x="97" y="42" textAnchor="middle" fill="#be123c" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
-              Peroxyl Radicals
+        <g transform="translate(234, 44)">
+          <g className="svg-pulse">
+            <rect width="128" height="136" rx="14" fill="#047857" />
+            <text x="64" y="54" textAnchor="middle" fill="#ffffff" fontSize="24" fontWeight="800" fontFamily="Outfit, sans-serif">
+              Mn
             </text>
-            <text x="97" y="74" textAnchor="middle" fill="#881337" fontSize="13.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              ROO• / OH•
+            <text x="64" y="82" textAnchor="middle" fill="#d1fae5" fontSize="11.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+              INHIBITS
             </text>
-            <text x="97" y="106" textAnchor="middle" fill="#be123c" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-              Attack PUFA Chains
+            <text x="64" y="104" textAnchor="middle" fill="#a7f3d0" fontSize="11" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+              PEROXIDATION
             </text>
           </g>
+        </g>
 
-          <g transform="translate(234, 44)">
-            <g className="svg-pulse">
-              <rect width="128" height="136" rx="14" fill="#047857" />
-              <text x="64" y="54" textAnchor="middle" fill="#ffffff" fontSize="24" fontWeight="800" fontFamily="Outfit, sans-serif">
-                Mn
-              </text>
-              <text x="64" y="82" textAnchor="middle" fill="#d1fae5" fontSize="11.5" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-                INHIBITS
-              </text>
-              <text x="64" y="104" textAnchor="middle" fill="#a7f3d0" fontSize="11" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-                PEROXIDATION
-              </text>
-            </g>
-          </g>
+        <g transform="translate(380, 44)">
+          <rect width="298" height="136" rx="12" fill="#ffffff" stroke="#047857" strokeWidth="2.2" />
+          <rect x="24" y="26" width="250" height="46" rx="10" fill="#bae6fd" stroke="#0369a1" strokeWidth="2" />
+          <text x="149" y="54" textAnchor="middle" fill="#0c4a6e" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
+            INTACT LIPID BILAYER
+          </text>
+          <text x="149" y="106" textAnchor="middle" fill="#065f46" fontSize="13" fontWeight="800" fontFamily="Outfit, sans-serif">
+            Cell Membrane Integrity Preserved
+          </text>
+        </g>
+      </svg>
+    );
+  };
 
-          <g transform="translate(380, 44)">
-            <rect width="298" height="136" rx="12" fill="#ffffff" stroke="#047857" strokeWidth="2.2" />
-            <rect x="24" y="26" width="250" height="46" rx="10" fill="#bae6fd" stroke="#0369a1" strokeWidth="2" />
-            <text x="149" y="54" textAnchor="middle" fill="#0c4a6e" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">
-              INTACT LIPID BILAYER
-            </text>
-            <text x="149" y="106" textAnchor="middle" fill="#065f46" fontSize="13" fontWeight="800" fontFamily="Outfit, sans-serif">
-              Cell Membrane Integrity Preserved
-            </text>
-          </g>
-        </svg>
-      </SlideGridRow>
-    </div>
+  return (
+    <SlideStageLayout
+      sceneId="mn-antioxidant-sod"
+      theme="manganese"
+      beat={beat}
+      beats={beats}
+      isOutgoing={isOutgoing}
+      hudTitle="3D Mitochondrion Mn-SOD & Bilayer Shield"
+      stepSpecs={stepSpecs}
+      renderActiveSchematic={renderSchematic}
+    />
   );
 }
 
 /**
  * Manganese Slide 4: Hemoglobin Synthesis, Cholesterol Biosynthesis & Summary Matrix
  */
-export function MnBiosynthesisSummaryScene({ beat, beats }) {
-  return (
-    <div className="slide-rows-stage" data-beats={beat + 1}>
-      <SlideGridRow
-        visible={beat >= 0}
-        active={beat === 0}
-        accent="#be123c"
-        stepLabel="01 / HEMOGLOBIN"
-        title={beats[0].title}
-        body={beats[0].body}
-      >
+export function MnBiosynthesisSummaryScene({ beat, beats, isOutgoing }) {
+  const stepSpecs = [
+    { stepLabel: '01 / HEMOGLOBIN', accent: '#be123c', hudCaption: '3D Heme Porphyrin & Globin Coordination' },
+    { stepLabel: '02 / CHOLESTEROL', accent: '#b45309', hudCaption: '3D 4-Ring Sterol & Isoprenoid Scaffold' },
+    { stepLabel: '03 / SYNTHESIS', accent: '#047857', hudCaption: '3D Integrated Manganese Function Finale' },
+  ];
+
+  const renderSchematic = (b) => {
+    if (b === 0) {
+      return (
         <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
           <rect width="700" height="198" rx="18" fill="#fff1f2" stroke="#be123c" strokeWidth="2.4" />
           <text x="350" y="28" textAnchor="middle" fill="#881337" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
@@ -569,16 +567,11 @@ export function MnBiosynthesisSummaryScene({ beat, beats }) {
             </g>
           </g>
         </svg>
-      </SlideGridRow>
+      );
+    }
 
-      <SlideGridRow
-        visible={beat >= 1}
-        active={beat === 1}
-        accent="#b45309"
-        stepLabel="02 / CHOLESTEROL"
-        title={beats[1].title}
-        body={beats[1].body}
-      >
+    if (b === 1) {
+      return (
         <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
           <rect width="700" height="198" rx="18" fill="#fffbeb" stroke="#b45309" strokeWidth="2.4" />
           <text x="350" y="28" textAnchor="middle" fill="#92400e" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
@@ -630,40 +623,46 @@ export function MnBiosynthesisSummaryScene({ beat, beats }) {
             </g>
           </g>
         </svg>
-      </SlideGridRow>
+      );
+    }
 
-      <SlideGridRow
-        visible={beat >= 2}
-        active={beat === 2}
-        accent="#047857"
-        stepLabel="03 / SYNTHESIS"
-        title={beats[2].title}
-        body={beats[2].body}
-      >
-        <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
-          <rect width="700" height="198" rx="18" fill="#f8fafc" stroke="#047857" strokeWidth="2.4" />
-          <text x="350" y="28" textAnchor="middle" fill="#065f46" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
-            COMPLETE SUMMARY: BIOCHEMICAL FUNCTIONS OF MANGANESE
-          </text>
+    return (
+      <svg viewBox="0 0 700 198" preserveAspectRatio="xMidYMid meet" className="panel-svg">
+        <rect width="700" height="198" rx="18" fill="#f8fafc" stroke="#047857" strokeWidth="2.4" />
+        <text x="350" y="28" textAnchor="middle" fill="#065f46" fontSize="15.5" fontWeight="800" fontFamily="Outfit, sans-serif">
+          COMPLETE SUMMARY: BIOCHEMICAL FUNCTIONS OF MANGANESE
+        </text>
 
-          {[
-            { x: 22, y: 44, title: '8+ Metabolic Enzymes', sub: 'HK, PGM, PC, IDH, SDH, Arg, GS', stroke: '#0369a1', tc: '#0c4a6e' },
-            { x: 358, y: 44, title: 'Matrix, Bone & RNA Pol', sub: 'Glycosyltransferases, GAGs, CNS', stroke: '#047857', tc: '#065f46' },
-            { x: 22, y: 120, title: 'Mn-SOD & Lipid Shield', sub: 'Limits O₂ toxicity & peroxidation', stroke: '#6d28d9', tc: '#5b21b6' },
-            { x: 358, y: 120, title: 'Hemoglobin & Cholesterol', sub: 'RBC heme & sterol biosynthesis', stroke: '#b45309', tc: '#78350f' },
-          ].map((item) => (
-            <g key={item.title} transform={`translate(${item.x}, ${item.y})`}>
-              <rect width="320" height="62" rx="10" fill="#ffffff" stroke={item.stroke} strokeWidth="2" />
-              <text x="160" y="26" textAnchor="middle" fill={item.tc} fontSize="14.5" fontWeight="800" fontFamily="Outfit, sans-serif">
-                {item.title}
-              </text>
-              <text x="160" y="48" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
-                {item.sub}
-              </text>
-            </g>
-          ))}
-        </svg>
-      </SlideGridRow>
-    </div>
+        {[
+          { x: 22, y: 44, title: '8+ Metabolic Enzymes', sub: 'HK, PGM, PC, IDH, SDH, Arg, GS', stroke: '#0369a1', tc: '#0c4a6e' },
+          { x: 358, y: 44, title: 'Matrix, Bone & RNA Pol', sub: 'Glycosyltransferases, GAGs, CNS', stroke: '#047857', tc: '#065f46' },
+          { x: 22, y: 120, title: 'Mn-SOD & Lipid Shield', sub: 'Limits O₂ toxicity & peroxidation', stroke: '#6d28d9', tc: '#5b21b6' },
+          { x: 358, y: 120, title: 'Hemoglobin & Cholesterol', sub: 'RBC heme & sterol biosynthesis', stroke: '#b45309', tc: '#78350f' },
+        ].map((item) => (
+          <g key={item.title} transform={`translate(${item.x}, ${item.y})`}>
+            <rect width="320" height="62" rx="10" fill="#ffffff" stroke={item.stroke} strokeWidth="2" />
+            <text x="160" y="26" textAnchor="middle" fill={item.tc} fontSize="14.5" fontWeight="800" fontFamily="Outfit, sans-serif">
+              {item.title}
+            </text>
+            <text x="160" y="48" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+              {item.sub}
+            </text>
+          </g>
+        ))}
+      </svg>
+    );
+  };
+
+  return (
+    <SlideStageLayout
+      sceneId="mn-biosynthesis-summary"
+      theme="manganese"
+      beat={beat}
+      beats={beats}
+      isOutgoing={isOutgoing}
+      hudTitle="3D Heme Porphyrin & Cholesterol Scaffold"
+      stepSpecs={stepSpecs}
+      renderActiveSchematic={renderSchematic}
+    />
   );
 }

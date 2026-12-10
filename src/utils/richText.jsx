@@ -1,7 +1,7 @@
 import React from 'react';
 
 const NON_BREAKING_CHEMICAL_RE =
-  /(-S-S-|Ad-S⁺-CH₃|Glu-Cys\(-SH\)-Gly|-S-Hg-S-|-SH|→\s*PAPS|SO₄²⁻|H₂O₂|O₂•⁻|HCO₃⁻|H₂CO₃|Mn-SOD|CoA-SH|5–10\s*g\/day|5–8\s*g\/day|100\s*µg\/day)/g;
+  /(-S-S-|Ad-S⁺-CH₃|Glu-Cys\(-SH\)-Gly|-S-Hg-S-|-CH₃|-SH|→\s*PAPS|SO₄²⁻|H₂O₂|O₂•⁻|HCO₃⁻|H₂CO₃|Mn-SOD|CoA-SH|5–10\s*g\/day\)?|5–8\s*g\/day\)?|100\s*µg\/day\)?)/g;
 
 function wrapChemicalTokens(text, keyPrefix) {
   const segments = text.split(NON_BREAKING_CHEMICAL_RE);
@@ -54,17 +54,19 @@ function renderInlineFormatting(text, colorClass = '', keyPrefix = 'il') {
 
 export function renderRichText(raw) {
   if (!raw) return null;
+  // Strip any accidental whitespace between closing highlight/pill delimiters and trailing punctuation
+  const normalized = raw.replace(/(\]\]|__|\*\*|\*)[ \t]+([.,;:)])/g, '$1$2');
   const colorBlockRegex = /\[\[(gold|blue|green|red|purple)\|([^\]]+)\]\]/g;
   const nodes = [];
   let lastIdx = 0;
   let match;
   let keyCounter = 0;
 
-  while ((match = colorBlockRegex.exec(raw)) !== null) {
+  while ((match = colorBlockRegex.exec(normalized)) !== null) {
     if (match.index > lastIdx) {
       nodes.push(
         <React.Fragment key={`t-${keyCounter++}`}>
-          {renderInlineFormatting(raw.slice(lastIdx, match.index), '', `t-${keyCounter}`)}
+          {renderInlineFormatting(normalized.slice(lastIdx, match.index), '', `t-${keyCounter}`)}
         </React.Fragment>
       );
     }
@@ -77,10 +79,10 @@ export function renderRichText(raw) {
     lastIdx = colorBlockRegex.lastIndex;
   }
 
-  if (lastIdx < raw.length) {
+  if (lastIdx < normalized.length) {
     nodes.push(
       <React.Fragment key={`t-${keyCounter++}`}>
-        {renderInlineFormatting(raw.slice(lastIdx), '', `e-${keyCounter}`)}
+        {renderInlineFormatting(normalized.slice(lastIdx), '', `e-${keyCounter}`)}
       </React.Fragment>
     );
   }
@@ -105,7 +107,7 @@ export function CalloutCard({
         <span className="callout-step" style={{ color: accent, background: `${accent}16` }}>
           {stepLabel}
         </span>
-        <h3 className="callout-title">{title}</h3>
+        <h3 className="callout-title">{typeof title === 'string' ? wrapChemicalTokens(title, 'ct') : title}</h3>
       </div>
       <div className="callout-body">{renderRichText(body)}</div>
     </article>

@@ -10,6 +10,7 @@ import { CHLORIDE_SCENES } from '../src/data/chlorideScenes.js';
 import { COBALT_MOLYBDENUM_SCENES } from '../src/data/cobaltMolybdenumScenes.js';
 import { MANGANESE_SCENES } from '../src/data/manganeseScenes.js';
 import { SEMINARS } from '../src/data/seminars.js';
+import { SCENE_3D_REGISTRY } from '../src/three/sceneRegistry3D.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -27,7 +28,7 @@ function walkFiles(dir) {
   return results;
 }
 
-const EMOJI_REGEX = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+const EMOJI_REGEX = /[\u{1F1E6}-\u{1F1FF}\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{23E9}-\u{23FF}\u{FE0F}]/u;
 const FORBIDDEN_TERMS = [
   'polycrest',
   'rubric',
@@ -44,6 +45,8 @@ const FORBIDDEN_TERMS = [
   'sulfur_biochem_reel',
   'sulfur_crystal_intro',
   'h202',
+  '100 mg/day intake',
+  'e- donor',
 ];
 
 const sourceFiles = [
@@ -112,6 +115,19 @@ assert.equal(MANGANESE_SCENES.reduce((acc, s) => acc + s.beats.length, 0), 12, '
 assert.ok(MANGANESE_SCENES[0].subtitle.includes('Om Thule'));
 assert.ok(MANGANESE_SCENES[0].subtitle.includes('26091'));
 
+assert.ok(COBALT_MOLYBDENUM_SCENES[1].kicker.includes('100 µg/day INTAKE'));
+assert.ok(CHLORIDE_SCENES[0].kicker.includes('Na⁺'));
+
+for (const sem of SEMINARS) {
+  for (const scene of sem.scenes) {
+    assert.equal(
+      typeof SCENE_3D_REGISTRY[scene.id],
+      'function',
+      `Missing Three.js 3D scene builder for ${scene.id}`
+    );
+  }
+}
+
 function verifySceneSvgFile(relPath, expectedCount) {
   const scenesSrc = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
   assert.equal(
@@ -125,9 +141,9 @@ function verifySceneSvgFile(relPath, expectedCount) {
   assert.equal(sceneBlocks.length, expectedCount, `Expected ${expectedCount} exported scene components in ${relPath}`);
   for (const block of sceneBlocks) {
     assert.ok(block.includes('preserveAspectRatio="xMidYMid meet"'), `Missing preserveAspectRatio in ${relPath}`);
-    const rowCount = (block.match(/<SlideGridRow/g) || []).length;
-    const calloutCount = (block.match(/<CalloutCard/g) || []).length;
-    assert.ok(rowCount === 3 || rowCount + calloutCount >= 3, `Expected 3 beat callouts/rows per scene in ${relPath}`);
+    assert.ok(block.includes('<SlideStageLayout'), `Expected SlideStageLayout wrapper in ${relPath}`);
+    const stepCount = (block.match(/stepLabel:\s*'/g) || []).length;
+    assert.equal(stepCount, 3, `Expected 3 beat stepSpecs per scene in ${relPath}`);
   }
 }
 

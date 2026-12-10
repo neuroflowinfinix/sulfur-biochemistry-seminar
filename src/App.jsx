@@ -127,16 +127,32 @@ export default function App() {
     }
   }, []);
 
+  const navRef = useRef(null);
+  navRef.current = {
+    activeSeminar,
+    actIndex,
+    beatIndex,
+    scenes,
+    showOverview,
+    showShortcuts,
+    goToAct,
+    stepForward,
+    stepBackward,
+    toggleFullscreen,
+  };
+
   useEffect(() => {
     if (!activeSeminar) return undefined;
     const onKeyDown = (e) => {
+      const s = navRef.current;
+      if (!s?.activeSeminar) return;
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) {
         return;
       }
 
       if (e.key === 'Escape') {
-        if (showOverview || showShortcuts) {
+        if (s.showOverview || s.showShortcuts) {
           e.preventDefault();
           setShowOverview(false);
           setShowShortcuts(false);
@@ -160,35 +176,36 @@ export default function App() {
 
       if (e.key === 'f' || e.key === 'F') {
         e.preventDefault();
-        toggleFullscreen();
+        s.toggleFullscreen();
         return;
       }
 
-      if (showOverview || showShortcuts) return;
+      if (s.showOverview || s.showShortcuts) return;
 
+      const isSpace = e.key === ' ' || e.code === 'Space';
       if (e.key === 'Home') {
         e.preventDefault();
-        goToAct(0, 0);
+        s.goToAct(0, 0);
       } else if (e.key === 'End') {
         e.preventDefault();
-        const lastAct = scenes.length - 1;
-        goToAct(lastAct, scenes[lastAct].beats.length - 1);
+        const lastAct = s.scenes.length - 1;
+        s.goToAct(lastAct, s.scenes[lastAct].beats.length - 1);
       } else if (
         e.key === 'ArrowRight' ||
-        e.key === ' ' ||
+        isSpace ||
         e.key === 'PageDown' ||
         (e.key === 'Enter' && tag !== 'BUTTON' && tag !== 'A')
       ) {
         e.preventDefault();
-        stepForward();
+        s.stepForward();
       } else if (e.key === 'ArrowLeft' || e.key === 'Backspace' || e.key === 'PageUp') {
         e.preventDefault();
-        stepBackward();
+        s.stepBackward();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeSeminar, goToAct, scenes, showOverview, showShortcuts, stepBackward, stepForward, toggleFullscreen]);
+  }, [Boolean(activeSeminar)]);
 
   const handleStartSeminar = (seminar) => {
     if (glideTimerRef.current) clearTimeout(glideTimerRef.current);
@@ -226,7 +243,11 @@ export default function App() {
               transform: beatObj?.camera || 'scale(1)',
             }}
           >
-            <Visual beat={bIdx} beats={scene.beats} />
+            <Visual
+              beat={bIdx}
+              beats={scene.beats}
+              isOutgoing={layerClass.startsWith('outgoing')}
+            />
           </div>
         </section>
       </div>
@@ -251,7 +272,7 @@ export default function App() {
             <div className="scene-kicker">
               <span className="kicker-act">{currentScene.actLabel}</span>
               <span className="kicker-sep">|</span>
-              <span className="kicker-detail">{currentScene.kicker}</span>
+              <span className="kicker-detail normal-case">{currentScene.kicker}</span>
             </div>
             <h1 className="scene-title">{currentScene.title}</h1>
           </div>
